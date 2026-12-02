@@ -297,10 +297,10 @@ function setLang(lang) {
   }
   const vid = document.getElementById('introVid');
   if (vid) {
-    const cur = `/docs/assets/slide-maker-intro-${lang}.mp4?v=20261202`;
+    const cur = `/docs/assets/slide-maker-intro-${lang}.mp4?v=20261202b`;
     if (!vid.src.endsWith(cur)) {
       vid.pause();
-      vid.setAttribute('poster', `/docs/assets/intro-poster-${lang}.jpg?v=20261202`);
+      vid.setAttribute('poster', `/docs/assets/intro-poster-${lang}.jpg?v=20261202b`);
       vid.src = cur;
       vid.load();
     }
