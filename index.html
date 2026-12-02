@@ -231,7 +231,7 @@ const STR = {
     lede:'Use slide-maker to turn papers, code and documents into a PowerPoint you can keep editing. Start with the video, choose a template for the look, and open an example deck to see a finished result.',
     vlBtn:'Template library', vlShort:'Templates',
     vTitle:'See how it works',
-    vLede:'A three-minute walkthrough: provide your material, confirm the plan, build the slides and review the result. English narration with captions.',
+    vLede:'Under two minutes: provide your material, confirm the outline and the look, build and check every slide, then keep editing by hand or by asking. English narration with captions.',
     startLink:'Installation and usage',
     exBtn:'Examples',
     exTitle:'Example decks',
@@ -297,10 +297,10 @@ function setLang(lang) {
   }
   const vid = document.getElementById('introVid');
   if (vid) {
-    const cur = `/docs/assets/slide-maker-intro-${lang}.mp4`;
+    const cur = `/docs/assets/slide-maker-intro-${lang}.mp4?v=20261202`;
     if (!vid.src.endsWith(cur)) {
       vid.pause();
-      vid.setAttribute('poster', `/docs/assets/intro-poster-${lang}.jpg`);
+      vid.setAttribute('poster', `/docs/assets/intro-poster-${lang}.jpg?v=20261202`);
       vid.src = cur;
       vid.load();
     }
