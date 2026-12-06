@@ -125,7 +125,7 @@ footer .sp { flex:1; }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none!important; } }
 </style>
 <script src="/decks.js?v=20261017c"></script>
-<link rel="stylesheet" href="/languages/library.css?v=20261031b">
+<link rel="stylesheet" href="/languages/library.css?v=20261206a">
 </head>
 <body>
 <header class="hero">
@@ -290,7 +290,7 @@ function setLang(lang) {
   var fh = document.getElementById('footHome');
   if (fh) fh.href = lang === 'zh' ? 'https://addsum.top/cn/' : 'https://addsum.top/?lang=en';
   const lb = document.getElementById('langBtn');
-  if (lb) { lb.textContent = lang === 'zh' ? 'EN' : '中文'; lb.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换为中文'); lb.onclick = () => { try { localStorage.setItem('addsum-lang', lang === 'zh' ? 'en' : 'zh'); } catch(e){} setLang(lang === 'zh' ? 'en' : 'zh'); }; }
+  if (lb) { lb.textContent = lang === 'zh' ? 'EN' : '中文'; lb.setAttribute('aria-label', lang === 'zh' ? 'EN — Switch to English' : '中文 — 切换为中文'); lb.onclick = () => { try { localStorage.setItem('addsum-lang', lang === 'zh' ? 'en' : 'zh'); } catch(e){} setLang(lang === 'zh' ? 'en' : 'zh'); }; }
   for (const k of ['byline','headline','lede','vTitle','vLede','startLink','exTitle','exLede','exBtn','footText']) {
     const el = document.getElementById(k);
     if (el) el.innerHTML = t[k];
