@@ -22,7 +22,8 @@
       notRendered: 'The page renders for this ground are not exported yet; the sample sheets below show the look.',
       sheetsH: 'Sample pages in both palettes', sheetsNote: 'See how this template looks with content suited to its style.',
       useH: 'How to use it', prompt: 'Paste this prompt into your AI assistant with slide-maker installed, and provide your material.', ground: 'Palette', close: 'Close',
-      enlarge: 'Enlarge', original: 'Open original image', loadFail: 'The library could not be loaded.'
+      enlarge: 'Enlarge', original: 'Open original image', loadFail: 'The library could not be loaded.',
+      loading: 'Loading templates…', retry: 'Retry loading templates'
     },
     zh: {
       searchLabel: '搜索模板',
@@ -38,7 +39,8 @@
       notRendered: '这种底色的页面渲染还没有导出；下方的样张展示了它的外观。',
       sheetsH: '两种配色的样张', sheetsNote: '结合适合这套画风的题材，看看实际排版效果。',
       useH: '怎么用', prompt: '将提示词粘贴到已安装 slide-maker 的 AI 助手中，并提供你的材料。', ground: '配色', close: '关闭',
-      enlarge: '放大查看', original: '查看原图', loadFail: '模板库加载失败。'
+      enlarge: '放大查看', original: '查看原图', loadFail: '模板库加载失败。',
+      loading: '正在加载模板…', retry: '重试加载模板'
     }
   };
 
@@ -361,23 +363,43 @@
       state.lang = lang === 'zh' ? 'zh' : 'en';
       paintChrome();
       if (state.lib) { paintGrid(); if ($('vlDetail').open) showDetail(); }
+      else paintLoadState();
     }
   };
   state.lang = pickLang();
   readUrl();
   wire();
   paintChrome();
-  fetch(BASE + 'library.json', { cache: 'no-cache' }).then(function (r) {
-    if (!r.ok) throw new Error(r.status);
-    return r.json();
-  }).then(function (lib) {
-    if (!lib || lib.schema !== 1 || !Array.isArray(lib.languages)) throw new Error('unknown library.json schema');
-    lib.languages = lib.languages.filter(function (x) { return x && x.id && x.grounds && x.grounds.length; });
-    state.lib = lib;
-    paintChrome();
-    paintGrid();
-    showDetail();
-  }).catch(function (err) {
-    $('vlGrid').appendChild(el('p', { 'class': 'vl-status', text: t('loadFail') + ' (' + err.message + ')' }));
-  });
+
+  var loadFailed = false;
+  function paintLoadState() {
+    var grid = $('vlGrid');
+    var status = el('p', { 'class': 'vl-status', role: 'status', text: t(loadFailed ? 'loadFail' : 'loading') });
+    grid.replaceChildren(status);
+    if (loadFailed) {
+      status.appendChild(document.createTextNode(' '));
+      status.appendChild(el('button', { 'class': 'btn ghost', type: 'button', text: t('retry'), on: { click: loadLibrary } }));
+    }
+  }
+
+  function loadLibrary() {
+    loadFailed = false;
+    paintLoadState();
+    fetch(BASE + 'library.json', { cache: 'no-cache', signal: AbortSignal.timeout(12000) }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (lib) {
+      if (!lib || lib.schema !== 1 || !Array.isArray(lib.languages)) throw new Error('unknown library.json schema');
+      lib.languages = lib.languages.filter(function (x) { return x && x.id && x.grounds && x.grounds.length; });
+      if (!lib.languages.length) throw new Error('empty template library');
+      state.lib = lib;
+      paintChrome();
+      paintGrid();
+      showDetail();
+    }).catch(function () {
+      loadFailed = true;
+      paintLoadState();
+    });
+  }
+  loadLibrary();
 })();
