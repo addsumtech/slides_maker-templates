@@ -319,7 +319,7 @@ function setLang(lang) {
     if(!a) return;
     try{
       var u = new URL(a.getAttribute('href'), location.href);
-      if(/\.addsum\.top$/.test(u.hostname) && u.hostname !== location.hostname){
+      if(/\.addsumtech\.com$/.test(u.hostname) && u.hostname !== location.hostname){
         var l = document.documentElement.getAttribute('lang') || 'en';
         document.cookie = 'xlang=' + (l.indexOf('zh') === 0 ? 'zh' : 'en') + '; domain=.addsumtech.com; path=/; max-age=60';
       }
