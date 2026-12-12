@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>slide-maker | Editable PPT & Template Library</title>
 <meta name="description" content="Browse 30 presentation templates with two palettes and seven page types each. Use slide-maker to build an editable PPTX from your material.">
-<link rel="canonical" href="https://slides.addsum.top/">
-<link rel="alternate" hreflang="en" href="https://slides.addsum.top/">
-<link rel="alternate" hreflang="zh-CN" href="https://slides.addsum.top/cn/">
-<link rel="alternate" hreflang="x-default" href="https://slides.addsum.top/">
+<link rel="canonical" href="https://slides.addsumtech.com/">
+<link rel="alternate" hreflang="en" href="https://slides.addsumtech.com/">
+<link rel="alternate" hreflang="zh-CN" href="https://slides.addsumtech.com/cn/">
+<link rel="alternate" hreflang="x-default" href="https://slides.addsumtech.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="slide-maker by Addsum">
 <meta property="og:title" content="slide-maker | Editable presentations from your material">
 <meta property="og:description" content="Preview 30 presentation styles, choose a palette and copy a prompt to use with your own material.">
-<meta property="og:image" content="https://slides.addsum.top/docs/assets/screenshots/preview_en_transformer-talk.png">
+<meta property="og:image" content="https://slides.addsumtech.com/docs/assets/screenshots/preview_en_transformer-talk.png">
 <meta property="og:image:alt" content="slide-maker generated deck preview">
-<meta property="og:url" content="https://slides.addsum.top/">
+<meta property="og:url" content="https://slides.addsumtech.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@martinliubuilds">
 <meta name="twitter:title" content="slide-maker | Editable presentations from your material">
 <meta name="twitter:description" content="Preview 30 presentation styles, choose a palette and copy a prompt to use with your own material.">
-<meta name="twitter:image" content="https://slides.addsum.top/docs/assets/screenshots/preview_en_transformer-talk.png">
+<meta name="twitter:image" content="https://slides.addsumtech.com/docs/assets/screenshots/preview_en_transformer-talk.png">
 <meta name="robots" content="max-image-preview:large">
 <link rel="icon" type="image/png" href="/favicon.png">
 <script type="application/ld+json">
@@ -29,22 +29,22 @@
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "@id": "https://addsum.top/#slide-maker",
+      "@id": "https://addsumtech.com/#slide-maker",
       "name": "slide-maker",
       "applicationCategory": "BusinessApplication",
-      "url": "https://slides.addsum.top/",
+      "url": "https://slides.addsumtech.com/",
       "downloadUrl": "https://github.com/addsumtech/slides_maker",
       "description": "Addsum's open-source AI slide generator: it reads your papers, code and docs inside Codex or Claude Code, then hands back a natively editable PPTX. Real text boxes, real shapes, native charts, speaker notes and click-build animations.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "license": "https://opensource.org/licenses/MIT",
-      "author": { "@type": "Organization", "@id": "https://addsum.top/#org", "name": "Addsum", "alternateName": "增和科技", "url": "https://addsum.top/" }
+      "author": { "@type": "Organization", "@id": "https://addsumtech.com/#org", "name": "Addsum", "alternateName": "增和科技", "url": "https://addsumtech.com/" }
     },
     {
       "@type": "WebSite",
-      "@id": "https://slides.addsum.top/#site",
-      "url": "https://slides.addsum.top/",
+      "@id": "https://slides.addsumtech.com/#site",
+      "url": "https://slides.addsumtech.com/",
       "name": "slide-maker Template Library",
-      "publisher": { "@id": "https://addsum.top/#org" }
+      "publisher": { "@id": "https://addsumtech.com/#org" }
     }
   ]
 }
@@ -218,7 +218,7 @@ footer .sp { flex:1; }
     <img src="/logo-160.png" alt="">
     <span id="footText"></span>
     <span class="sp"></span>
-    <a id="footHome" href="https://addsum.top/">addsum.top</a>
+    <a id="footHome" href="https://addsumtech.com/">addsumtech.com</a>
     <a href="https://github.com/addsumtech/slides_maker">GitHub</a>
   </div>
 </footer>
@@ -226,7 +226,7 @@ footer .sp { flex:1; }
 <script>
 const STR = {
   en: {
-    byline:'by <a href="https://addsum.top/?lang=en">Addsum</a>',
+    byline:'by <a href="https://addsumtech.com/?lang=en">Addsum</a>',
     headline:'Your material. An editable presentation.',
     lede:'Use slide-maker to turn papers, code and documents into a PowerPoint you can keep editing. Start with the video, choose a template for the look, and open an example deck to see a finished result.',
     vlBtn:'Template library', vlShort:'Templates',
@@ -241,7 +241,7 @@ const STR = {
     title:'slide-maker | Editable PPT & Template Library'
   },
   zh: {
-    byline:'<a href="https://addsum.top/cn/">增和科技 Addsum</a> 出品',
+    byline:'<a href="https://addsumtech.com/cn/">增和科技 Addsum</a> 出品',
     headline:'从你的材料，到可编辑的 PPT。',
     lede:'使用 slide-maker，读取论文、代码或文档，整理内容、设计页面，生成可继续修改的 PowerPoint。先看视频了解流程，再从模板库选画风，从完整示例看成品。',
     vlBtn:'模板库', vlShort:'模板库',
@@ -288,7 +288,7 @@ function setLang(lang) {
     history.replaceState(null, '', (lang === 'zh' ? '/cn/' : '/') + (qs ? '?' + qs : '') + hs);
   }
   var fh = document.getElementById('footHome');
-  if (fh) fh.href = lang === 'zh' ? 'https://addsum.top/cn/' : 'https://addsum.top/?lang=en';
+  if (fh) fh.href = lang === 'zh' ? 'https://addsumtech.com/cn/' : 'https://addsumtech.com/?lang=en';
   const lb = document.getElementById('langBtn');
   if (lb) { lb.textContent = lang === 'zh' ? 'EN' : '中文'; lb.setAttribute('aria-label', lang === 'zh' ? 'EN — Switch to English' : '中文 — 切换为中文'); lb.onclick = () => { try { localStorage.setItem('addsum-lang', lang === 'zh' ? 'en' : 'zh'); } catch(e){} setLang(lang === 'zh' ? 'en' : 'zh'); }; }
   for (const k of ['byline','headline','lede','vTitle','vLede','startLink','exTitle','exLede','exBtn','footText']) {
@@ -321,7 +321,7 @@ function setLang(lang) {
       var u = new URL(a.getAttribute('href'), location.href);
       if(/\.addsum\.top$/.test(u.hostname) && u.hostname !== location.hostname){
         var l = document.documentElement.getAttribute('lang') || 'en';
-        document.cookie = 'xlang=' + (l.indexOf('zh') === 0 ? 'zh' : 'en') + '; domain=.addsum.top; path=/; max-age=60';
+        document.cookie = 'xlang=' + (l.indexOf('zh') === 0 ? 'zh' : 'en') + '; domain=.addsumtech.com; path=/; max-age=60';
       }
     }catch(err){}
   }
@@ -333,7 +333,7 @@ function setLang(lang) {
   var lang;
   var q=null; try { q=new URLSearchParams(location.search).get('lang'); } catch(e){}
   var xl=(document.cookie.match(/(?:^|;\s*)xlang=(en|zh)/)||[])[1];
-  if (xl) { try { document.cookie='xlang=; domain=.addsum.top; path=/; max-age=0'; } catch(e){} }
+  if (xl) { try { document.cookie='xlang=; domain=.addsumtech.com; path=/; max-age=0'; } catch(e){} }
   if (q === 'zh' || q === 'en') lang=q; /* URL 参数最高优先 */
   else if (location.pathname.indexOf('/cn') === 0) lang='zh';
   else if (xl === 'zh' || xl === 'en') lang=xl; /* 站间跳转语言意图走 cookie */

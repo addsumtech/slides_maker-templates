@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://slides.addsum.top/sitemap.xml
+Sitemap: https://slides.addsumtech.com/sitemap.xml
