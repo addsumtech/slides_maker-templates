@@ -25,7 +25,7 @@
     "profile": "templates/decks/zh/chengdu/profile.md",
     "kind": "deck",
     "format": "16:9",
-    "slides": 12,
+    "slides": 14,
     "best_for": [
       "旅行",
       "城市指南",
@@ -197,7 +197,7 @@
     "profile": "templates/decks/zh/kids-ai-explainer/profile.md",
     "kind": "deck",
     "format": "16:9",
-    "slides": 16,
+    "slides": 12,
     "best_for": [
       "少儿讲解",
       "科普",
@@ -232,7 +232,7 @@
     "profile": "templates/decks/en/chengdu/profile.md",
     "kind": "deck",
     "format": "16:9",
-    "slides": 12,
+    "slides": 14,
     "best_for": [
       "travel",
       "city guide",
@@ -404,7 +404,7 @@
     "profile": "templates/decks/en/kids-ai-explainer/profile.md",
     "kind": "deck",
     "format": "16:9",
-    "slides": 16,
+    "slides": 12,
     "best_for": [
       "kids explainer",
       "science popularization",

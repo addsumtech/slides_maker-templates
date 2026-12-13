@@ -11,7 +11,7 @@ window.DECKS = [
     "lang": "zh",
     "title": "成都旅行指南",
     "use": "旅行, 城市指南, 文化, 旅游, 生活方式讲解",
-    "pages": 12
+    "pages": 14
   },
   {
     "id": "zh/transformer-talk",
@@ -82,7 +82,7 @@ window.DECKS = [
     "lang": "zh",
     "title": "少儿 AI 小课堂",
     "use": "少儿讲解, 科普, 教学, 概念讲解, 大众科普",
-    "pages": 16
+    "pages": 12
   },
   {
     "id": "en/quarterly-review",
@@ -96,7 +96,7 @@ window.DECKS = [
     "lang": "en",
     "title": "Chengdu Traveller Guide",
     "use": "travel, city guide, culture, tourism, lifestyle explainer",
-    "pages": 12
+    "pages": 14
   },
   {
     "id": "en/transformer-talk",
@@ -167,6 +167,6 @@ window.DECKS = [
     "lang": "en",
     "title": "AI for Kids",
     "use": "kids explainer, science popularization, teaching, concept explainer, general audience",
-    "pages": 16
+    "pages": 12
   }
 ];
