@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>slide-maker | Editable PPT & Template Library</title>
-<meta name="description" content="Browse 30 presentation templates with two palettes and seven page types each. Use slide-maker to build an editable PPTX from your material.">
+<meta name="description" content="Turn papers, code or documents into editable PowerPoint slides with slide-maker. Browse 30 templates in two palettes each and download 12 complete PPTX examples.">
 <link rel="canonical" href="https://slides.addsumtech.com/">
 <link rel="alternate" hreflang="en" href="https://slides.addsumtech.com/">
 <link rel="alternate" hreflang="zh-CN" href="https://slides.addsumtech.com/cn/">
@@ -34,7 +34,7 @@
       "applicationCategory": "BusinessApplication",
       "url": "https://slides.addsumtech.com/",
       "downloadUrl": "https://github.com/addsumtech/slides_maker",
-      "description": "Addsum's open-source AI slide generator: it reads your papers, code and docs inside Codex or Claude Code, then hands back a natively editable PPTX. Real text boxes, real shapes, native charts, speaker notes and click-build animations.",
+      "description": "slide-maker is an open-source AI tool by Addsum. Turn papers, code or documents into editable PowerPoint slides. Choose from 30 templates or use your own deck as a reference. Preview and download 12 complete PPTX examples below.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "license": "https://opensource.org/licenses/MIT",
       "author": { "@type": "Organization", "@id": "https://addsumtech.com/#org", "name": "Addsum", "alternateName": "增和科技", "url": "https://addsumtech.com/" }
@@ -44,6 +44,7 @@
       "@id": "https://slides.addsumtech.com/#site",
       "url": "https://slides.addsumtech.com/",
       "name": "slide-maker Template Library",
+      "inLanguage": ["en", "zh-CN"],
       "publisher": { "@id": "https://addsumtech.com/#org" }
     }
   ]
@@ -68,7 +69,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline:2px solid v
 .brand .name { font-size:18px; font-weight:500; letter-spacing:-.025em; }
 .brand .by { color:var(--mute); font-size:12px; }
 .brand .by a { color:inherit; text-decoration:none; }
-.brand .langpill { margin-left:auto; border:0; padding:8px; background:transparent; color:var(--mute); font-size:13px; cursor:pointer; }
+.brand .langpill { margin-left:auto; border:0; padding:8px; text-decoration:none; background:transparent; color:var(--mute); font-size:13px; cursor:pointer; }
 .brand .btn { padding:8px 13px; font-size:13px; white-space:nowrap; }
 .brand .vlib .short { display:none; }
 .hero-copy { padding:44px 0 32px; }
@@ -134,16 +135,16 @@ footer .sp { flex:1; }
       <img src="/logo-160.png" alt="Addsum">
       <div class="brand-title">
         <span class="name">slide-maker</span>
-        <span class="by" id="byline"></span>
+        <span class="by" id="byline">by <a href="https://addsumtech.com/?lang=en">Addsum</a></span>
       </div>
-      <button class="langpill" id="langBtn" type="button" aria-label="Switch language"></button>
+      <a class="langpill" id="langBtn" href="/cn/" hreflang="zh-CN" aria-label="切换为中文">中文</a>
       <a class="btn primary vlib" id="vlBtn" href="#languages"><span class="full">Template library</span><span class="short">Templates</span></a>
       <a class="btn ghost exlink" id="exBtn" href="#examples">Examples</a>
       <a class="btn ghost" href="https://github.com/addsumtech/slides_maker">GitHub</a>
     </nav>
     <div class="hero-copy">
-      <h1 id="headline"></h1>
-      <p class="lede" id="lede"></p>
+      <h1 id="headline">Your material. An editable presentation.</h1>
+      <p class="lede" id="lede">slide-maker is an open-source AI tool by Addsum. Turn papers, code or documents into editable PowerPoint slides. Choose from 30 templates or use your own deck as a reference. Preview and download 12 complete PPTX examples below.</p>
     </div>
   </div>
 </header>
@@ -152,18 +153,18 @@ footer .sp { flex:1; }
 <section class="wrap vid" id="intro" aria-labelledby="vTitle">
   <div class="vidcard">
     <div class="vidhead">
-      <h2 id="vTitle"></h2>
-      <p id="vLede"></p>
-      <a id="startLink" href="https://github.com/addsumtech/slides_maker#quick-start"></a>
+      <h2 id="vTitle">See how it works</h2>
+      <p id="vLede">In under two minutes, see how to provide your material, confirm the outline and design, review the slides and make edits. The video has English narration and captions.</p>
+      <a id="startLink" href="https://github.com/addsumtech/slides_maker#quick-start">Installation and usage</a>
     </div>
-    <video id="introVid" controls preload="metadata" playsinline></video>
+    <video id="introVid" controls preload="metadata" playsinline poster="/docs/assets/intro-poster-en.jpg?v=20261202b" src="/docs/assets/slide-maker-intro-en.mp4?v=20261202b"></video>
   </div>
 </section>
 
 <section class="wrap" id="languages" aria-labelledby="vlHeadline">
   <div class="vl-head">
-    <h2 id="vlHeadline"></h2>
-    <p class="vl-lede" id="vlLede"></p>
+    <h2 id="vlHeadline">Choose from 30 templates</h2>
+    <p class="vl-lede" id="vlLede">Every template includes two palettes and seven page types, with matching typography and charts. Preview the pages, choose a palette, then paste the prompt into your AI assistant with slide-maker installed and provide your material.</p>
   </div>
   <div class="vl-bar" role="search">
     <label class="vl-search">
@@ -203,8 +204,8 @@ footer .sp { flex:1; }
 
 <section class="wrap ex" id="examples" aria-labelledby="exTitle">
   <div class="ex-head">
-    <h2 id="exTitle"></h2>
-    <p id="exLede"></p>
+    <h2 id="exTitle">Example decks</h2>
+    <p id="exLede">Try editing the six native PowerPoint charts in the <a href="/templates/decks/en/ev-market-report/template.pptx" download>Global EV Market Report</a> or the table in the <a href="/templates/decks/en/transformer-talk/template.pptx" download>Transformer paper talk</a>. Browse each deck online or download its PPTX to use as a design reference.</p>
   </div>
   <div class="ex-grid" id="exGrid"></div>
   <noscript><p class="ex-head">The example decks are listed with JavaScript. The same decks are in the
@@ -216,7 +217,7 @@ footer .sp { flex:1; }
 <footer>
   <div class="wrap inner">
     <img src="/logo-160.png" alt="">
-    <span id="footText"></span>
+    <span id="footText">Produced by Addsum</span>
     <span class="sp"></span>
     <a id="footHome" href="https://addsumtech.com/">addsumtech.com</a>
     <a href="https://github.com/addsumtech/slides_maker">GitHub</a>
@@ -228,14 +229,14 @@ const STR = {
   en: {
     byline:'by <a href="https://addsumtech.com/?lang=en">Addsum</a>',
     headline:'Your material. An editable presentation.',
-    lede:'Use slide-maker to turn papers, code and documents into a PowerPoint you can keep editing. Start with the video, choose a template for the look, and open an example deck to see a finished result.',
+    lede:'slide-maker is an open-source AI tool by Addsum. Turn papers, code or documents into editable PowerPoint slides. Choose from 30 templates or use your own deck as a reference. Preview and download 12 complete PPTX examples below.',
     vlBtn:'Template library', vlShort:'Templates',
     vTitle:'See how it works',
-    vLede:'Under two minutes: provide your material, confirm the outline and the look, build and check every slide, then keep editing by hand or by asking. English narration with captions.',
+    vLede:'In under two minutes, see how to provide your material, confirm the outline and design, review the slides and make edits. The video has English narration and captions.',
     startLink:'Installation and usage',
     exBtn:'Examples',
     exTitle:'Example decks',
-    exLede:'Twelve finished decks, each built from real material for a common use. The template library sets the look; these show what a complete deck contains: KPI grids, native charts, tables, timelines, diagrams, equations, backup slides and a sources page. Flip through one online, or download its .pptx and click into any object. To reuse a deck’s design, give its .pptx to slide-maker as a reference deck.',
+    exLede:'Try editing the six native PowerPoint charts in the <a href="/templates/decks/en/ev-market-report/template.pptx" download>Global EV Market Report</a> or the table in the <a href="/templates/decks/en/transformer-talk/template.pptx" download>Transformer paper talk</a>. Browse each deck online or download its PPTX to use as a design reference.',
     exFlip:'Flip online', exDownload:'Download .pptx', exPages:'{n} slides',
     footText:'Produced by Addsum',
     title:'slide-maker | Editable PPT & Template Library'
@@ -243,14 +244,14 @@ const STR = {
   zh: {
     byline:'<a href="https://addsumtech.com/cn/">增和科技 Addsum</a> 出品',
     headline:'从你的材料，到可编辑的 PPT。',
-    lede:'使用 slide-maker，读取论文、代码或文档，整理内容、设计页面，生成可继续修改的 PowerPoint。先看视频了解流程，再从模板库选画风，从完整示例看成品。',
+    lede:'slide-maker 是增和科技的开源 AI 工具，可以把论文、代码或文档做成可编辑的 PowerPoint。你可以从 30 套模板中选一种风格，也可以提供自己的参考 PPT。下方有 12 份完整的 PPTX 示例，可在线翻阅或下载。',
     vlBtn:'模板库', vlShort:'模板库',
-    vTitle:'3 分钟，看懂制作流程',
+    vTitle:'不到 2 分钟，看懂制作流程',
     vLede:'从提供材料、确认方案，到生成页面、预览评审，看看一份 PPT 是怎么做出来的。',
     startLink:'安装与使用说明',
     exBtn:'完整示例',
     exTitle:'完整示例',
-    exLede:'十二份完整成品，每份用真实材料做一个常见场景。模板库决定画风；这里展示一份完整 deck 里有什么：指标网格、原生图表、表格、时间线、示意图、公式、备用页和来源页。可以在线翻页，也可以下载 .pptx 点开任意对象。想沿用某一份的设计，把它的 .pptx 作为参考 deck 交给 slide-maker。',
+    exLede:'下载<a href="/templates/decks/zh/ev-market-report/template.pptx" download>《全球电动车市场报告》</a>，试着修改里面的 6 张 PowerPoint 原生图表，或打开<a href="/templates/decks/zh/transformer-talk/template.pptx" download>《Transformer 架构精读》</a>编辑表格。每份示例都可以在线翻阅，也可以下载 PPTX 交给 slide-maker 作为设计参考。',
     exFlip:'在线翻页', exDownload:'下载 .pptx', exPages:'{n} 页',
     footText:'增和科技 Addsum 出品',
     title:'slide-maker | 可编辑 PPT 与模板库'
@@ -290,7 +291,19 @@ function setLang(lang) {
   var fh = document.getElementById('footHome');
   if (fh) fh.href = lang === 'zh' ? 'https://addsumtech.com/cn/' : 'https://addsumtech.com/?lang=en';
   const lb = document.getElementById('langBtn');
-  if (lb) { lb.textContent = lang === 'zh' ? 'EN' : '中文'; lb.setAttribute('aria-label', lang === 'zh' ? 'EN — Switch to English' : '中文 — 切换为中文'); lb.onclick = () => { try { localStorage.setItem('addsum-lang', lang === 'zh' ? 'en' : 'zh'); } catch(e){} setLang(lang === 'zh' ? 'en' : 'zh'); }; }
+  if (lb) {
+    const other = lang === 'zh' ? 'en' : 'zh';
+    lb.href = other === 'zh' ? '/cn/' : '/';
+    lb.hreflang = other === 'zh' ? 'zh-CN' : 'en';
+    lb.textContent = other === 'zh' ? '中文' : 'EN';
+    lb.setAttribute('aria-label', other === 'zh' ? '中文 — 切换为中文' : 'EN — Switch to English');
+    lb.onclick = (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      try { localStorage.setItem('addsum-lang', other); } catch(e){}
+      setLang(other);
+    };
+  }
   for (const k of ['byline','headline','lede','vTitle','vLede','startLink','exTitle','exLede','exBtn','footText']) {
     const el = document.getElementById(k);
     if (el) el.innerHTML = t[k];
@@ -311,6 +324,9 @@ function setLang(lang) {
   renderExamples(lang);
   document.title = t.title;
   document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : 'en';
+  const canonical = document.querySelector('link[hreflang="' + document.documentElement.lang + '"]').href;
+  document.querySelector('link[rel="canonical"]').href = canonical;
+  document.querySelector('meta[property="og:url"]').content = canonical;
   if (window.slideMakerLibrary) window.slideMakerLibrary.setLang(lang);   // keep the library in the same language
 }
 (function(){
