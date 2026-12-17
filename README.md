@@ -10,6 +10,6 @@ The skill, agents, scripts and installation instructions live in the [main repos
 
 ## Usage analytics
 
-The two home pages and the deck viewer load `/analytics.js`. On the production host, Google Analytics starts only after the visitor opts in. Switching languages counts as a new page. Searching, opening a template and moving between slides keep the same page. The legacy `/languages/` redirect has no tag.
+The site sends event names to Addsum’s aggregate counter only on the production host. It respects Global Privacy Control, Do Not Track and earlier refusals. It sends no page URL, referrer, text or visitor ID, and uses no analytics cookies. A per-tab timestamp lets the first page view after 30 minutes of inactivity count as a new visit. Without session storage, views still count but visits cannot be estimated. Visit counts do not measure unique visitors.
 
-`template_copy` records a successful copy without the copied text. `deck_download` records a PowerPoint download click. Keep automatic page views off in the Google Analytics tag in Tag Manager, and keep history and search tracking off in GA4. Verify the actual collection requests after any tag change.
+The English and Chinese home pages and the deck viewer load `/analytics.js`. Switching languages counts as a new view. Searching, opening a template and moving between slides keep the same page. The legacy `/languages/` redirect has no counter. `template_copy` records a successful copy and `deck_download` records a PowerPoint download click.

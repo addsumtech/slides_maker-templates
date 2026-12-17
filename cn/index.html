@@ -92,6 +92,7 @@ footer img { width:22px; height:22px; border-radius:4px; }
 footer a { color:var(--mute); text-decoration:none; }
 footer a:hover { color:var(--accent); }
 footer .sp { flex:1; }
+footer #stats { flex-basis:100%; line-height:1.6; }
 @media(max-width:800px) { .vidcard { grid-template-columns:1fr; gap:18px; padding:20px; } .vidhead h2 { font-size:21px; margin-bottom:6px; } .vidhead p { margin-bottom:10px; } }
 @media(max-width:560px) {
   .wrap { padding-left:20px; padding-right:20px; }
@@ -220,6 +221,7 @@ footer .sp { flex:1; }
     <span class="sp"></span>
     <a id="footHome" href="https://addsumtech.com/cn/">addsumtech.com</a>
     <a href="https://github.com/addsumtech/slides_maker">GitHub</a>
+    <span id="stats">本站统计访问、浏览、模板复制和下载点击次数，不使用统计 Cookie，不收集搜索词或复制的内容。</span>
   </div>
 </footer>
 
@@ -238,6 +240,7 @@ const STR = {
     exLede:'Try editing the six native PowerPoint charts in the <a href="/templates/decks/en/ev-market-report/template.pptx" download>Global EV Market Report</a> or the table in the <a href="/templates/decks/en/transformer-talk/template.pptx" download>Transformer paper talk</a>. Browse each deck online or download its PPTX to use as a design reference.',
     exFlip:'Flip online', exDownload:'Download .pptx', exPages:'{n} slides',
     footText:'Produced by Addsum',
+    stats:'We count visits, views, template copies and download clicks without analytics cookies. Search terms and copied text stay private.',
     title:'slide-maker | Editable PPT & Template Library'
   },
   zh: {
@@ -253,6 +256,7 @@ const STR = {
     exLede:'下载<a href="/templates/decks/zh/ev-market-report/template.pptx" download>《全球电动车市场报告》</a>，试着修改里面的 6 张 PowerPoint 原生图表，或打开<a href="/templates/decks/zh/transformer-talk/template.pptx" download>《Transformer 架构精读》</a>编辑表格。每份示例都可以在线翻阅，也可以下载 PPTX 交给 slide-maker 作为设计参考。',
     exFlip:'在线翻页', exDownload:'下载 .pptx', exPages:'{n} 页',
     footText:'增和科技 Addsum 出品',
+    stats:'本站统计访问、浏览、模板复制和下载点击次数，不使用统计 Cookie，不收集搜索词或复制的内容。',
     title:'slide-maker | 可编辑 PPT 与模板库'
   }
 };
@@ -303,7 +307,7 @@ function setLang(lang) {
       setLang(other);
     };
   }
-  for (const k of ['byline','headline','lede','vTitle','vLede','startLink','exTitle','exLede','exBtn','footText']) {
+  for (const k of ['byline','headline','lede','vTitle','vLede','startLink','exTitle','exLede','exBtn','footText','stats']) {
     const el = document.getElementById(k);
     if (el) el.innerHTML = t[k];
   }

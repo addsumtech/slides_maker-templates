@@ -103,6 +103,7 @@ main { flex:1; display:flex; align-items:center; justify-content:center; padding
   <button id="copyBtn"></button>
 </div>
 <div class="hint" id="hint"></div>
+<footer class="hint" id="stats"></footer>
 
 <script>
 const params = new URLSearchParams(location.search);
@@ -141,6 +142,9 @@ if (!deck) {
   document.getElementById('hint').textContent = zh
     ? '方向键翻页，点画面左右半边，或左右滑动。'
     : 'Use arrow keys, click the left / right half of the slide, or swipe.';
+  document.getElementById('stats').textContent = zh
+    ? '本站统计访问、浏览、复制和下载点击次数，不使用统计 Cookie，不收集复制的内容。'
+    : 'We count visits, views, copies and download clicks without analytics cookies or copied text.';
   const dl = document.getElementById('dlBtn');
   dl.textContent = zh ? '下载 .pptx' : 'Download .pptx';
   dl.href = `templates/decks/${id}/template.pptx`;
@@ -169,7 +173,6 @@ if (!deck) {
   };
 
   document.addEventListener('keydown', e => {
-    if (e.target.closest('#usage-choice')) return;
     if (e.key === 'ArrowRight' || e.key === ' ') go(1);
     if (e.key === 'ArrowLeft') go(-1);
     if (e.key === 'Home') goto(1);
