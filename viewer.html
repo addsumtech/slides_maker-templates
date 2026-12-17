@@ -70,6 +70,7 @@ main { flex:1; display:flex; align-items:center; justify-content:center; padding
   .usebar code { display:none; }
 }
 </style>
+<script defer src="/analytics.js"></script>
 </head>
 <body>
 <header>
@@ -161,12 +162,14 @@ if (!deck) {
   cp.textContent = zh ? '复制' : 'Copy';
   cp.onclick = () => {
     navigator.clipboard.writeText(cmd).then(() => {
+      document.dispatchEvent(new Event('template-copied'));
       cp.textContent = zh ? '已复制 ✓' : 'Copied ✓';
       setTimeout(() => { cp.textContent = zh ? '复制' : 'Copy'; }, 1600);
     });
   };
 
   document.addEventListener('keydown', e => {
+    if (e.target.closest('#usage-choice')) return;
     if (e.key === 'ArrowRight' || e.key === ' ') go(1);
     if (e.key === 'ArrowLeft') go(-1);
     if (e.key === 'Home') goto(1);

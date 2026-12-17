@@ -77,6 +77,7 @@
   function copy(text, btn) {
     var old = btn.textContent, settled = false;
     function report(ok) {               // drawn on the button AND announced; never "Copied" for a copy that failed
+      if (ok) document.dispatchEvent(new Event('template-copied'));
       var live = $('vlLive'), msg = ok ? t('copied') : t('copyFailed');
       btn.textContent = ok ? t('copied') : '✕';
       if (live) live.textContent = ok ? msg + ': ' + text : msg;
