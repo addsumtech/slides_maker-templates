@@ -143,8 +143,8 @@ if (!deck) {
     ? '方向键翻页，点画面左右半边，或左右滑动。'
     : 'Use arrow keys, click the left / right half of the slide, or swipe.';
   document.getElementById('stats').textContent = zh
-    ? '本站统计访问、浏览、复制和下载点击次数，不使用统计 Cookie，不收集复制的内容。'
-    : 'We count visits, views, copies and download clicks without analytics cookies or copied text.';
+    ? '浏览器在本地保存上次访问日期，用于统计每日去重浏览器数。本站统计访问、浏览、复制和下载点击次数，不使用统计 Cookie，不收集复制的内容。'
+    : 'We store the last visit date locally to count daily browsers. We count visits, views, copies and download clicks without analytics cookies or copied text.';
   const dl = document.getElementById('dlBtn');
   dl.textContent = zh ? '下载 .pptx' : 'Download .pptx';
   dl.href = `templates/decks/${id}/template.pptx`;
