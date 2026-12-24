@@ -53,7 +53,6 @@
     "en": "An evening lecture for a heritage weekend, 45 minutes",
     "zh": "文化遗产周末的晚间讲座，45 分钟"
    },
-   "play": true,
    "room": "0C0A12",
    "mark": "F0BE5A",
    "about": {
@@ -118,7 +117,6 @@
     "en": "A Saturday evening cooking class, three hours",
     "zh": "周六晚上的烹饪课，三小时"
    },
-   "play": true,
    "room": "1E2A20",
    "mark": "F2A493",
    "about": {
@@ -164,7 +162,6 @@
     "en": "A geography lesson or a public science talk",
     "zh": "地理课，或者一场科普讲座"
    },
-   "play": true,
    "room": "1A2327",
    "mark": "E5BE95",
    "about": {
@@ -204,7 +201,35 @@
    "for": {
     "en": "Residents speak at a town council meeting, 8 minutes",
     "zh": "居民在市议会公开会议上的发言，8 分钟"
-   }
+   },
+   "room": "0E1440",
+   "mark": "D7FF3B",
+   "about": {
+    "en": "Every number is as big as the speed it stands for: 50 is set at 500 points, 30 at 300. Three reasons, the three objections the room will raise and one request, in eight minutes. On one page a bar runs for exactly 48 seconds, the most that a kilometre at 30 can cost.",
+    "zh": "数字有多大，车速就有多快：50 用 500 磅，30 用 300 磅。八分钟里讲三个理由、三个反对意见和一个请求。有一页的长条正好走 48 秒，这就是限速 30 后每公里最多慢下来的时间。"
+   },
+   "sources": [
+    [
+     "Hussain et al., Accident Analysis and Prevention 129, 2019",
+     "https://doi.org/10.1016/j.aap.2019.05.033"
+    ],
+    [
+     "Ambros et al., Accident Analysis and Prevention 232, 2026",
+     "https://doi.org/10.1016/j.aap.2026.108547"
+    ],
+    [
+     "City of Bologna, report on the 30 km/h city, 27 January 2026"
+    ],
+    [
+     "European Commission, Urban Mobility Observatory, on Helsinki, 22 August 2025"
+    ],
+    [
+     "Umweltbundesamt, Wirkungen von Tempo 30, 2017"
+    ],
+    [
+     "Senedd petition 245548 and Welsh Government statement, 29 October 2026"
+    ]
+   ]
   },
   {
    "id": "ink",
@@ -220,7 +245,35 @@
    "for": {
     "en": "A public talk at a museum, 30 minutes",
     "zh": "博物馆的公开讲座，30 分钟"
-   }
+   },
+   "room": "221F1A",
+   "mark": "E2A58F",
+   "about": {
+    "en": "Four years and two months in Huangzhou, and three pieces of writing. The talk reads the scroll of the Cold Food poems beside the life behind it. Its characters were measured one by one on the scan: the second poem is three tenths wider than the first.",
+    "zh": "黄州四年零两个月，三篇诗文。讲座对着《寒食帖》的扫描图，一边读字，一边讲他那几年的日子。帖上的字是一个一个量过的：第二首比第一首宽了三成。"
+   },
+   "sources": [
+    [
+     "Su Shi, Cold Food Observance scroll, National Palace Museum, Taipei, public domain",
+     "https://commons.wikimedia.org/wiki/Category:寒食帖"
+    ],
+    [
+     "Qiao Zhongchang, Illustration to the Second Prose Poem on the Red Cliff, Nelson-Atkins Museum of Art, public domain"
+    ],
+    [
+     "苏轼《到黄州谢表》《答秦太虚书》《与范子丰书》，维基文库"
+    ],
+    [
+     "傅藻《东坡纪年录》，四部丛刊本，维基文库"
+    ],
+    [
+     "《东坡志林·记承天寺夜游》，维基文库"
+    ],
+    [
+     "Rivers and lakes: Natural Earth, public domain",
+     "https://www.naturalearthdata.com/"
+    ]
+   ]
   },
   {
    "id": "comic",
@@ -236,7 +289,39 @@
    "for": {
     "en": "The opening story of a project post-mortem",
     "zh": "项目复盘会的开场故事"
-   }
+   },
+   "room": "1A1813",
+   "mark": "FFD447",
+   "about": {
+    "en": "In 1932 Australia sent machine guns against emus. It did not work. A project team reads the true story as a comic before it opens its own project: who set the goal, what was counted, and which question nobody asked. What is in the balloons was printed in the newspapers of the time or later. The drawings are AI-generated, the two photographs on page 2 are real.",
+    "zh": "1932 年，澳大利亚派机枪去打鸸鹋，没打成。项目组先把这个真实的故事当漫画读一遍，再翻开自己的项目：目标是谁定的，数的是什么数，哪个问题没有人问。气泡里的话都是当年或后来的报纸登过的原话。漫画是 AI 生成的，第 2 页的两张照片是真的。"
+   },
+   "sources": [
+    [
+     "“Machine Guns Sent Against Emu Pest”, The Canberra Times, 3 November 1932",
+     "http://nla.gov.au/nla.news-article2315329"
+    ],
+    [
+     "“Emu War Again”, The Canberra Times, 12 November 1932",
+     "http://nla.gov.au/nla.news-article2317086"
+    ],
+    [
+     "“‘Emu War’ Defended”, The Argus, 19 November 1932",
+     "http://nla.gov.au/nla.news-article4509731"
+    ],
+    [
+     "“New Strategy in a War on the Emu”, The Sunday Herald, 5 July 1953",
+     "http://nla.gov.au/nla.news-article18516559"
+    ],
+    [
+     "State Barrier Fence, Government of Western Australia",
+     "https://www.agric.wa.gov.au/invasive-species/state-barrier-fence-overview"
+    ],
+    [
+     "Photos, page 2: public domain, Wikimedia Commons",
+     "https://commons.wikimedia.org/wiki/File:Lewis_Gun_during_Emu_War.jpg"
+    ]
+   ]
   },
   {
    "id": "soft",
@@ -252,7 +337,47 @@
    "for": {
     "en": "A lunch-break health talk at work, half an hour",
     "zh": "公司午休的健康讲座，半小时"
-   }
+   },
+   "room": "2B2421",
+   "mark": "E8A88F",
+   "about": {
+    "en": "Everybody writes one number on a card: tonight’s bedtime. The talk then follows one evening from this coffee to tomorrow’s alarm, and the light in the same bedroom changes with the hour. Page 10 shows 153 real nights, and not one of them without waking up. The bedroom and the cat are AI-generated.",
+    "zh": "每个人先在卡片上写一个数：今晚几点上床。讲座顺着这一晚往下走，从手里这杯咖啡到明早的闹钟，同一间卧室的光线跟着钟点变。第 10 页是 153 个真实的夜晚，没有一夜是不醒的。卧室和猫是 AI 生成的。"
+   },
+   "sources": [
+    [
+     "Gardiner et al. on caffeine, Sleep 48(4), 2025",
+     "https://doi.org/10.1093/sleep/zsae230"
+    ],
+    [
+     "Brown et al. on light, PLoS Biology 20(3), 2022",
+     "https://doi.org/10.1371/journal.pbio.3001571"
+    ],
+    [
+     "Gardiner et al. on alcohol, Sleep Medicine Reviews 80, 2025",
+     "https://doi.org/10.1016/j.smrv.2024.102030"
+    ],
+    [
+     "Haghayegh et al. on warm baths, Sleep Medicine Reviews 46, 2019",
+     "https://doi.org/10.1016/j.smrv.2019.04.008"
+    ],
+    [
+     "Scullin et al. on writing a list, J. Exp. Psychology: General 147(1), 2018",
+     "https://doi.org/10.1037/xge0000374"
+    ],
+    [
+     "Sleep-EDF Database Expanded, PhysioNet, ODC-BY 1.0",
+     "https://doi.org/10.13026/C2X676"
+    ],
+    [
+     "Windred et al. on regular hours, Sleep 47(1), 2024",
+     "https://doi.org/10.1093/sleep/zsad253"
+    ],
+    [
+     "Trauer et al. on CBT-I, Annals of Internal Medicine 163(3), 2015",
+     "https://doi.org/10.7326/M14-2841"
+    ]
+   ]
   },
   {
    "id": "pixel",
@@ -268,7 +393,51 @@
    "for": {
     "en": "A coding club, one hour",
     "zh": "编程社团的一小时课"
-   }
+   },
+   "room": "0C1020",
+   "mark": "FFC93C",
+   "about": {
+    "en": "Why does a maze game fall apart at level 256? The class starts from eight switches that make one byte and ends at the bug. Every game picture comes out of a small program that was written for this lesson, with its own maze, its own figures and the same mistake inside. You can download it and break it yourself.",
+    "zh": "迷宫游戏为什么到第 256 关就乱了？一节课从组成一个字节的八个开关讲起，一直讲到那个错误。游戏画面都出自专为这节课写的小程序：迷宫和人物是自己设计的，错误是同一个。程序可以下载，自己动手把它弄坏再修好。"
+   },
+   "sources": [
+    [
+     "Don Hodges, Pac-Man’s Split-Screen Level Analyzed and Fixed",
+     "https://web.archive.org/web/2012id_/http://donhodges.com/how_high_can_you_get2.htm"
+    ],
+    [
+     "Jamey Pittman, The Pac-Man Dossier",
+     "https://pacman.holenet.info/"
+    ],
+    [
+     "Chris Lomont, Pac-Man Emulation Guide",
+     "https://www.lomont.org/software/games/pacman/PacmanEmulation.pdf"
+    ],
+    [
+     "Ariane 501 Inquiry Board report, 1996",
+     "https://www-users.cse.umn.edu/~arnold/disasters/ariane5rep.html"
+    ],
+    [
+     "FAA Airworthiness Directive 2015-09-07, Boeing 787",
+     "https://www.federalregister.gov/documents/2015/05/01/2015-10066/airworthiness-directives-the-boeing-company-airplanes"
+    ],
+    [
+     "Letters: font8x8, public domain",
+     "https://github.com/dhepper/font8x8"
+    ],
+    [
+     "PAC-MAN and Donkey Kong are trademarks of their owners, who have nothing to do with this deck."
+    ]
+   ],
+   "extra": [
+    {
+     "file": "level256.py",
+     "name": {
+      "en": "Download the program of the lesson",
+      "zh": "下载课上用的程序"
+     }
+    }
+   ]
   },
   {
    "id": "calendar",
@@ -284,7 +453,47 @@
    "for": {
     "en": "A short history talk",
     "zh": "一场历史短讲"
-   }
+   },
+   "room": "2C2118",
+   "mark": "D8BF98",
+   "about": {
+    "en": "In Rome, the day after 4 October 1582 was the 15th. The talk tears ten days out of a calendar, meets the doctor and the Jesuit who worked out the repair, and shows why some countries took more than three centuries to follow. One myth goes too: the riots over the lost days almost certainly never took place.",
+    "zh": "1582 年 10 月 4 日的第二天，罗马人过的是 15 日。这场短讲从月历上撕掉十天，讲那位医生和那位耶稣会士怎样把历法修好，又为什么有的国家拖了三百多年才跟上。顺便破除一个传说：为“丢掉的日子”闹事的暴动，几乎可以肯定没有发生过。"
+   },
+   "sources": [
+    [
+     "Inter gravissimas, 1582, translated from Clavius’s text, Wikisource",
+     "https://en.wikisource.org/wiki/Translation:Inter_gravissimas"
+    ],
+    [
+     "Calendar (New Style) Act 1750",
+     "https://www.legislation.gov.uk/apgb/Geo2/24/23/data.htm"
+    ],
+    [
+     "U.S. Naval Observatory: calendars and leap years",
+     "https://aa.usno.navy.mil/faq/calendars"
+    ],
+    [
+     "Dates of adoption, Webexhibits",
+     "https://www.webexhibits.org/calendars/year-countries.html"
+    ],
+    [
+     "R. Poole, “Give us our eleven days!”, Past & Present 149, 1995",
+     "https://doi.org/10.1093/past/149.1.95"
+    ],
+    [
+     "National Diet Library, Japan: history of the calendar",
+     "https://www.ndl.go.jp/koyomi/e/history/calendar.html"
+    ],
+    [
+     "Picture, page 4: panel of the Siena Biccherna, public domain",
+     "https://commons.wikimedia.org/wiki/File:Biccherna_Tablet_-_Commission_for_the_Reform_of_the_Calendar_(Pope_Gregory_XIII_Presiding).jpg"
+    ],
+    [
+     "Picture, page 9: Hogarth, An Election Entertainment, National Gallery of Art, CC0",
+     "https://commons.wikimedia.org/wiki/File:William_Hogarth,_An_Election_Entertainment,_1755,_NGA_30363.jpg"
+    ]
+   ]
   },
   {
    "id": "drafting",
@@ -300,7 +509,29 @@
    "for": {
     "en": "A structural design review of the Eiffel Tower",
     "zh": "埃菲尔铁塔的结构方案评审会"
-   }
+   },
+   "room": "10233C",
+   "mark": "F59B76",
+   "about": {
+    "en": "The Eiffel Tower goes through a design review as if it were on the table today: the brief, the loads, the parts, the foundations, the programme and, at the end, the check against the brief. Eight dated photographs from one camera position show it growing.",
+    "zh": "把埃菲尔铁塔当成今天桌上的方案来评审：任务书、荷载、零件、基础、工期，最后逐条对照任务书。八张注明日期的照片从同一个机位拍下，看着它一点点长高。"
+   },
+   "sources": [
+    [
+     "Gustave Eiffel, La Tour de 300 mètres, 1900",
+     "https://archive.org/details/n-0106381-pdf-1-400"
+    ],
+    [
+     "P. Weidman and I. Pinelis, C. R. Mécanique 332, 2004",
+     "https://comptes-rendus.academie-sciences.fr/mecanique/item/10.1016/j.crme.2004.02.021.pdf"
+    ],
+    [
+     "Drawings, pages 5, 6 and 7: Eiffel, 1900, public domain"
+    ],
+    [
+     "Photos, page 11: Théophile Féau, 1887 to 1889, public domain, Wikimedia Commons"
+    ]
+   ]
   },
   {
    "id": "cutpaper",
@@ -316,7 +547,47 @@
    "for": {
     "en": "Story time for children of 5 to 8, 20 minutes",
     "zh": "给 5–8 岁孩子的故事时间，20 分钟"
-   }
+   },
+   "room": "16344F",
+   "mark": "F4B65E",
+   "about": {
+    "en": "A submarine called Button dives through the five layers of the sea, and on every page the children have something to do: hold their breath with the whale, look for the male anglerfish, guess what the deep sea does to a foam cup. Every animal is drawn with PowerPoint shapes.",
+    "zh": "小潜艇“纽扣”一层一层潜下五层大海，每一页孩子都有事可做：和抹香鲸比憋气，找雄的鮟鱇鱼，猜泡沫杯到了深海会变成什么样。所有动物都是用 PowerPoint 的形状画的。"
+   },
+   "sources": [
+    [
+     "NOAA National Ocean Service, How far does light travel in the ocean?",
+     "https://oceanservice.noaa.gov/facts/light_travel.html"
+    ],
+    [
+     "NOAA Ocean Exploration, How deep is the ocean?",
+     "https://oceanexplorer.noaa.gov/facts/ocean-depth.html"
+    ],
+    [
+     "NOAA Ocean Exploration, red animals of the deep sea",
+     "https://oceanexplorer.noaa.gov/facts/red-color.html"
+    ],
+    [
+     "Woods Hole Oceanographic Institution, Daily migration",
+     "https://www.whoi.edu/oceanus/feature/daily-migration/"
+    ],
+    [
+     "MBARI, Deep-sea anglerfish",
+     "https://www.mbari.org/animal/deep-sea-anglerfish/"
+    ],
+    [
+     "MBARI, Sea pig",
+     "https://www.mbari.org/animal/sea-pig/"
+    ],
+    [
+     "Natural History Museum, London, the deepest fish ever filmed",
+     "https://www.nhm.ac.uk/discover/news/2023/april/deepest-ever-fish-filmed-depth-8336-metres.html"
+    ],
+    [
+     "NOAA Fisheries, Sperm whale",
+     "https://www.fisheries.noaa.gov/species/sperm-whale"
+    ]
+   ]
   },
   {
    "id": "vinyl",
@@ -332,7 +603,37 @@
    "for": {
     "en": "A listening evening with one record",
     "zh": "黑胶试听之夜，一张唱片放到底"
-   }
+   },
+   "room": "151517",
+   "mark": "F08A5D",
+   "about": {
+    "en": "One record, five tracks, and the needle goes down five times. Before each one the script says what to listen for, and the page draws it: how many notes every soloist plays, how long each scale lasts, how many times the blues goes round. There is no music in the file. You bring the record.",
+    "zh": "一张唱片，五首曲子，唱针落下五次。每次放之前，讲稿先说该听什么，页面把它画出来：每位乐手吹了多少个音，每个音阶停多久，布鲁斯转了几圈。文件里没有音乐，唱片要自己带。"
+   },
+   "sources": [
+    [
+     "Weimar Jazz Database, The Jazzomat Research Project, ODbL",
+     "https://jazzomat.hfm-weimar.de/download/download.html"
+    ],
+    [
+     "Peter Losin, Miles Ahead: the sessions of 1959",
+     "https://www.plosin.com/milesAhead/Sessions.aspx?s=590302"
+    ],
+    [
+     "Bill Evans, “Improvisation in Jazz”, 1959",
+     "https://cannonball-adderley.com/miles/miles07.htm"
+    ],
+    [
+     "allsolos.com: where each solo begins and ends"
+    ],
+    [
+     "Samuel Barrett, Popular Music 25/2, 2006"
+    ],
+    [
+     "Tape Op on the corrected speed, 2025",
+     "https://tapeop.com/blog/2025/12/13/miles-davis-kind-of-blue-corrected-speed-reissue-from-analogue-productions"
+    ]
+   ]
   },
   {
    "id": "journal",
@@ -348,7 +649,34 @@
    "for": {
     "en": "A paper talk in a group meeting, 30 minutes",
     "zh": "课题组组会的论文导读，30 分钟"
-   }
+   },
+   "room": "16271F",
+   "mark": "A9D3BC",
+   "about": {
+    "en": "One famous paper, five questions that work for any other, and a group that plays referee. You hear the signal on page 2, and on page 9 the noise is counted again from LIGO’s public data. Every curve is plotted from that data.",
+    "zh": "一篇有名的论文，五个对任何论文都管用的问题，全组人来当审稿人。第 2 页能听到信号本身，第 9 页用 LIGO 的公开数据把噪声重新数了一遍。每一条曲线都是用公开数据画的。"
+   },
+   "sources": [
+    [
+     "B. P. Abbott et al., Physical Review Letters 116, 061102, 2016",
+     "https://arxiv.org/abs/1602.03837"
+    ],
+    [
+     "Data: Gravitational Wave Open Science Center",
+     "https://gwosc.org/"
+    ],
+    [
+     "The basic physics of the binary black hole merger GW150914",
+     "https://arxiv.org/abs/1608.01940"
+    ],
+    [
+     "LIGO, the blind injection of 2010",
+     "https://ligo.org/blind-injection"
+    ],
+    [
+     "Pages 7, 8, 9 and 11 are our own simplified calculation from the public data, not the analysis of the paper."
+    ]
+   ]
   },
   {
    "id": "collage",
@@ -364,7 +692,47 @@
    "for": {
     "en": "An evening at a road trip club",
     "zh": "公路旅行俱乐部的分享夜"
-   }
+   },
+   "room": "211B15",
+   "mark": "F2C230",
+   "about": {
+    "en": "Route 66 turned 100 in November 2026. The evening is a guessing game with the old signs beside the road: open or gone? They are cut out of slides that John Margolies took over nearly forty years, now in the Library of Congress, and every answer is one click away.",
+    "zh": "66 号公路在 2026 年 11 月满 100 岁。这一晚拿路边的老招牌玩猜谜：还开着，还是没了？招牌剪自约翰·马戈利斯前后近四十年拍下的幻灯片，现藏美国国会图书馆，点一下就揭晓答案。"
+   },
+   "sources": [
+    [
+     "National Park Service, Route 66 overview",
+     "https://www.nps.gov/articles/route-66-overview.htm"
+    ],
+    [
+     "National Park Service, Arcadia Round Barn",
+     "https://www.nps.gov/places/arcadia-round-barn.htm"
+    ],
+    [
+     "Route 66 in Tucumcari, updated November 2026",
+     "https://www.theroute-66.com/tucumcari.html"
+    ],
+    [
+     "Historic Route 66 Association of Arizona",
+     "https://historic66az.com/all-about-66"
+    ],
+    [
+     "Signs: John Margolies Roadside America Photograph Archive, Library of Congress",
+     "https://www.loc.gov/pictures/collection/mrg/"
+    ],
+    [
+     "Photos, pages 6, 7, 9, 11 and 15: Carol M. Highsmith Archive, Library of Congress",
+     "https://www.loc.gov/pictures/collection/highsm/"
+    ],
+    [
+     "Photo, page 12: Blervis, CC0",
+     "https://commons.wikimedia.org/wiki/File:Roy%27s_Motel_%26_Cafe_at_dusk.jpg"
+    ],
+    [
+     "Map: Natural Earth. Distances: © OpenStreetMap contributors, routed with OSRM",
+     "https://www.openstreetmap.org/copyright"
+    ]
+   ]
   },
   {
    "id": "circuit",
@@ -381,7 +749,43 @@
    "for": {
     "en": "Week one for new hardware engineers",
     "zh": "硬件团队给新同事的第一课"
-   }
+   },
+   "room": "0C2C1F",
+   "mark": "EBCB78",
+   "about": {
+    "en": "The first week in a hardware team starts with one flash of light. Follow it from a drop of molten tin to the wafer and count what gets lost on the way: a hundred rays set out, two arrive. Then the team draws its own chain and looks for the stage where one point is worth the most.",
+    "zh": "硬件团队的第一周，从一道闪光讲起。跟着它从一滴熔化的锡走到晶圆，数一数路上丢了多少：出发一百条光线，到达两条。最后画出自己团队的链条，找哪一环提高一个点最值。"
+   },
+   "sources": [
+    [
+     "ASML, Light and lasers",
+     "https://www.asml.com/en/technology/lithography-principles/light-and-lasers"
+    ],
+    [
+     "ASML, Lenses and mirrors",
+     "https://www.asml.com/en/technology/lithography-principles/lenses-and-mirrors"
+    ],
+    [
+     "ZEISS, EUV lithography",
+     "https://www.zeiss.com/semiconductor-manufacturing-technology/inspiring-technology/euv-lithography.html"
+    ],
+    [
+     "T. Shintake, arXiv 2405.11717",
+     "https://arxiv.org/abs/2405.11717"
+    ],
+    [
+     "H. Kinoshita, J. Vac. Sci. Technol. B 23, 2005",
+     "https://gwern.net/doc/cs/hardware/2005-kinoshita.pdf"
+    ],
+    [
+     "Atomic scattering factors, Center for X-Ray Optics",
+     "https://henke.lbl.gov/optical_constants/"
+    ],
+    [
+     "Photo, page 6: Lawrence Livermore National Laboratory, public domain",
+     "https://commons.wikimedia.org/wiki/File:Extreme_ultraviolet_lithography_tool.jpg"
+    ]
+   ]
   },
   {
    "id": "herbarium",
@@ -397,7 +801,50 @@
    "for": {
     "en": "A weekend talk in a botanic garden",
     "zh": "植物园的周末讲解"
-   }
+   },
+   "room": "1A2118",
+   "mark": "D9A77F",
+   "about": {
+    "en": "In January 1862 a box of orchids reached Darwin. One had a nectary a foot long, and he asked what insect could suck it. The answer was a moth nobody had seen, named in 1903. The talk fills in an empty specimen sheet, page by page, with a pressed flower and a moth from the museum drawers.",
+    "zh": "1862 年 1 月，达尔文收到一箱兰花，其中一朵的花距足有一英尺长。他问：什么昆虫吸得到底？答案是一种谁也没见过的蛾，1903 年才有名字。讲座把一张空白的标本页一步一步填满，用的是压制的兰花和博物馆抽屉里的蛾。"
+   },
+   "sources": [
+    [
+     "Darwin to J. D. Hooker, 25 January 1862, Darwin Correspondence Project",
+     "https://www.darwinproject.ac.uk/letter/DCP-LETT-3411.xml"
+    ],
+    [
+     "Arditti et al., Botanical Journal of the Linnean Society 169, 2012",
+     "https://www.lt-wasserthal.de/page42/files/7.pdf"
+    ],
+    [
+     "Minet et al., Antenor 8(1), 2021",
+     "https://doi.org/10.5281/zenodo.5874636"
+    ],
+    [
+     "Johnson and Anderson, 2010: who pushed whom",
+     "https://link.springer.com/article/10.1007/s12052-009-0192-6"
+    ],
+    [
+     "Photo, page 1: Fábio Olmos, CC BY",
+     "https://www.inaturalist.org/observations/46544341"
+    ],
+    [
+     "Moth, pages 7 and 8: © The Trustees of the Natural History Museum, London, photo Geoff Martin, CC BY 4.0",
+     "https://data.nhm.ac.uk/media/82f4401e-1079-42d5-935d-bc7d7904527b"
+    ],
+    [
+     "Pressed orchid, pages 2 and 8: Naturalis Biodiversity Center, L.1492077, CC0"
+    ],
+    [
+     "Photo, page 12: Étienne Lacroix-Carignan, CC0",
+     "https://www.inaturalist.org/observations/192870312"
+    ],
+    [
+     "Photo, page 13: Marc Riera, CC BY",
+     "https://www.inaturalist.org/observations/208383688"
+    ]
+   ]
   },
   {
    "id": "periodic",
@@ -413,7 +860,43 @@
    "for": {
     "en": "A first chemistry lesson, 45 minutes",
     "zh": "初三化学第一课，45 分钟"
-   }
+   },
+   "room": "12222A",
+   "mark": "7FD0CC",
+   "about": {
+    "en": "The first chemistry lesson begins with the pupil. 700 tiles of 100 grams make a standard adult of 70 kilograms, and eleven elements account for nearly all of them. The same tiles then count atoms, bones and nerve signals, and the 13.8 billion years behind the hydrogen.",
+    "zh": "第一节化学课从学生自己讲起。700 块 100 克的小方块拼成一个 70 公斤的标准成年人，十一种元素几乎占满。接着还是这些方块，数原子、数骨头、数神经信号，最后数到氢背后的 138 亿年。"
+   },
+   "sources": [
+    [
+     "ICRP Publication 23, table 110, BioNumbers 110328",
+     "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=110328"
+    ],
+    [
+     "Fraústo da Silva and Williams, BioNumbers 105403",
+     "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=105403"
+    ],
+    [
+     "IUPAC atomic weights",
+     "https://iupac.qmul.ac.uk/AtWt/"
+    ],
+    [
+     "OpenStax, Chemistry 2e, section 7.1",
+     "https://openstax.org/books/chemistry-2e/pages/7-1-ionic-bonding"
+    ],
+    [
+     "OpenStax, Anatomy and Physiology 2e, section 12.4",
+     "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+    ],
+    [
+     "NASA, Universe overview",
+     "https://science.nasa.gov/universe/overview/"
+    ],
+    [
+     "U.S. Geological Survey, the age of the Earth",
+     "https://pubs.usgs.gov/gip/geotime/age.html"
+    ]
+   ]
   },
   {
    "id": "boardgame",
@@ -429,7 +912,42 @@
    "for": {
     "en": "The opening of a strategy workshop",
     "zh": "策略工作坊的开场"
-   }
+   },
+   "room": "14261C",
+   "mark": "E8C66A",
+   "about": {
+    "en": "One board of 1906 and two rulebooks: under the first the rent goes to the owner, under the second to the public treasury. The workshop follows both games for thirty rounds, then the computer plays five hundred, and at the end the team reads one of its own rules the same way.",
+    "zh": "一张 1906 年的棋盘，两本规则：按第一本，租金归地主；按第二本，租金进公共金库。工作坊把两种玩法各看三十轮，再让电脑下五百局，最后用同样的眼光读一条自己团队的规则。"
+   },
+   "sources": [
+    [
+     "The Landlord’s Game, rules of 1906",
+     "https://landlordsgame.info/games/lg-1906/lg-1906_egc-rules.html"
+    ],
+    [
+     "Lizzie J. Magie, U.S. Patent 748,626, 1904",
+     "https://patents.google.com/patent/US748626A/en"
+    ],
+    [
+     "British Library, Lizzie Magie and the history of Monopoly",
+     "https://www.bl.uk/stories/blogs/posts/lizzie-magie-and-the-history-of-monopoly"
+    ],
+    [
+     "Gneezy and Rustichini, “A Fine Is a Price”, 2000",
+     "https://rady.ucsd.edu/_files/faculty-research/uri-gneezy/fine.pdf"
+    ],
+    [
+     "Christopher Ketcham, “Monopoly Is Theft”, Harper’s Magazine, 2012",
+     "https://harpers.org/2012/10/monopoly-is-theft"
+    ],
+    [
+     "Portrait, page 2: Lizzie Magie, 1892, public domain",
+     "https://commons.wikimedia.org/wiki/File:Lizzie_Magie_-_My_Betrothed,_and_Other_Poems.jpg"
+    ],
+    [
+     "The board is redrawn after the edition of 1906. MONOPOLY is a trademark of Hasbro, which has nothing to do with this deck."
+    ]
+   ]
   },
   {
    "id": "bricks",
@@ -446,7 +964,43 @@
    "for": {
     "en": "A maths club, one hour",
     "zh": "数学社团的一小时课"
-   }
+   },
+   "room": "1B2130",
+   "mark": "F5C33B",
+   "about": {
+    "en": "In how many ways do six bricks with eight studs fit together? The class writes down a guess, counts two bricks by hand, finds 24, and works up to 915,103,765. On the way it meets a number that was printed for years and counted only the towers. The counting program can be downloaded.",
+    "zh": "六块八个凸点的积木，有多少种拼法？全班先写下猜测，再亲手数两块的情形，数出 24 种，最后走到 915,103,765。路上还会碰到一个印了很多年的数，原来它只数了叠成一座塔的情形。数积木的程序可以下载。"
+   },
+   "sources": [
+    [
+     "Søren Eilers, A LEGO Counting problem, University of Copenhagen",
+     "https://web.archive.org/web/2016id_/http://www.math.ku.dk/~eilers/lego.html"
+    ],
+    [
+     "OEIS A112389: the count for 1 to 13 bricks",
+     "https://oeis.org/A112389"
+    ],
+    [
+     "Søren Eilers, Efficient counting of 2 × 4 LEGO brick buildings, 2026",
+     "https://arxiv.org/abs/2611.06986"
+    ],
+    [
+     "University of Copenhagen, news release, 17 December 2026",
+     "https://www.eurekalert.org/news-releases/1156484"
+    ],
+    [
+     "LEGO is a trademark of the LEGO Group, which has nothing to do with this deck."
+    ]
+   ],
+   "extra": [
+    {
+     "file": "count_bricks.py",
+     "name": {
+      "en": "Download the counting program",
+      "zh": "下载数积木的程序"
+     }
+    }
+   ]
   },
   {
    "id": "starlit",
@@ -462,7 +1016,38 @@
    "for": {
     "en": "A letter read aloud at an astronomy club, 15 minutes",
     "zh": "天文学会年末之夜朗读的一封信，15 分钟"
-   }
+   },
+   "room": "0B1430",
+   "mark": "D9B36C",
+   "about": {
+    "en": "A letter to Voyager 1, read aloud with the lights off. The thin line at the foot of every page is one light-day, drawn to scale, and the small star on it shows how far the first sentence has really travelled by then. The pictures are NASA’s own.",
+    "zh": "写给旅行者 1 号的一封信，关了灯念。每页底部那条细线是按比例画的一光日，线上的小星星标出这封信的第一句话此刻真正走到了哪里。照片都是 NASA 的原图。"
+   },
+   "sources": [
+    [
+     "NASA, Voyager",
+     "https://science.nasa.gov/mission/voyager/"
+    ],
+    [
+     "Light time and positions: JPL Horizons",
+     "https://ssd.jpl.nasa.gov/horizons/"
+    ],
+    [
+     "L. A. Morabito, discovery of volcanic activity on Io",
+     "https://arxiv.org/abs/1211.2554"
+    ],
+    [
+     "Cosmic ray counts, page 8: NASA Space Physics Data Facility",
+     "https://spdf.gsfc.nasa.gov/"
+    ],
+    [
+     "Photos: NASA/JPL PIA21746, PIA00013, PIA00379, PIA01971, PIA00335, PIA23645, PIA21741",
+     "https://photojournal.jpl.nasa.gov/catalog/PIA23645"
+    ],
+    [
+     "The spacecraft: NASA’s public 3D model, lit and rendered for this deck"
+    ]
+   ]
   },
   {
    "id": "storybook",
@@ -478,7 +1063,27 @@
    "for": {
     "en": "A picture book to read aloud",
     "zh": "读给孩子听的绘本"
-   }
+   },
+   "room": "26301F",
+   "mark": "F2C14E",
+   "about": {
+    "en": "Two Arctic terns leave the same island on different days, fly south by different ways, and come home one day apart. It really happened: a recorder lighter than a gram wrote down their year, and the last page says what was made up. The watercolours are AI-generated.",
+    "zh": "两只北极燕鸥从同一座小岛出发，日子不同，路也不同，回来时只差一天。这是真事：不到一克重的记录器记下了它们的一年，最后一页写明哪些是编的。水彩画是 AI 生成的。"
+   },
+   "sources": [
+    [
+     "C. P. F. Redfern, Avian Research 12:32, 2021, CC BY 4.0",
+     "https://doi.org/10.1186/s40657-021-00268-3"
+    ],
+    [
+     "Plumage in winter: Arctic tern, Wikipedia",
+     "https://en.wikipedia.org/wiki/Arctic_tern"
+    ],
+    [
+     "Coastlines: Natural Earth, public domain",
+     "https://www.naturalearthdata.com/"
+    ]
+   ]
   },
   {
    "id": "broadsheet",
@@ -494,7 +1099,46 @@
    "for": {
     "en": "A city office reports to the public, 15 minutes",
     "zh": "市环境办公室的年度公众汇报，15 分钟"
-   }
+   },
+   "room": "1E1B18",
+   "mark": "E9B7A8",
+   "about": {
+    "en": "This year’s ozone hole was the seventh largest on record, and the ozone layer is healing. A city office prints both: the morning paper on white, the evening paper on pink. The dots in the news picture are the satellite’s readings for that day, and the thinner the ozone, the larger the dot. The newspaper is invented, the figures are not.",
+    "zh": "今年的臭氧洞是有记录以来第七大，同时臭氧层正在恢复。市环境办公室把两条都印出来：晨报用白纸，晚报用粉纸。新闻图上的网点就是当天卫星的读数，臭氧越薄，点越大。报纸是虚构的，数字不是。"
+   },
+   "sources": [
+    [
+     "NASA and NOAA on the 2026 ozone hole",
+     "https://science.nasa.gov/earth/nasa-noaa-2026-ozone-hole-update"
+    ],
+    [
+     "NASA Ozone Watch, daily data 1979 to 2026",
+     "https://ozonewatch.gsfc.nasa.gov/"
+    ],
+    [
+     "British Antarctic Survey, ozone at Halley",
+     "https://legacy.bas.ac.uk/met/jds/ozone/"
+    ],
+    [
+     "Farman, Gardiner and Shanklin, Nature 315:207, 1985",
+     "https://doi.org/10.1038/315207a0"
+    ],
+    [
+     "Molina and Rowland, Nature 249:810, 1974",
+     "https://doi.org/10.1038/249810a0"
+    ],
+    [
+     "WMO and UNEP, Scientific Assessment of Ozone Depletion: 2026",
+     "https://ozone.unep.org/"
+    ],
+    [
+     "NOAA Ozone Depleting Gas Index",
+     "https://gml.noaa.gov/odgi/"
+    ],
+    [
+     "Photo, page 5: NASA Goddard, CC BY 2.0, cropped and printed in black and white"
+    ]
+   ]
   },
   {
    "id": "scoreboard",
@@ -510,7 +1154,38 @@
    "for": {
     "en": "A coaches’ evening before the new season",
     "zh": "新赛季前的教练晚会"
-   }
+   },
+   "room": "0C1322",
+   "mark": "FFB51F",
+   "about": {
+    "en": "All 104 matches of the 2026 World Cup, counted goal by goal for a club’s own coaches: when goals fall, who scores them, and how often one–nil down is lost. The evening ends with three drills for Tuesday. The stadium is drawn, without badges or trophies.",
+    "zh": "2026 年世界杯的全部 104 场，一个球一个球数过，讲给自己俱乐部的教练听：进球在什么时候来，是谁进的，零比一落后有多少场真的输了。最后是周二就能练的三个项目。球场是画的，没有队徽，也没有奖杯。"
+   },
+   "sources": [
+    [
+     "FIFA match data, all 104 matches",
+     "https://api.fifa.com/api/v3/calendar/matches?idSeason=285023&count=200&language=en"
+    ],
+    [
+     "FIFA Technical Study Group, 18 July 2026",
+     "https://inside.fifa.com/en/news/wenger-48-team-world-cup-2026-tsg-spain-argentina-messi"
+    ],
+    [
+     "Luis de la Fuente after Spain 1–0 Portugal, Goal.com",
+     "https://www.goal.com/en-ug/lists/luis-de-la-fuente-praises-mikel-merino-spain-portugal-world-cup/blt9675776ab8b61bd4"
+    ],
+    [
+     "Al Jazeera on the tournament in numbers, 21 July 2026",
+     "https://www.aljazeera.com/sports/2026/7/21/who-scored-the-most-goals-kept-clean-sheets-made-assists-fifa-world-cup-yellow-cards-saves"
+    ],
+    [
+     "bdnews24 on Cabo Verde, 4 July 2026",
+     "https://bdnews24.com/world-cup-2026/6b9f4075d438"
+    ],
+    [
+     "This deck has nothing to do with FIFA or any team."
+    ]
+   ]
   },
   {
    "id": "wayfinding",
@@ -526,7 +1201,43 @@
    "for": {
     "en": "A design talk",
     "zh": "一场设计分享"
-   }
+   },
+   "room": "14202F",
+   "mark": "F2B705",
+   "about": {
+    "en": "How a diagram of 1933 gave up geography, and why riders believed it more than the clock. The same 117 stations are drawn first to scale and then after Harry Beck’s method, so you can watch the knot in the middle open up. It is our own drawing in our own colours, not the Tube map.",
+    "zh": "1933 年的一张图怎样放弃了地理，乘客又为什么信它胜过信钟表。同样的 117 个车站，先按比例画一遍，再照哈里·贝克的方法画一遍，中间那团乱麻就在眼前打开了。图是自己画的，配色也是自己的，不是官方地铁图。"
+   },
+   "sources": [
+    [
+     "London Transport Museum, Harry Beck’s iconic design",
+     "https://www.ltmuseum.co.uk/collections/stories/design/transforming-tube-map-harry-becks-iconic-design"
+    ],
+    [
+     "V&A, Beck’s sketch and the first pocket map",
+     "https://collections.vam.ac.uk/item/O1103477/"
+    ],
+    [
+     "Z. Guo, “Mind the map!”, Transportation Research Part A 45(7), 2011",
+     "https://doi.org/10.1016/j.tra.2011.04.001"
+    ],
+    [
+     "Roberts et al. on curved and straight metro maps, 2013",
+     "https://www.tubemapcentral.com/articles/Roberts_etal_IJHCS_2013.pdf"
+    ],
+    [
+     "MTA on New York’s subway maps, 2 April 2025",
+     "https://www.mta.info/press-release/mta-unveils-first-fully-redesigned-subway-map-half-century"
+    ],
+    [
+     "Station positions: Wikidata, CC0; Wikipedia, CC BY-SA; © OpenStreetMap contributors, ODbL",
+     "https://www.openstreetmap.org/copyright"
+    ],
+    [
+     "Walking times: Transport for London. Powered by TfL Open Data. Contains OS data © Crown copyright and database rights 2016",
+     "https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service"
+    ]
+   ]
   },
   {
    "id": "receipt",
@@ -542,7 +1253,42 @@
    "for": {
     "en": "The warm-up case for a budget review, 20 minutes",
     "zh": "预算复盘会的热身案例，20 分钟"
-   }
+   },
+   "room": "22201C",
+   "mark": "E6D3A8",
+   "about": {
+    "en": "Before a team opens its own books, it practises on somebody else’s bill: the Moon landings, 25.8 billion dollars, printed as a till receipt. Where did two thirds of it go, how much was committed before anybody landed, what did one flight cost? NASA’s photographs come out as the black dots of a thermal printer.",
+    "zh": "打开自己的账本之前，先拿别人的账单练手：登月，258 亿美元，印成一张收银小票。三分之二花在哪儿，登月之前已经花出去多少，飞一次要多少钱？NASA 的照片印成了热敏打印机的黑点。"
+   },
+   "sources": [
+    [
+     "The Planetary Society, How much did the Apollo program cost?",
+     "https://www.planetary.org/space-policy/cost-of-apollo"
+    ],
+    [
+     "Casey Dreier, The Space Review, 2019",
+     "https://thespacereview.com/article/3737/1"
+    ],
+    [
+     "NASA SP-2008-4407, Exploring the Unknown, volume 7",
+     "https://www.nasa.gov/wp-content/uploads/2023/03/sp-4407-etuv7.pdf"
+    ],
+    [
+     "CBS News on Buzz Aldrin’s travel claim",
+     "https://www.cbsnews.com/news/buzz-aldrins-33-31-moon-mission-travel-expense-report"
+    ],
+    [
+     "NASA, The decision to go to the Moon",
+     "https://www.nasa.gov/history/the-decision-to-go-to-the-moon/"
+    ],
+    [
+     "NASA, Lunar rocks and soils",
+     "https://curator.jsc.nasa.gov/lunar/"
+    ],
+    [
+     "Photos: NASA, public domain, converted to printer dots"
+    ]
+   ]
   },
   {
    "id": "chalkboard",
@@ -558,7 +1304,35 @@
    "for": {
     "en": "A maths lesson in lower secondary school, 45 minutes",
     "zh": "初二数学的一节课，45 分钟"
-   }
+   },
+   "room": "17271E",
+   "mark": "F2D16B",
+   "about": {
+    "en": "A 65-inch television: which edge is 65 inches long? From there the class cuts out four equal triangles, lays them down twice, and has proved the theorem. The picture in the title is the one Zhao Shuang explained more than 1,700 years ago. Paper, scissors and a ruler are enough.",
+    "zh": "电视说的 65 寸，量的是哪条边？从这个问题开始，全班剪出四个一样的直角三角形，摆两次，勾股定理就证出来了。标题里的“一张图”，就是赵爽一千七百多年前讲过的那张。准备纸、剪刀和直尺就够了。"
+   },
+   "sources": [
+    [
+     "《周髀算经》，赵爽注，维基文库",
+     "https://zh.wikisource.org/wiki/周髀算經"
+    ],
+    [
+     "《九章算术》卷九“勾股”，维基文库",
+     "https://zh.wikisource.org/wiki/九章算術"
+    ],
+    [
+     "曲安京《商高、赵爽与刘徽关于勾股定理的证明》，1996",
+     "https://www.math.sinica.edu.tw/media/pdf/d203/20304.pdf"
+    ],
+    [
+     "Stanford Encyclopedia of Philosophy, Pythagoras",
+     "https://plato.stanford.edu/entries/pythagoras/"
+    ],
+    [
+     "第 10 页书影：《周髀算经》，公有领域",
+     "https://commons.wikimedia.org/wiki/File:Shanghai_周髀算經二卷一卷.pdf"
+    ]
+   ]
   },
   {
    "id": "airmail",
@@ -574,7 +1348,34 @@
    "for": {
     "en": "A Friday briefing for a freight team",
     "zh": "国际货运团队的周五短会"
-   }
+   },
+   "room": "151C35",
+   "mark": "F2A0A6",
+   "about": {
+    "en": "March 1928. The first airmail from France to South America takes fifteen days instead of seven, because somebody on a dock in Recife switched two piles of bags. A freight team of today follows the line from one hand-over to the next and fills in the label for a lane of its own. The photographs come from the airline’s booklet of 1928.",
+    "zh": "1928 年 3 月，法国到南美的第一批航空信本该走七天，却走了十五天，其中一段耽误，是累西腓码头上有人把两堆邮袋弄反了。今天的货运团队顺着这条线，一次交接一次交接地看过去，最后给自己的一条线路填标签。照片出自航空公司 1928 年的小册子。"
+   },
+   "sources": [
+    [
+     "Compagnie Générale Aéropostale, booklet of 1928, public domain",
+     "https://fr.wikisource.org/wiki/Livre:Compagnie_generale_aeropostale_-_L%27Histoire_d%27une_grande_ligne_aerienne,_1928.djvu"
+    ],
+    [
+     "Daniel V. Gribbin, A Decade of South Atlantic Airmail"
+    ],
+    [
+     "Le Temps, 1928 to 1931, reports on the airline",
+     "http://postale.free.fr/aeropostale/bnf/releves-aeropostale-le-temps.html"
+    ],
+    [
+     "L’Envol des Pionniers, Toulouse: Jean Mermoz",
+     "https://www.lenvol-des-pionniers.com/wp-content/uploads/2024/07/jean-mermoz-biographie.pdf"
+    ],
+    [
+     "Coastlines: Natural Earth, public domain",
+     "https://www.naturalearthdata.com/"
+    ]
+   ]
   },
   {
    "id": "tally",
@@ -590,7 +1391,36 @@
    "for": {
     "en": "A year-end review for volunteers, 25 minutes",
     "zh": "志愿者小组的年终复盘，25 分钟"
-   }
+   },
+   "room": "10123A",
+   "mark": "C6F432",
+   "about": {
+    "en": "A year-end review for people who edit Wikipedia in their free time. The numbers are drawn in the squares and strokes you would count with by hand, blue for the readers and green for the editors, until one dot stands for all of us. Then the group decides what to do with next year’s twelve evenings.",
+    "zh": "写给业余时间编辑维基百科的人的年终复盘。数字都用手工计数的方格和划线来画，蓝色是读者，黄绿色是编辑者，直到最后一个小点就代表我们所有人。然后大家决定：明年的十二个晚上怎么用。"
+   },
+   "sources": [
+    [
+     "Wikimedia Statistics, English Wikipedia",
+     "https://stats.wikimedia.org/#/en.wikipedia.org"
+    ],
+    [
+     "Wikimedia Foundation, audited accounts 2025–26"
+    ],
+    [
+     "Marshall Miller, Diff, 17 October 2025",
+     "https://diff.wikimedia.org/2025/10/17/new-user-trends-on-wikipedia/"
+    ],
+    [
+     "Halfaker et al., American Behavioral Scientist 57(5), 2013",
+     "https://doi.org/10.1177/0002764212469365"
+    ],
+    [
+     "Wikimedia Foundation, evaluation of 80 editing events, 2015"
+    ],
+    [
+     "This deck is not made or endorsed by the Wikimedia Foundation."
+    ]
+   ]
   },
   {
    "id": "editorial",
@@ -606,7 +1436,29 @@
    "for": {
     "en": "A guided tour of a photography exhibition, 30 minutes",
     "zh": "摄影展的导览，30 分钟"
-   }
+   },
+   "room": "171512",
+   "mark": "E59A85",
+   "about": {
+    "en": "Sixty snow crystals by Wilson Bentley are all catalogued as “circa 1890”. With his own list from the winter of 1901 to 1902, thirteen of them get back the day they fell, and the tour walks past them in that order. The matching was done for this deck. The Smithsonian has not confirmed it.",
+    "zh": "威尔逊·本特利的六十张雪花照片，档案上一律写着“约 1890 年”。对照他自己 1901–1902 年冬天的清单，其中十三张找回了落下的那一天，导览就按这个顺序往前走。配对是为这套 PPT 做的，史密森尼没有确认过。"
+   },
+   "sources": [
+    [
+     "Photographs: Smithsonian Institution Archives, Record Unit 31, no known copyright in the United States",
+     "https://siarchives.si.edu/"
+    ],
+    [
+     "W. A. Bentley, The Guide to Nature 1, 1909",
+     "https://archive.org/details/guidetonature01agas"
+    ],
+    [
+     "W. A. Bentley, Studies among the Snow Crystals, Monthly Weather Review, 1902"
+    ],
+    [
+     "Keith C. Heidorn, The Snowflake Man of Vermont, The Public Domain Review"
+    ]
+   ]
   },
   {
    "id": "interface",
@@ -622,7 +1474,26 @@
    "for": {
     "en": "A product launch, seven minutes",
     "zh": "产品发布演示，7 分钟"
-   }
+   },
+   "room": "131824",
+   "mark": "8DB2FF",
+   "about": {
+    "en": "slide-maker introduces itself with a deck that it built. You see what is only a picture and what can be edited, one page in thirty looks, and two mistakes that its checks really caught. The windows are drawings. slide-maker has no program of its own, it works inside your AI assistant.",
+    "zh": "slide-maker 用一份自己做的 PPT 介绍自己：哪些只是图片，哪些能改；同一页的三十种样子；还有检查时真的抓到的两个错。页面上的窗口是画的：slide-maker 没有自己的软件界面，它在你的 AI 助手里工作。"
+   },
+   "sources": [
+    [
+     "slide-maker on GitHub: README, requirements and licence",
+     "https://github.com/addsumtech/slides_maker"
+    ],
+    [
+     "Hussain et al., Accident Analysis and Prevention 129, 2019, for the example page",
+     "https://doi.org/10.1016/j.aap.2019.05.033"
+    ],
+    [
+     "Pages shown on pages 5, 6, 7, 9 and 10: made with slide-maker for this deck"
+    ]
+   ]
   }
  ],
  "credits": [

@@ -15,7 +15,7 @@
       decks: {
         search: 'Search by template, topic or occasion',
         headline: function (n) { return n + ' templates, each shown in a finished deck'; },
-        lede: 'Every template has a complete deck on a real topic. Stained glass, Recipe card and Topographic map can be opened now: click through them as you would on stage, read the script and download the file. The others open their template pages. ' +
+        lede: 'Every template has a complete deck on a real topic. Open one and click through it as you would on stage, read the script and download the file. ' +
           'When one suits you, copy its prompt and bring your own material.'
       },
       templates: {
@@ -42,7 +42,7 @@
       decks: {
         search: '搜索模板、主题或场合',
         headline: function (n) { return n + ' 套模板，每套都做好了一份 PPT'; },
-        lede: '每套模板都用一个真实的题目做了一份完整的 PPT。彩绘玻璃、食谱卡、等高线地形图这三套已经可以点开，像在台上那样一步一步放，也能看讲稿、下载文件；其余的点开是模板页面。看中哪套，就复制它的提示词，换成你自己的材料。'
+        lede: '每套模板都用一个真实的题目做了一份完整的 PPT。点开任何一套，都能像在台上那样一步一步放，也能看讲稿、下载文件。看中哪套，就复制它的提示词，换成你自己的材料。'
       },
       templates: {
         search: '搜索模板名称或主题',
@@ -178,16 +178,11 @@
 
   function deckCard(x) {
     var d = x.deck, page = '/deck.html?deck=' + x.id + (state.lang === 'zh' ? '&lang=zh' : '');
-    // a deck that can be played has its own page; the others still open the template's dialog
-    function opener(attrs, kids) {
-      if (d.play) return el('a', Object.assign({ href: page }, attrs), kids);
-      return el('button', Object.assign({ type: 'button', on: { click: function (e) { openDetail(x.id, e.currentTarget); } } }, attrs), kids);
-    }
     return el('article', { 'class': 'vl-card', id: 'card-' + x.id, 'data-id': x.id }, [
-      opener({ 'class': 'vl-cover', tabindex: '-1', 'aria-hidden': 'true' }, [
+      el('a', { href: page, 'class': 'vl-cover', tabindex: '-1', 'aria-hidden': 'true' }, [
         el('img', { src: DECKS + 'covers/' + x.id + '.webp', alt: '', loading: 'lazy', decoding: 'async', width: '960', height: '540' })]),
       el('div', { 'class': 'vl-crow' }, [
-        el('h3', { 'class': 'vl-title' }, [opener({ text: L(x.name) })]),
+        el('h3', { 'class': 'vl-title' }, [el('a', { href: page, text: L(x.name) })]),
         el('span', { 'class': 'vl-dots' }, x.grounds.map(function (g) { return el('i', { style: 'background:' + hex(g.swatches.ground), title: L(g.label) }); })),
         el('button', { 'class': 'vl-copy', type: 'button', text: t('copyPrompt'),
           on: { click: function (e) { copy(templatePrompt(groundOf(x)), e.currentTarget); } } })

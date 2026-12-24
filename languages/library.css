@@ -52,9 +52,9 @@
 #languages .vl-card:hover .vl-cover { transform:translateY(-3px); box-shadow:0 0 0 1px rgba(36,39,44,.14), 0 2px 4px rgba(36,39,44,.08), 0 22px 36px -14px rgba(36,39,44,.42); }
 #languages .vl-crow { display:flex; align-items:center; gap:10px; margin-top:14px; }
 #languages .vl-title { margin:0; font-size:20px; line-height:1.35; font-weight:650; letter-spacing:-.012em; }
-#languages .vl-title :is(a, button) { all:unset; cursor:pointer; }
-#languages .vl-card:hover .vl-title :is(a, button) { color:var(--accent); }
-#languages .vl-title :is(a, button):focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:3px; }
+#languages .vl-title a { all:unset; cursor:pointer; }
+#languages .vl-card:hover .vl-title a { color:var(--accent); }
+#languages .vl-title a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:3px; }
 #languages .vl-dots { display:inline-flex; flex:none; }
 #languages .vl-dots i { width:14px; height:14px; border-radius:50%; border:1px solid rgba(0,0,0,.2); }
 #languages .vl-dots i + i { margin-left:-4px; }
