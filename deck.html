@@ -378,9 +378,11 @@ footer a { color:inherit; }
   });
   $('main').hidden = false;
   document.head.append(Object.assign(document.createElement('script'), { src:'/analytics.js' }));   // only for a deck that exists
-  const m = location.hash.match(/^#p(\d+)(?:-(\d+))?$/);
-  const p = m ? Math.min(n, Math.max(1, +m[1])) - 1 : 0;
-  goto(p, m && m[2] ? Math.min(+m[2], pages[p].clicks.length) : 0);
+  const open = () => {
+    const m = location.hash.match(/^#p(\d+)(?:-(\d+))?$/), p = m ? Math.min(n, Math.max(1, +m[1])) - 1 : 0;
+    goto(p, m && m[2] ? Math.min(+m[2], pages[p].clicks.length) : 0);
+  };
+  open(); addEventListener('hashchange', open);
 })();
 </script>
 </body>

@@ -241,7 +241,8 @@
     var credits = $('vlCredits');
     credits.hidden = templates || !shown.length;
     credits.replaceChildren(t('coverPhotos'));
-    state.credits.forEach(function (c, i) { credits.append(i ? '; ' : '', el('a', { href: c[1], rel: 'noopener', text: c[0] })); });
+    state.credits.forEach(function (c, i) {                     // "name in English / name in Chinese: photographer"
+      credits.append(i ? '; ' : '', el('a', { href: c[1], rel: 'noopener', text: c[0].replace(/^(.+?) \/ (.+?): /, state.lang === 'zh' ? '$2：' : '$1: ') })); });
     $('vlEmptyText').textContent = t('empty')(state.q.trim());
     if ($('vlQ').value !== state.q) $('vlQ').value = state.q;
   }
