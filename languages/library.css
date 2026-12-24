@@ -1,5 +1,19 @@
 /* Template previews share the home page's colour and typography tokens. */
 #languages { padding-top:52px; scroll-margin-top:0; }
+#languages .vl-head { display:grid; grid-template-columns:minmax(0, 1fr) auto; column-gap:32px; align-items:start; }
+#languages .vl-head :is(h2, p) { grid-column:1; }
+/* what the section shows: the finished decks, or the templates they were made with */
+#languages .vl-view { grid-column:2; grid-row:1 / span 2; display:flex; padding:4px; border-radius:10px; background:#e6e9ee; }
+#languages .vl-view button { border:0; border-radius:7px; background:transparent; color:var(--mute); padding:9px 20px; font:inherit; font-size:15px; font-weight:650;
+  white-space:nowrap; cursor:pointer; }
+#languages .vl-view button:hover { color:var(--ink); }
+#languages .vl-view button[aria-pressed="true"] { background:var(--card); color:var(--ink); box-shadow:0 1px 3px rgba(36,39,44,.22); }
+#languages .vl-view button:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+@media (max-width:760px) {
+  #languages .vl-head { grid-template-columns:minmax(0, 1fr); }
+  #languages .vl-view { grid-column:1; grid-row:auto; order:-1; margin-bottom:22px; }
+  #languages .vl-view button { flex:1; }
+}
 #languages .vl-head h2 { font-size:clamp(25px, 3vw, 32px); line-height:1.3; margin:0 0 12px; font-weight:650;
   letter-spacing:-0.015em; max-width:860px; }
 #languages .vl-lede { color:var(--mute); font-size:15px; line-height:1.8; max-width:760px; margin:0; }
@@ -21,41 +35,72 @@
   font-weight:700; font-family:inherit; }
 #languages .vl-toggle button[aria-pressed="true"] { background:var(--ink); color:#fff; }
 #languages .vl-toggle button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+@media (max-width:640px) {
+  #languages .vl-toggle { display:grid; width:100%; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:1px; background:var(--line); }
+  #languages .vl-toggle button { background:var(--card); padding:11px 8px; }
+}
 #languages .vl-count { color:var(--mute); font-size:13px; margin-left:auto; }
 
-/* ---------- grid + cards ---------- */
-#languages .vl-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:20px; padding-bottom:20px; }
-@media (max-width:1040px) { #languages .vl-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
-@media (max-width:640px) { #languages .vl-grid { grid-template-columns:minmax(0, 1fr); gap:18px; } }
-#languages .vl-card { position:relative; background:var(--card); border:1px solid var(--line); border-radius:9px; overflow:hidden;
+/* ---------- the wall of covers: the covers bring the colour, everything else keeps quiet ---------- */
+#languages .vl-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:44px 28px; padding-bottom:28px; }
+@media (max-width:1000px) { #languages .vl-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:36px 22px; } }
+@media (max-width:640px) { #languages .vl-grid { grid-template-columns:minmax(0, 1fr); gap:34px; } }
+#languages .vl-card { display:flex; flex-direction:column; min-width:0; }
+#languages .vl-cover { display:block; padding:0; border:0; width:100%; background:none; cursor:pointer; line-height:0; border-radius:6px; overflow:hidden;
+  box-shadow:0 0 0 1px rgba(36,39,44,.10), 0 1px 2px rgba(36,39,44,.08), 0 10px 24px -10px rgba(36,39,44,.28); transition:box-shadow .2s, transform .2s; }
+#languages .vl-cover img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; display:block; }
+#languages .vl-card:hover .vl-cover { transform:translateY(-3px); box-shadow:0 0 0 1px rgba(36,39,44,.14), 0 2px 4px rgba(36,39,44,.08), 0 22px 36px -14px rgba(36,39,44,.42); }
+#languages .vl-crow { display:flex; align-items:center; gap:10px; margin-top:14px; }
+#languages .vl-title { margin:0; font-size:20px; line-height:1.35; font-weight:650; letter-spacing:-.012em; }
+#languages .vl-title :is(a, button) { all:unset; cursor:pointer; }
+#languages .vl-card:hover .vl-title :is(a, button) { color:var(--accent); }
+#languages .vl-title :is(a, button):focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:3px; }
+#languages .vl-dots { display:inline-flex; flex:none; }
+#languages .vl-dots i { width:14px; height:14px; border-radius:50%; border:1px solid rgba(0,0,0,.2); }
+#languages .vl-dots i + i { margin-left:-4px; }
+#languages .vl-for { margin:4px 0 0; color:var(--mute); font-size:14px; line-height:1.6; }
+#languages .vl-for :is(b, span) { display:block; }
+#languages .vl-for b { font-weight:500; color:var(--ink); }
+#languages .vl-copy { margin-left:auto; flex:none; border:0; background:none; padding:4px 0; min-height:28px; font:inherit; font-size:13px; font-weight:650; color:var(--ink); cursor:pointer;
+  text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:4px; white-space:nowrap; }
+#languages .vl-copy:hover { color:var(--accent); text-decoration-color:currentColor; }
+#languages .vl-copy:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:3px; }
+/* ---------- the template view: a sheet of pages, the palettes, what it is good for ---------- */
+#languages .vl-templates { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:20px; padding-bottom:20px; }
+@media (max-width:1040px) { #languages .vl-templates { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+@media (max-width:640px) { #languages .vl-templates { grid-template-columns:minmax(0, 1fr); gap:18px; } }
+#languages .vl-templates .vl-card { position:relative; background:var(--card); border:1px solid var(--line); border-radius:9px; overflow:hidden;
   display:flex; flex-direction:column; min-width:0; transition:border-color .15s; }
-#languages .vl-card:hover, #languages .vl-card:focus-within { border-color:#a3aab3; }
-#languages .vl-sheet { display:block; position:relative; padding:0; border:0; background:#e7e9ed; cursor:zoom-in; line-height:0; width:100%; }
-#languages .vl-sheet img { width:100%; height:auto; aspect-ratio:7/4; object-fit:cover; display:block; }
-#languages .vl-sheet:focus-visible { outline:3px solid var(--accent); outline-offset:-3px; }
-#languages .vl-crow { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:12px 16px 0; }
+#languages .vl-templates .vl-card:hover, #languages .vl-templates .vl-card:focus-within { border-color:#a3aab3; }
+#languages .vl-templates .vl-sheet { display:block; position:relative; padding:0; border:0; background:#e7e9ed; cursor:zoom-in; line-height:0; width:100%; }
+#languages .vl-templates .vl-sheet img { width:100%; height:auto; aspect-ratio:7/4; object-fit:cover; display:block; }
+#languages .vl-templates .vl-sheet:focus-visible { outline:3px solid var(--accent); outline-offset:-3px; }
+#languages .vl-templates .vl-crow { display:flex; align-items:center; gap:8px; margin:0; flex-wrap:wrap; padding:12px 16px 0; }
+#languages .vl-templates .vl-cbody { padding:12px 16px 16px; display:flex; flex-direction:column; gap:10px; flex:1; }
+#languages .vl-templates .vl-cname { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+#languages .vl-templates .vl-cname h3 { margin:0; font-size:18px; font-weight:650; letter-spacing:-0.01em; }
+#languages .vl-templates .vl-cname h3 button { all:unset; cursor:pointer; }
+#languages .vl-templates .vl-cname h3 button:hover { color:var(--accent); }
+#languages .vl-templates .vl-cname h3 button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:3px; }
+#languages .vl-tags { display:flex; flex-wrap:wrap; gap:6px 12px; min-height:20px; }
+#languages .vl-tags button { border:0; background:transparent; color:var(--mute); font:inherit; font-size:12px;
+  min-width:24px; min-height:24px; padding:0; cursor:pointer; }
+#languages .vl-tags button:hover { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+#languages .vl-tags button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+#languages .vl-templates .vl-cfoot { display:flex; gap:8px; margin-top:auto; padding-top:4px; flex-wrap:wrap; }
+#languages .vl-templates .vl-cfoot .btn { padding:7px 10px; font-size:12px; }
+#languages .vl-templates .vl-cfoot .btn.primary { background:var(--ink); color:#fff; border:1px solid var(--ink); }
+#languages .vl-templates .vl-cfoot .btn.primary:hover, #languages .vl-templates .vl-cfoot .btn.primary:focus-visible { background:var(--accent); border-color:var(--accent); }
+/* the palettes of a template, on its card and in its dialog */
 #languages .vl-grounds { display:flex; gap:6px; flex-wrap:wrap; }
 #languages .vl-grounds button { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:transparent;
   border-radius:5px; padding:4px 8px 4px 6px; font:inherit; font-size:12px; color:var(--mute); cursor:pointer; }
 #languages .vl-grounds button i { width:14px; height:14px; border-radius:50%; border:1px solid rgba(0,0,0,.18); flex:none; }
 #languages .vl-grounds button[aria-pressed="true"] { border-color:var(--ink); color:var(--ink); font-weight:700; }
 #languages .vl-grounds button:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
-#languages .vl-cbody { padding:12px 16px 16px; display:flex; flex-direction:column; gap:10px; flex:1; }
-#languages .vl-cname { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
-#languages .vl-cname h3 { margin:0; font-size:18px; font-weight:650; letter-spacing:-0.01em; }
-#languages .vl-cname h3 button { all:unset; cursor:pointer; }
-#languages .vl-cname h3 button:hover { color:var(--accent); }
-#languages .vl-cname h3 button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:3px; }
 #languages .vl-blurb { margin:0; color:var(--mute); font-size:14px; line-height:1.8; }
-#languages .vl-tags { display:flex; flex-wrap:wrap; gap:6px 12px; min-height:20px; }
-#languages .vl-tags button { border:0; background:transparent; color:var(--mute); font:inherit; font-size:12px;
-  min-width:24px; min-height:24px; padding:0; cursor:pointer; }
-#languages .vl-tags button:hover { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
-#languages .vl-tags button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-#languages .vl-cfoot { display:flex; gap:8px; margin-top:auto; padding-top:4px; flex-wrap:wrap; }
-#languages .vl-cfoot .btn { padding:7px 10px; font-size:12px; }
-#languages .vl-cfoot .btn.primary { background:var(--ink); color:#fff; border:1px solid var(--ink); }
-#languages .vl-cfoot .btn.primary:hover, #languages .vl-cfoot .btn.primary:focus-visible { background:var(--accent); border-color:var(--accent); }
+#languages .vl-credits { margin:0; color:var(--mute); font-size:12.5px; line-height:1.8; }
+#languages .vl-credits a { color:inherit; text-underline-offset:3px; }
 #languages .vl-empty { text-align:center; color:var(--mute); padding:40px 0 60px; }
 #languages .vl-status { color:var(--mute); padding:30px 0; }
 
@@ -101,5 +146,5 @@
 #languages .vl-copyrow span { flex:1; min-width:0; font-size:13.5px; overflow-wrap:anywhere; line-height:1.5; }
 #languages .vl-copyrow .btn { padding:5px 11px; font-size:12.5px; flex:none; }
 @media (prefers-reduced-motion:reduce) {
-  #languages .vl-card, #languages .vl-card:hover { transition:none; transform:none; }
+  #languages .vl-cover, #languages .vl-card:hover .vl-cover { transition:none; transform:none; }
 }

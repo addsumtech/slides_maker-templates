@@ -1,7 +1,7 @@
 (() => {
   if (location.origin !== 'https://slides.addsumtech.com' || window !== top) return;
   const viewer = location.pathname === '/viewer.html';
-  if (!viewer && !/^\/(?:cn\/)?(?:index\.html)?$/.test(location.pathname)) return;
+  if (!viewer && !/^\/(?:cn\/)?(?:index\.html|deck\.html)?$/.test(location.pathname)) return;
   const deck = viewer && (new URLSearchParams(location.search).get('deck') || 'en/transformer-talk');
   if (viewer && !window.DECKS?.some(item => item.id === deck)) return;
 

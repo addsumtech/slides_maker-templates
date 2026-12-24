@@ -127,7 +127,7 @@ footer #stats { flex-basis:100%; line-height:1.6; }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none!important; } }
 </style>
 <script src="/decks.js?v=20261213"></script>
-<link rel="stylesheet" href="/languages/library.css?v=20261206a">
+<link rel="stylesheet" href="/languages/library.css?v=20261225b">
 <script defer src="/analytics.js"></script>
 </head>
 <body>
@@ -141,7 +141,7 @@ footer #stats { flex-basis:100%; line-height:1.6; }
       </div>
       <a class="langpill" id="langBtn" href="/" hreflang="en" aria-label="Switch to English">EN</a>
       <a class="btn primary vlib" id="vlBtn" href="#languages"><span class="full">模板库</span><span class="short">模板库</span></a>
-      <a class="btn ghost exlink" id="exBtn" href="#examples">完整示例</a>
+      <a class="btn ghost exlink" id="exBtn" href="#examples">更多作品</a>
       <a class="btn ghost" href="https://github.com/addsumtech/slides_maker">GitHub</a>
     </nav>
     <div class="hero-copy">
@@ -165,8 +165,9 @@ footer #stats { flex-basis:100%; line-height:1.6; }
 
 <section class="wrap" id="languages" aria-labelledby="vlHeadline">
   <div class="vl-head">
-    <h2 id="vlHeadline">30 套模板，选一套开始</h2>
-    <p class="vl-lede" id="vlLede">每套都有两种配色、七类页面，以及配套的字体和图表。点开样张看完整页面，选好配色后复制提示词，粘贴到已安装 slide-maker 的 AI 助手中，并提供你的材料。</p>
+    <div class="vl-view" id="vlView" role="group"></div>
+    <h2 id="vlHeadline">30 套模板，每套都做好了一份 PPT</h2>
+    <p class="vl-lede" id="vlLede">每套模板都用一个真实的题目做了一份完整的 PPT。彩绘玻璃、食谱卡、等高线地形图这三套已经可以点开，像在台上那样一步一步放，也能看讲稿、下载文件；其余的点开是模板页面。看中哪套，就复制它的提示词，换成你自己的材料。</p>
   </div>
   <div class="vl-bar" role="search">
     <label class="vl-search">
@@ -178,6 +179,7 @@ footer #stats { flex-basis:100%; line-height:1.6; }
     <span class="vl-count" id="vlCount" aria-live="polite"></span>
   </div>
   <div class="vl-grid" id="vlGrid"></div>
+  <p class="vl-credits" id="vlCredits" hidden></p>
   <div class="vl-empty" id="vlEmpty" hidden>
     <p id="vlEmptyText"></p>
     <button class="btn ghost" id="vlClear" type="button" data-vl-i18n="clear">清除筛选</button>
@@ -205,7 +207,7 @@ footer #stats { flex-basis:100%; line-height:1.6; }
 
 <section class="wrap ex" id="examples" aria-labelledby="exTitle">
   <div class="ex-head">
-    <h2 id="exTitle">完整示例</h2>
+    <h2 id="exTitle">更多作品</h2>
     <p id="exLede">下载<a href="/templates/decks/zh/ev-market-report/template.pptx" download>《全球电动车市场报告》</a>，试着修改里面的 6 张 PowerPoint 原生图表，或打开<a href="/templates/decks/zh/transformer-talk/template.pptx" download>《Transformer 架构精读》</a>编辑表格。每份示例都可以在线翻阅，也可以下载 PPTX 交给 slide-maker 作为设计参考。</p>
   </div>
   <div class="ex-grid" id="exGrid"></div>
@@ -235,8 +237,8 @@ const STR = {
     vTitle:'See how it works',
     vLede:'In under two minutes, see how to provide your material, confirm the outline and design, review the slides and make edits. The video has English narration and captions.',
     startLink:'Installation and usage',
-    exBtn:'Examples',
-    exTitle:'Example decks',
+    exBtn:'More decks',
+    exTitle:'More decks',
     exLede:'Try editing the six native PowerPoint charts in the <a href="/templates/decks/en/ev-market-report/template.pptx" download>Global EV Market Report</a> or the table in the <a href="/templates/decks/en/transformer-talk/template.pptx" download>Transformer paper talk</a>. Browse each deck online or download its PPTX to use as a design reference.',
     exFlip:'Flip online', exDownload:'Download .pptx', exPages:'{n} slides',
     footText:'Produced by Addsum',
@@ -251,8 +253,8 @@ const STR = {
     vTitle:'不到 2 分钟，看懂制作流程',
     vLede:'从提供材料、确认方案，到生成页面、预览评审，看看一份 PPT 是怎么做出来的。',
     startLink:'安装与使用说明',
-    exBtn:'完整示例',
-    exTitle:'完整示例',
+    exBtn:'更多作品',
+    exTitle:'更多作品',
     exLede:'下载<a href="/templates/decks/zh/ev-market-report/template.pptx" download>《全球电动车市场报告》</a>，试着修改里面的 6 张 PowerPoint 原生图表，或打开<a href="/templates/decks/zh/transformer-talk/template.pptx" download>《Transformer 架构精读》</a>编辑表格。每份示例都可以在线翻阅，也可以下载 PPTX 交给 slide-maker 作为设计参考。',
     exFlip:'在线翻页', exDownload:'下载 .pptx', exPages:'{n} 页',
     footText:'增和科技 Addsum 出品',
@@ -374,6 +376,6 @@ function setLang(lang) {
   setTimeout(stop, 6000);
 })();
 </script>
-<script src="/languages/library.js?v=20261031d"></script>
+<script src="/languages/library.js?v=20261225b"></script>
 </body>
 </html>

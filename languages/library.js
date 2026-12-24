@@ -4,16 +4,26 @@
   'use strict';
   var BASE = '/languages/';           // library.json and its media stay where the exporter writes them
   var HASH = 'vl-';                   // #vl-<id> opens a language (a bare #<id> could be any section of the page)
-  var FEATURED = ['editorial', 'poster', 'ink', 'circuit'];
+  var FEATURED = ['editorial', 'poster', 'ink', 'circuit'];   // first in the template view
+  var DECKS = '/showcase/';           // catalog.json: the finished deck behind each template; <id>/: one that can be played
 
   var T = {
     en: {
       searchLabel: 'Search templates',
-      search: 'Search by name or topic', all: 'All', imageLed: 'With images', drawn: 'No images needed',
-      headline: function (n) { return 'Choose from ' + n + ' templates'; },
+      all: 'All', imageLed: 'With images', drawn: 'No images needed', view: 'Show', coverPhotos: 'Cover photos, cropped: ', viewDecks: 'Finished decks', viewTemplates: 'Template pages',
       langLabel: 'Switch the page to Chinese',
-      lede: 'Every template includes two palettes and seven page types, with matching typography and charts. ' +
-        'Preview the pages, choose a palette, then paste the prompt into your AI assistant with slide-maker installed and provide your material.',
+      decks: {
+        search: 'Search by template, topic or occasion',
+        headline: function (n) { return n + ' templates, each shown in a finished deck'; },
+        lede: 'Every template has a complete deck on a real topic. Stained glass, Recipe card and Topographic map can be opened now: click through them as you would on stage, read the script and download the file. The others open their template pages. ' +
+          'When one suits you, copy its prompt and bring your own material.'
+      },
+      templates: {
+        search: 'Search by name or topic',
+        headline: function (n) { return 'Choose from ' + n + ' templates'; },
+        lede: 'Every template includes two palettes and seven page types, with matching typography and charts. ' +
+          'Preview the pages, choose a palette, then paste the prompt into your AI assistant with slide-maker installed and provide your material.'
+      },
       count: function (n, t) { return n === t ? t + ' templates' : n + ' of ' + t; },
       empty: function (q) { return q ? 'No template matches “' + q + '”.' : 'No template of this kind yet.'; },
       clear: 'Clear filters', copyPrompt: 'Copy prompt', details: 'See all pages', copied: 'Copied',
@@ -27,10 +37,18 @@
     },
     zh: {
       searchLabel: '搜索模板',
-      search: '搜索模板名称或主题', all: '全部', imageLed: '搭配图片', drawn: '无需配图',
-      headline: function (n) { return n + ' 套模板，选一套开始'; },
+      all: '全部', imageLed: '搭配图片', drawn: '无需配图', view: '显示', coverPhotos: '封面照片（有裁切）：', viewDecks: '看作品', viewTemplates: '看模板',
       langLabel: '切换为英文页面',
-      lede: '每套都有两种配色、七类页面，以及配套的字体和图表。点开样张看完整页面，选好配色后复制提示词，粘贴到已安装 slide-maker 的 AI 助手中，并提供你的材料。',
+      decks: {
+        search: '搜索模板、主题或场合',
+        headline: function (n) { return n + ' 套模板，每套都做好了一份 PPT'; },
+        lede: '每套模板都用一个真实的题目做了一份完整的 PPT。彩绘玻璃、食谱卡、等高线地形图这三套已经可以点开，像在台上那样一步一步放，也能看讲稿、下载文件；其余的点开是模板页面。看中哪套，就复制它的提示词，换成你自己的材料。'
+      },
+      templates: {
+        search: '搜索模板名称或主题',
+        headline: function (n) { return n + ' 套模板，选一套开始'; },
+        lede: '每套都有两种配色、七类页面，以及配套的字体和图表。点开样张看完整页面，选好配色后复制提示词，粘贴到已安装 slide-maker 的 AI 助手中，并提供你的材料。'
+      },
       count: function (n, t) { return n === t ? '共 ' + t + ' 套' : n + ' / ' + t + ' 套'; },
       empty: function (q) { return q ? '没有匹配“' + q + '”的模板。' : '这一类暂时还没有。'; },
       clear: '清除筛选', copyPrompt: '复制提示词', details: '看全部页面', copied: '已复制',
@@ -44,7 +62,7 @@
     }
   };
 
-  var state = { lang: 'en', q: '', kind: 'all', ground: {}, lib: null, opener: null, zoomOpener: null, pushed: false };
+  var state = { lang: 'en', view: 'decks', q: '', use: 'all', kind: 'all', ground: {}, lib: null, uses: [], credits: [], opener: null, zoomOpener: null, pushed: false };
   var $ = function (id) { return document.getElementById(id); };
 
   function el(tag, attrs, kids) {
@@ -60,7 +78,7 @@
     (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
     return n;
   }
-  function t(key) { return T[state.lang][key]; }
+  function t(key) { var w = T[state.lang]; return w[state.view][key] || w[key]; }
   function L(obj) { return obj ? (obj[state.lang] || obj.en || '') : ''; }
   function templatePrompt(g) { return L(g.prompt).replace(/visual language/g, 'template').replace(/视觉语言/g, '模板'); }
   function hex(h) { return '#' + String(h || '').replace(/^#/, ''); }
@@ -103,13 +121,17 @@
   function readUrl() {
     var p = new URLSearchParams(location.search);
     state.q = (p.get('q') || '').slice(0, 80);
+    state.use = p.get('for') || 'all';
     var k = p.get('kind');
     state.kind = (k === 'image-led' || k === 'drawn') ? k : 'all';
+    state.view = p.get('view') === 'templates' || state.kind !== 'all' ? 'templates' : 'decks';   // ?kind= is a link from before there were two views
   }
   function writeUrl() {
     var p = new URLSearchParams();
     if (state.q) p.set('q', state.q);
-    if (state.kind !== 'all') p.set('kind', state.kind);
+    if (state.view === 'templates') p.set('view', 'templates');
+    if (state.view === 'decks' && state.use !== 'all') p.set('for', state.use);
+    if (state.view === 'templates' && state.kind !== 'all') p.set('kind', state.kind);
     var s = p.toString();
     history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
   }
@@ -125,26 +147,56 @@
     if (!lib) return;
     $('vlHeadline').textContent = t('headline')(lib.stats.languages);
     $('vlLede').textContent = t('lede');
-    var kinds = $('vlKinds');
-    kinds.innerHTML = '';
-    [['all', t('all')], ['image-led', t('imageLed')], ['drawn', t('drawn')]].forEach(function (k) {
-      kinds.appendChild(el('button', { type: 'button', 'aria-pressed': String(state.kind === k[0]), 'data-kind': k[0],
-        text: k[1], on: { click: function () { state.kind = k[0]; writeUrl(); paintChrome(); paintGrid(); } } }));
+    fill($('vlView'), [['decks', t('viewDecks')], ['templates', t('viewTemplates')]], 'view');
+    if (state.view === 'templates') fill($('vlKinds'), [['all', t('all')], ['image-led', t('imageLed')], ['drawn', t('drawn')]], 'kind');
+    else fill($('vlKinds'), [['all', t('all')]].concat(state.uses.map(function (u) { return [u.id, L(u.name)]; })), 'use');
+    $('vlView').setAttribute('aria-label', t('view'));
+  }
+
+  // a row of choices for state[key]
+  function fill(box, choices, key) {
+    box.innerHTML = '';
+    choices.forEach(function (k) {
+      var attrs = { type: 'button', 'aria-pressed': String(state[key] === k[0]), text: k[1],
+        on: { click: function () { state[key] = k[0]; writeUrl(); paintChrome(); paintGrid(); box.querySelector('[data-' + key + '="' + k[0] + '"]').focus(); } } };
+      attrs['data-' + key] = k[0];
+      box.appendChild(el('button', attrs));
     });
   }
 
   /* ---------- the grid ---------- */
   function matches(x) {
-    if (state.kind !== 'all' && x.kind !== state.kind) return false;
+    if (state.view === 'templates' ? state.kind !== 'all' && x.kind !== state.kind
+      : state.use !== 'all' && x.deck.use.indexOf(state.use) < 0) return false;
     var q = state.q.trim().toLowerCase();
     if (!q) return true;
     // both languages' words: a tag clicked in 中文 must still find its languages after switching to EN
-    var hay = [x.id, x.name.en, x.name.zh, x.blurb.en, x.blurb.zh, (x.best_for.en || []).join(' '),
+    var hay = [x.id, x.name.en, x.name.zh, x.blurb.en, x.blurb.zh, x.deck.title.en, x.deck.title.zh, x.deck['for'].en, x.deck['for'].zh, (x.best_for.en || []).join(' '),
       (x.best_for.zh || []).join(' ')].join(' ').toLowerCase();
     return q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
   }
 
-  function card(x) {
+  function deckCard(x) {
+    var d = x.deck, page = '/deck.html?deck=' + x.id + (state.lang === 'zh' ? '&lang=zh' : '');
+    // a deck that can be played has its own page; the others still open the template's dialog
+    function opener(attrs, kids) {
+      if (d.play) return el('a', Object.assign({ href: page }, attrs), kids);
+      return el('button', Object.assign({ type: 'button', on: { click: function (e) { openDetail(x.id, e.currentTarget); } } }, attrs), kids);
+    }
+    return el('article', { 'class': 'vl-card', id: 'card-' + x.id, 'data-id': x.id }, [
+      opener({ 'class': 'vl-cover', tabindex: '-1', 'aria-hidden': 'true' }, [
+        el('img', { src: DECKS + 'covers/' + x.id + '.webp', alt: '', loading: 'lazy', decoding: 'async', width: '960', height: '540' })]),
+      el('div', { 'class': 'vl-crow' }, [
+        el('h3', { 'class': 'vl-title' }, [opener({ text: L(x.name) })]),
+        el('span', { 'class': 'vl-dots' }, x.grounds.map(function (g) { return el('i', { style: 'background:' + hex(g.swatches.ground), title: L(g.label) }); })),
+        el('button', { 'class': 'vl-copy', type: 'button', text: t('copyPrompt'),
+          on: { click: function (e) { copy(templatePrompt(groundOf(x)), e.currentTarget); } } })
+      ]),
+      el('p', { 'class': 'vl-for' }, [el('b', { text: L(d.title) }), el('span', { text: L(d['for']) })])
+    ]);
+  }
+
+  function templateCard(x) {
     var g = groundOf(x);
     var img = el('img', { src: asset(g.sample), alt: L(x.name) + ' — ' + L(g.label), loading: 'lazy', decoding: 'async',
       width: '1400', height: '800' });
@@ -182,14 +234,19 @@
   function paintGrid() {
     var lib = state.lib, grid = $('vlGrid');
     grid.innerHTML = '';
-    var shown = lib.languages.filter(matches);
-    shown.sort(function (a, b) {
+    var shown = lib.languages.filter(matches), templates = state.view === 'templates';
+    if (templates) shown.sort(function (a, b) {
       var ai = FEATURED.indexOf(a.id), bi = FEATURED.indexOf(b.id);
-      return (ai < 0 ? FEATURED.length : ai) - (bi < 0 ? FEATURED.length : bi);
+      return (ai < 0 ? FEATURED.length : ai) - (bi < 0 ? FEATURED.length : bi) || a.place - b.place;
     });
-    shown.forEach(function (x) { grid.appendChild(card(x)); });
+    grid.classList.toggle('vl-templates', templates);
+    shown.forEach(function (x) { grid.appendChild(templates ? templateCard(x) : deckCard(x)); });
     $('vlCount').textContent = t('count')(shown.length, lib.languages.length);
     $('vlEmpty').hidden = shown.length > 0;
+    var credits = $('vlCredits');
+    credits.hidden = templates || !shown.length;
+    credits.replaceChildren(t('coverPhotos'));
+    state.credits.forEach(function (c, i) { credits.append(i ? '; ' : '', el('a', { href: c[1], rel: 'noopener', text: c[0] })); });
     $('vlEmptyText').textContent = t('empty')(state.q.trim());
     if ($('vlQ').value !== state.q) $('vlQ').value = state.q;
   }
@@ -332,7 +389,7 @@
       var v = e.target.value.slice(0, 80);
       timer = setTimeout(function () { state.q = v; writeUrl(); paintGrid(); }, 120);
     });
-    $('vlClear').addEventListener('click', function () { state.q = ''; state.kind = 'all'; writeUrl(); paintChrome(); paintGrid(); });
+    $('vlClear').addEventListener('click', function () { state.q = ''; state.use = 'all'; state.kind = 'all'; writeUrl(); paintChrome(); paintGrid(); });
     $('vlClose').addEventListener('click', closeDetail);
     $('vlZoomClose').addEventListener('click', closeZoom);
     var zoom = $('vlZoom');
@@ -348,7 +405,7 @@
       if (o && document.contains(o)) o.focus();
       else {
         var id = d.getAttribute('data-last');
-        var c = id && document.querySelector('#card-' + id + ' .vl-sheet');
+        var c = id && document.querySelector('#card-' + id + ' h3 button');
         if (c) c.focus();
       }
     });
@@ -386,13 +443,23 @@
   function loadLibrary() {
     loadFailed = false;
     paintLoadState();
-    fetch(BASE + 'library.json', { cache: 'no-cache', signal: AbortSignal.timeout(12000) }).then(function (r) {
-      if (!r.ok) throw new Error(r.status);
-      return r.json();
-    }).then(function (lib) {
+    Promise.all([BASE + 'library.json', DECKS + 'catalog.json'].map(function (u) {
+      return fetch(u, { cache: 'no-cache', signal: AbortSignal.timeout(12000) }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      });
+    })).then(function (both) {
+      var lib = both[0], cat = both[1];
+      if (!cat || cat.schema !== 1) throw new Error('unknown catalog.json schema');
       if (!lib || lib.schema !== 1 || !Array.isArray(lib.languages)) throw new Error('unknown library.json schema');
       lib.languages = lib.languages.filter(function (x) { return x && x.id && x.grounds && x.grounds.length; });
       if (!lib.languages.length) throw new Error('empty template library');
+      lib.languages.forEach(function (x, i) { x.place = i; x.deck = cat.decks.find(function (d) { return d.id === x.id; }); });
+      lib.languages = lib.languages.filter(function (x) { return x.deck; });      // the decks follow the catalog's order
+      lib.languages.sort(function (a, b) { return cat.decks.indexOf(a.deck) - cat.decks.indexOf(b.deck); });
+      state.uses = cat.uses;
+      state.credits = cat.credits;
+      if (!cat.uses.some(function (u) { return u.id === state.use; })) state.use = 'all';
       state.lib = lib;
       paintChrome();
       paintGrid();

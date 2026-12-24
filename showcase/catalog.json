@@ -1,0 +1,638 @@
+{
+ "schema": 1,
+ "uses": [
+  {
+   "id": "teach",
+   "name": {
+    "en": "Lessons",
+    "zh": "上课"
+   }
+  },
+  {
+   "id": "talk",
+   "name": {
+    "en": "Talks and tours",
+    "zh": "讲座与导览"
+   }
+  },
+  {
+   "id": "team",
+   "name": {
+    "en": "Team meetings",
+    "zh": "团队会议"
+   }
+  },
+  {
+   "id": "public",
+   "name": {
+    "en": "Speaking in public",
+    "zh": "公开发言"
+   }
+  },
+  {
+   "id": "kids",
+   "name": {
+    "en": "For children",
+    "zh": "讲给孩子"
+   }
+  }
+ ],
+ "decks": [
+  {
+   "id": "stainedglass",
+   "pages": 18,
+   "lang": "en",
+   "use": [
+    "talk"
+   ],
+   "title": {
+    "en": "Three roses that survived the fire",
+    "zh": "躲过大火的三扇玫瑰窗"
+   },
+   "for": {
+    "en": "An evening lecture for a heritage weekend, 45 minutes",
+    "zh": "文化遗产周末的晚间讲座，45 分钟"
+   },
+   "play": true,
+   "room": "0C0A12",
+   "mark": "F0BE5A",
+   "about": {
+    "en": "How the great windows of Notre-Dame came through the fire of 2019, and how much of what you see up there is really medieval. The photographs light up ring by ring, and every one of the 61 pictures in the west rose has its own age.",
+    "zh": "巴黎圣母院的三扇玫瑰窗怎样躲过 2019 年的大火，今天看到的玻璃又有多少真是中世纪的。照片会一圈一圈亮起来，西窗的 61 块玻璃逐块标出了年代。"
+   },
+   "sources": [
+    [
+     "Elizabeth Pastan, “It Ought to be Mary”, Different Visions, 2022",
+     "https://differentvisions.org/it-ought-to-be-mary/"
+    ],
+    [
+     "Painton Cowen, The Rose Window: panel chart of the west rose",
+     "https://www.therosewindow.com/pilot/Paris-N-Dame/W-rose.htm"
+    ],
+    [
+     "Pillet et al., Journal of Cultural Heritage 65, 2024",
+     "https://doi.org/10.1016/j.culher.2022.10.015"
+    ],
+    [
+     "Archaeology Magazine, March/April 2022",
+     "https://archaeology.org/issues/march-april-2022/features/notre-dame-restoration/"
+    ],
+    [
+     "Hippolyte Bayard, 1847, J. Paul Getty Museum",
+     "https://data.getty.edu/museum/collection/object/5fb2b533-db6b-4af9-850c-c9a4231e77d2"
+    ],
+    [
+     "Photos, pages 1, 8, 9, 12, 14 and 17: David Bordes / Centre des monuments nationaux, Licence Ouverte 1.0",
+     "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Notre-Dame_de_Paris_-_Rose_Ouest_(DBW24-0718).jpg"
+    ],
+    [
+     "Photo, page 2: Marind, CC BY-SA 4.0",
+     "https://commons.wikimedia.org/wiki/File:Incendie_de_Notre_Dame_%C3%A0_Paris._vue_depuis_le_minist%C3%A8re_de_la_recherche._6.jpg"
+    ],
+    [
+     "Photo, pages 6 and 17: Zachi Evenor, after Julie Anne Workman, CC BY-SA 2.0",
+     "https://commons.wikimedia.org/wiki/File:Gothic-Rayonnant_Rose-6.jpg"
+    ],
+    [
+     "Photos, pages 8, 10 and 12: Zairon, CC BY-SA 4.0",
+     "https://commons.wikimedia.org/wiki/File:Paris_Cath%C3%A9drale_Notre-Dame_Innen_Westliche_Rosette_1.jpg"
+    ],
+    [
+     "Photo, page 13: Rikkitracy, cropped by Ulamm, CC BY-SA 4.0",
+     "https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Paris_exterior_south_rose_window.jpg"
+    ]
+   ]
+  },
+  {
+   "id": "recipe",
+   "pages": 15,
+   "lang": "en",
+   "use": [
+    "teach"
+   ],
+   "title": {
+    "en": "A real Neapolitan pizza",
+    "zh": "一张真正的那不勒斯披萨"
+   },
+   "for": {
+    "en": "A Saturday evening cooking class, three hours",
+    "zh": "周六晚上的烹饪课，三小时"
+   },
+   "play": true,
+   "room": "1E2A20",
+   "mark": "F2A493",
+   "about": {
+    "en": "Twelve cooks, one rule book and ninety seconds in the oven. One pizza is painted once and then built up layer by layer, one click for each topping, and the notes follow the clock of the class. The pizza, the ingredients and the hands are AI-generated illustrations, not photographs.",
+    "zh": "十二个人、一本规程、烤九十秒。同一张披萨先画好，再一层一层铺上去，点一下加一样料；讲稿跟着课堂的钟点走。披萨、食材和手的画是 AI 生成的插画，不是照片。"
+   },
+   "sources": [
+    [
+     "AVPN, International Regulations, 2024",
+     "https://www.pizzanapoletana.org/public/pdf/Disciplinare-2024-ENG.pdf"
+    ],
+    [
+     "Commission Regulation (EU) No 97/2010",
+     "https://www.legislation.gov.uk/eur/2010/97/pdfs/eur_20100097_adopted_en.pdf"
+    ],
+    [
+     "Falciano, Moresi and Masi, Foods 2023, 12(4):890",
+     "https://doi.org/10.3390/foods12040890"
+    ],
+    [
+     "Varlamov, Glatz and Grasso, “The physics of baking good pizza”",
+     "https://arxiv.org/abs/1806.08790"
+    ],
+    [
+     "Il Bersagliere, Rome, 19 June 1880",
+     "https://commons.wikimedia.org/wiki/File:Pizze_alla_napoletana_-_Il_Bersagliere_1880_(cropped).png"
+    ]
+   ]
+  },
+  {
+   "id": "topo",
+   "pages": 9,
+   "lang": "en",
+   "use": [
+    "teach",
+    "talk"
+   ],
+   "title": {
+    "en": "How high is Everest?",
+    "zh": "珠穆朗玛峰到底多高？"
+   },
+   "for": {
+    "en": "A geography lesson or a public science talk",
+    "zh": "地理课，或者一场科普讲座"
+   },
+   "play": true,
+   "room": "1A2327",
+   "mark": "E5BE95",
+   "about": {
+    "en": "One summit, six published answers. The contour lines on the cover are the real ground around Everest, and the lesson shows where each number came from and why they differ.",
+    "zh": "同一座山顶，公布过六个高度。封面上的等高线就是珠峰周围真实的地形，这节课讲清每个数字是怎么来的，又为什么不一样。"
+   },
+   "sources": [
+    [
+     "B. Washburn, American Alpine Journal",
+     "http://publications.americanalpineclub.org/articles/12199511300/Two-Memoranda-A-Brief-History-of-Mount-Everests-Altitude-and-The-Configuration-of-the-Summit-of-Mount-Everest"
+    ],
+    [
+     "M. Ward, Alpine Journal, 1995",
+     "https://www.alpinejournal.org.uk/Contents/Contents_1995_files/AJ%201995%2030-33%20Ward%20Everest.pdf"
+    ],
+    [
+     "National Geographic: the height announced by China and Nepal",
+     "https://www.nationalgeographic.com/science/article/new-height-of-mount-everest-announced-by-china-and-nepal"
+    ],
+    [
+     "Terrain: AWS Terrain Tiles, SRTM data courtesy of the U.S. Geological Survey",
+     "https://registry.opendata.aws/terrain-tiles/"
+    ]
+   ]
+  },
+  {
+   "id": "poster",
+   "pages": 12,
+   "lang": "en",
+   "use": [
+    "public"
+   ],
+   "title": {
+    "en": "Slow the street",
+    "zh": "让这条街慢下来"
+   },
+   "for": {
+    "en": "Residents speak at a town council meeting, 8 minutes",
+    "zh": "居民在市议会公开会议上的发言，8 分钟"
+   }
+  },
+  {
+   "id": "ink",
+   "pages": 15,
+   "lang": "zh",
+   "use": [
+    "talk"
+   ],
+   "title": {
+    "en": "Su Shi in Huangzhou",
+    "zh": "苏轼在黄州"
+   },
+   "for": {
+    "en": "A public talk at a museum, 30 minutes",
+    "zh": "博物馆的公开讲座，30 分钟"
+   }
+  },
+  {
+   "id": "comic",
+   "pages": 14,
+   "lang": "en",
+   "use": [
+    "team"
+   ],
+   "title": {
+    "en": "The Great Emu War",
+    "zh": "鸸鹋大战"
+   },
+   "for": {
+    "en": "The opening story of a project post-mortem",
+    "zh": "项目复盘会的开场故事"
+   }
+  },
+  {
+   "id": "soft",
+   "pages": 15,
+   "lang": "en",
+   "use": [
+    "talk"
+   ],
+   "title": {
+    "en": "Tonight starts at lunch",
+    "zh": "今晚的觉，从午饭开始"
+   },
+   "for": {
+    "en": "A lunch-break health talk at work, half an hour",
+    "zh": "公司午休的健康讲座，半小时"
+   }
+  },
+  {
+   "id": "pixel",
+   "pages": 16,
+   "lang": "en",
+   "use": [
+    "teach"
+   ],
+   "title": {
+    "en": "Level 256",
+    "zh": "第 256 关"
+   },
+   "for": {
+    "en": "A coding club, one hour",
+    "zh": "编程社团的一小时课"
+   }
+  },
+  {
+   "id": "calendar",
+   "pages": 12,
+   "lang": "en",
+   "use": [
+    "talk"
+   ],
+   "title": {
+    "en": "The ten days that never happened",
+    "zh": "从没发生过的十天"
+   },
+   "for": {
+    "en": "A short history talk",
+    "zh": "一场历史短讲"
+   }
+  },
+  {
+   "id": "drafting",
+   "pages": 14,
+   "lang": "en",
+   "use": [
+    "team"
+   ],
+   "title": {
+    "en": "300 metres of iron",
+    "zh": "三百米的铁"
+   },
+   "for": {
+    "en": "A structural design review of the Eiffel Tower",
+    "zh": "埃菲尔铁塔的结构方案评审会"
+   }
+  },
+  {
+   "id": "cutpaper",
+   "pages": 16,
+   "lang": "en",
+   "use": [
+    "kids"
+   ],
+   "title": {
+    "en": "A dive to the bottom of the sea",
+    "zh": "潜到海底去"
+   },
+   "for": {
+    "en": "Story time for children of 5 to 8, 20 minutes",
+    "zh": "给 5–8 岁孩子的故事时间，20 分钟"
+   }
+  },
+  {
+   "id": "vinyl",
+   "pages": 12,
+   "lang": "en",
+   "use": [
+    "talk"
+   ],
+   "title": {
+    "en": "Kind of Blue",
+    "zh": "Kind of Blue"
+   },
+   "for": {
+    "en": "A listening evening with one record",
+    "zh": "黑胶试听之夜，一张唱片放到底"
+   }
+  },
+  {
+   "id": "journal",
+   "pages": 16,
+   "lang": "en",
+   "use": [
+    "team"
+   ],
+   "title": {
+    "en": "Would you have accepted this paper?",
+    "zh": "换作你，会接收这篇论文吗？"
+   },
+   "for": {
+    "en": "A paper talk in a group meeting, 30 minutes",
+    "zh": "课题组组会的论文导读，30 分钟"
+   }
+  },
+  {
+   "id": "collage",
+   "pages": 15,
+   "lang": "en",
+   "use": [
+    "talk"
+   ],
+   "title": {
+    "en": "Off the map. Still open.",
+    "zh": "地图上没了，店还开着"
+   },
+   "for": {
+    "en": "An evening at a road trip club",
+    "zh": "公路旅行俱乐部的分享夜"
+   }
+  },
+  {
+   "id": "circuit",
+   "pages": 13,
+   "lang": "en",
+   "use": [
+    "team",
+    "teach"
+   ],
+   "title": {
+    "en": "How light prints a chip",
+    "zh": "光怎样印出一块芯片"
+   },
+   "for": {
+    "en": "Week one for new hardware engineers",
+    "zh": "硬件团队给新同事的第一课"
+   }
+  },
+  {
+   "id": "herbarium",
+   "pages": 13,
+   "lang": "en",
+   "use": [
+    "talk"
+   ],
+   "title": {
+    "en": "The orchid Darwin bet on",
+    "zh": "达尔文押对的那朵兰花"
+   },
+   "for": {
+    "en": "A weekend talk in a botanic garden",
+    "zh": "植物园的周末讲解"
+   }
+  },
+  {
+   "id": "periodic",
+   "pages": 13,
+   "lang": "en",
+   "use": [
+    "teach"
+   ],
+   "title": {
+    "en": "You, in eleven elements",
+    "zh": "十一种元素组成的你"
+   },
+   "for": {
+    "en": "A first chemistry lesson, 45 minutes",
+    "zh": "初三化学第一课，45 分钟"
+   }
+  },
+  {
+   "id": "boardgame",
+   "pages": 13,
+   "lang": "en",
+   "use": [
+    "team"
+   ],
+   "title": {
+    "en": "One board, two rulebooks",
+    "zh": "一张棋盘，两本规则"
+   },
+   "for": {
+    "en": "The opening of a strategy workshop",
+    "zh": "策略工作坊的开场"
+   }
+  },
+  {
+   "id": "bricks",
+   "pages": 15,
+   "lang": "en",
+   "use": [
+    "teach",
+    "kids"
+   ],
+   "title": {
+    "en": "Six bricks",
+    "zh": "六块积木"
+   },
+   "for": {
+    "en": "A maths club, one hour",
+    "zh": "数学社团的一小时课"
+   }
+  },
+  {
+   "id": "starlit",
+   "pages": 15,
+   "lang": "en",
+   "use": [
+    "talk"
+   ],
+   "title": {
+    "en": "This will reach you tomorrow",
+    "zh": "这封信明天才到"
+   },
+   "for": {
+    "en": "A letter read aloud at an astronomy club, 15 minutes",
+    "zh": "天文学会年末之夜朗读的一封信，15 分钟"
+   }
+  },
+  {
+   "id": "storybook",
+   "pages": 18,
+   "lang": "en",
+   "use": [
+    "kids"
+   ],
+   "title": {
+    "en": "Two Summers",
+    "zh": "两个夏天"
+   },
+   "for": {
+    "en": "A picture book to read aloud",
+    "zh": "读给孩子听的绘本"
+   }
+  },
+  {
+   "id": "broadsheet",
+   "pages": 13,
+   "lang": "en",
+   "use": [
+    "public"
+   ],
+   "title": {
+    "en": "Both headlines are true",
+    "zh": "两个头条都是真的"
+   },
+   "for": {
+    "en": "A city office reports to the public, 15 minutes",
+    "zh": "市环境办公室的年度公众汇报，15 分钟"
+   }
+  },
+  {
+   "id": "scoreboard",
+   "pages": 13,
+   "lang": "en",
+   "use": [
+    "team"
+   ],
+   "title": {
+    "en": "What 104 matches teach a coach",
+    "zh": "104 场比赛教给教练的事"
+   },
+   "for": {
+    "en": "A coaches’ evening before the new season",
+    "zh": "新赛季前的教练晚会"
+   }
+  },
+  {
+   "id": "wayfinding",
+   "pages": 12,
+   "lang": "en",
+   "use": [
+    "talk"
+   ],
+   "title": {
+    "en": "The map that forgot geography",
+    "zh": "忘掉地理的地图"
+   },
+   "for": {
+    "en": "A design talk",
+    "zh": "一场设计分享"
+   }
+  },
+  {
+   "id": "receipt",
+   "pages": 12,
+   "lang": "en",
+   "use": [
+    "team"
+   ],
+   "title": {
+    "en": "The bill for the Moon",
+    "zh": "登月的账单"
+   },
+   "for": {
+    "en": "The warm-up case for a budget review, 20 minutes",
+    "zh": "预算复盘会的热身案例，20 分钟"
+   }
+  },
+  {
+   "id": "chalkboard",
+   "pages": 15,
+   "lang": "zh",
+   "use": [
+    "teach"
+   ],
+   "title": {
+    "en": "One picture proves Pythagoras",
+    "zh": "一张图，证明勾股定理"
+   },
+   "for": {
+    "en": "A maths lesson in lower secondary school, 45 minutes",
+    "zh": "初二数学的一节课，45 分钟"
+   }
+  },
+  {
+   "id": "airmail",
+   "pages": 13,
+   "lang": "en",
+   "use": [
+    "team"
+   ],
+   "title": {
+    "en": "The wrong bags",
+    "zh": "装错船的邮袋"
+   },
+   "for": {
+    "en": "A Friday briefing for a freight team",
+    "zh": "国际货运团队的周五短会"
+   }
+  },
+  {
+   "id": "tally",
+   "pages": 14,
+   "lang": "en",
+   "use": [
+    "team"
+   ],
+   "title": {
+    "en": "The room is full. The door is quiet.",
+    "zh": "房间满了，门口很安静"
+   },
+   "for": {
+    "en": "A year-end review for volunteers, 25 minutes",
+    "zh": "志愿者小组的年终复盘，25 分钟"
+   }
+  },
+  {
+   "id": "editorial",
+   "pages": 21,
+   "lang": "en",
+   "use": [
+    "talk"
+   ],
+   "title": {
+    "en": "The Day It Fell",
+    "zh": "雪落下的那一天"
+   },
+   "for": {
+    "en": "A guided tour of a photography exhibition, 30 minutes",
+    "zh": "摄影展的导览，30 分钟"
+   }
+  },
+  {
+   "id": "interface",
+   "pages": 12,
+   "lang": "en",
+   "use": [
+    "public"
+   ],
+   "title": {
+    "en": "Take this deck apart",
+    "zh": "把这份 PPT 拆开看"
+   },
+   "for": {
+    "en": "A product launch, seven minutes",
+    "zh": "产品发布演示，7 分钟"
+   }
+  }
+ ],
+ "credits": [
+  [
+   "Stained glass / 彩绘玻璃: David Bordes, Centre des monuments nationaux, Licence Ouverte 1.0",
+   "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Notre-Dame_de_Paris_-_Rose_Nord_(DBW24-0406).jpg"
+  ],
+  [
+   "Herbarium plate / 标本图鉴: Fábio Olmos, CC BY",
+   "https://www.inaturalist.org/observations/46544341"
+  ]
+ ]
+}

@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>slide-maker</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<style>
+:root { --ink:#24272c; --paper:#f7f8fa; --mute:#646b75; --accent:#b13a24; --line:#dde1e6; --card:#fff;
+  --room:#1b1d22; --mark:#f0be5a; --on:#f3f1ec; --dim:#b3b2b8; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:"Avenir Next", "PingFang SC", "Hiragino Sans GB", sans-serif; -webkit-font-smoothing:antialiased; }
+button, input { font-family:inherit; }
+a { color:var(--accent); text-underline-offset:4px; }
+[hidden] { display:none !important; }
+.wrap { max-width:1280px; margin:0 auto; padding:0 32px; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+
+/* ---------- the room: the screen, what the speaker says, and one row of controls ---------- */
+.room { background:var(--room); color:var(--on); padding-bottom:22px; }
+.room :focus-visible { outline-color:var(--mark); }
+.top { display:flex; align-items:center; gap:12px; max-width:1560px; margin:0 auto; padding:14px 32px; font-size:14px; }
+.top img { width:26px; height:26px; border-radius:5px; display:block; }
+.top a { color:var(--on); text-decoration:none; }
+.top a:hover { color:var(--mark); }
+.top .back { display:flex; align-items:center; gap:10px; font-weight:600; }
+.top .lang { margin-left:auto; color:var(--dim); }
+.desk { max-width:1560px; margin:0 auto; padding:0 32px; display:grid; grid-template-columns:minmax(0, 1fr) 330px; gap:30px; }
+.room.solo .desk { grid-template-columns:minmax(0, 1fr); }
+.room.solo .script { display:none; }
+.screen { display:grid; place-items:center; min-width:0; }
+.stage { position:relative; width:min(100%, calc((100svh - 156px) * var(--r))); aspect-ratio:var(--r); overflow:hidden; cursor:pointer; border-radius:4px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.07), 0 24px 60px -20px rgba(0,0,0,.7); touch-action:pan-y; }
+.stage canvas { display:block; width:100%; height:100%; }
+.screen:fullscreen { background:#000; }
+.screen:fullscreen .stage { width:min(100vw, 100vh * var(--r)); border-radius:0; box-shadow:none; }
+
+.script { position:relative; min-height:0; }
+.script .lines { position:absolute; inset:34px 0 0; overflow:auto; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.25) transparent; padding:0 14px 20px 0; }
+.script h2 { margin:0 0 12px; font-size:14px; font-weight:600; color:var(--dim); display:flex; justify-content:space-between; }
+.script p { margin:0; padding:7px 0 7px 14px; border-left:2px solid transparent; font-size:15.5px; line-height:1.6; color:var(--on); transition:opacity .25s; }
+.script p.wait { opacity:.42; }
+.script p.now { border-left-color:var(--mark); }
+.script p:not(.fact) + p.fact { margin-top:14px; }
+.script p.fact { font-size:13px; line-height:1.6; color:var(--dim); }
+.script p b { color:var(--mark); font-weight:600; }
+
+.bar { position:relative; max-width:1560px; margin:16px auto 0; padding:0 32px; display:flex; align-items:center; gap:18px; }
+.bar button { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:40px; padding:0 15px; border-radius:7px; border:1px solid rgba(255,255,255,.22);
+  background:transparent; color:var(--on); font-size:14px; font-weight:600; cursor:pointer; white-space:nowrap; }
+.bar button:hover { border-color:var(--mark); color:var(--mark); }
+.bar button:disabled { opacity:.35; cursor:default; border-color:rgba(255,255,255,.22); color:var(--on); }
+.bar button[aria-pressed="false"] { color:var(--dim); }
+.bar .next { min-width:112px; background:var(--mark); border-color:var(--mark); color:#17150f; }
+.bar .next:hover { background:#fff; border-color:#fff; color:#17150f; }
+.bar svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.ruler { flex:1; display:flex; gap:3px; min-width:60px; }
+.ruler button { all:unset; flex:1; height:40px; display:grid; align-items:center; cursor:pointer; min-width:0; }
+.ruler button:focus-visible { outline:2px solid var(--mark); outline-offset:-4px; }
+.ruler i { display:block; height:4px; border-radius:2px; background:linear-gradient(90deg, var(--mark) var(--p, 0%), rgba(255,255,255,.2) var(--p, 0%)); }
+.ruler button:hover i { height:8px; }
+.where { font-size:14px; color:var(--dim); font-variant-numeric:lining-nums tabular-nums; white-space:nowrap; min-width:128px; text-align:right; }
+.where b { color:var(--on); font-weight:600; }
+
+/* ---------- under the room ---------- */
+.about { display:grid; grid-template-columns:minmax(0, 1fr) 330px; gap:56px; padding-top:44px; }
+h1 { margin:0; font-size:clamp(28px, 3.4vw, 42px); line-height:1.22; letter-spacing:-.03em; font-weight:650; text-wrap:balance; }
+.about .for { margin:10px 0 0; font-size:16px; color:var(--mute); }
+.about .story { margin:20px 0 0; font-size:17px; line-height:1.75; max-width:42em; }
+.get { display:flex; flex-direction:column; gap:10px; }
+.btn { display:flex; align-items:center; justify-content:center; min-height:46px; padding:8px 18px; border-radius:7px; font-size:15px; font-weight:650; text-decoration:none; cursor:pointer;
+  border:1px solid var(--ink); background:var(--ink); color:#fff; }
+.btn:hover { background:var(--accent); border-color:var(--accent); }
+.btn.ghost { background:var(--card); color:var(--ink); border-color:var(--line); }
+.btn.ghost:hover { border-color:var(--ink); }
+.count { margin:8px 0 0; font-size:14px; line-height:1.7; color:var(--mute); }
+.count b { color:var(--ink); font-weight:600; font-variant-numeric:lining-nums; }
+section.part { padding-top:52px; }
+section.part > h2 { margin:0 0 18px; font-size:22px; letter-spacing:-.015em; font-weight:650; }
+section.part > p { margin:-8px 0 18px; font-size:15px; line-height:1.75; color:var(--mute); max-width:46em; }
+.pages { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:16px 14px; }
+.pages button { all:unset; cursor:pointer; display:block; }
+.pages button:focus-visible { outline:2px solid var(--accent); outline-offset:4px; border-radius:4px; }
+.pages img { width:100%; height:auto; display:block; border-radius:4px; box-shadow:0 0 0 1px rgba(36,39,44,.12); }
+.pages button:hover img { box-shadow:0 0 0 2px var(--accent); }
+.pages button[aria-current] img { box-shadow:0 0 0 3px var(--ink); }
+.sources { margin:0; padding:0; list-style:none; columns:2; column-gap:48px; font-size:15px; line-height:1.6; }
+.sources li { break-inside:avoid; padding:5px 0; }
+.sources a { color:var(--ink); text-decoration-color:#b9bfc8; }
+.sources a:hover { color:var(--accent); }
+.looks { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+.looks button { display:inline-flex; align-items:center; gap:8px; min-height:38px; padding:0 14px 0 10px; border:1px solid var(--line); border-radius:7px; background:var(--card); color:var(--mute); font-size:14px; cursor:pointer; }
+.looks button i { width:18px; height:18px; border-radius:50%; border:1px solid rgba(0,0,0,.2); }
+.looks button[aria-pressed="true"] { border-color:var(--ink); color:var(--ink); font-weight:650; }
+.seven { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; }
+.seven img { width:100%; height:auto; display:block; border-radius:4px; box-shadow:0 0 0 1px rgba(36,39,44,.12); }
+.prompt { display:flex; align-items:center; gap:18px; margin-top:18px; padding:14px 14px 14px 20px; background:var(--card); border:1px solid var(--line); border-radius:9px; }
+.prompt span { flex:1; min-width:0; font-size:15px; line-height:1.6; }
+.prompt .btn { flex:none; min-height:42px; }
+footer { margin-top:64px; border-top:1px solid var(--line); padding:22px 0 34px; color:var(--mute); font-size:13px; }
+footer a { color:inherit; }
+.lost { padding:120px 32px; text-align:center; font-size:17px; line-height:1.8; }
+
+@media (max-width:1100px) {
+  .room { display:flex; flex-direction:column; }
+  .desk { display:contents; }                          /* the controls stay right under the screen, the script follows */
+  .top { width:100%; }
+  .screen { padding:0 20px; }
+  .bar, .top { padding-left:20px; padding-right:20px; width:100%; }
+  .script { order:3; padding:24px 20px 0; }
+  .script .lines { position:static; max-height:260px; }
+  .stage { width:100%; }
+  .about { grid-template-columns:minmax(0, 1fr); gap:28px; }
+  .get { max-width:420px; }
+}
+@media (max-width:700px) {
+  .wrap { padding-left:20px; padding-right:20px; }
+  .screen { padding:0; }
+  .stage { border-radius:0; }
+  .bar { flex-wrap:wrap; gap:10px; }
+  .ruler { order:-1; flex-basis:100%; }
+  .ruler button { height:24px; }
+  .bar .next { flex:1; }
+  .where { min-width:0; }
+  .bar .wide { display:none; }
+  .pages { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .seven { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .sources { columns:1; }
+  .prompt { flex-direction:column; align-items:stretch; padding:16px; }
+}
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { transition:none !important; } }
+</style>
+</head>
+<body>
+<main id="main" hidden>
+  <div class="room" id="room">
+    <div class="top">
+      <a class="back" id="back"><img src="/logo-160.png" alt=""><span></span></a>
+      <a class="lang" id="lang"></a>
+    </div>
+    <div class="desk">
+      <div class="screen" id="screen"><div class="stage" id="stage" role="img" aria-live="polite"><canvas></canvas></div></div>
+      <aside class="script" id="script"><h2><span></span><span></span></h2><div class="lines" tabindex="0"></div></aside>
+    </div>
+    <div class="bar">
+      <button type="button" id="prev"></button>
+      <button type="button" id="next" class="next"></button>
+      <div class="ruler" id="ruler"></div>
+      <span class="where" id="where"></span>
+      <button type="button" id="notes" class="wide" aria-pressed="true"></button>
+      <button type="button" id="full" class="wide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="about">
+      <div><h1 id="title"></h1><p class="for" id="for"></p><p class="story" id="story"></p></div>
+      <div class="get">
+        <a class="btn" id="mine" href="#look"></a>
+        <a class="btn ghost" id="file" download></a>
+        <p class="count" id="count"></p>
+      </div>
+    </div>
+    <section class="part"><h2 id="pagesH"></h2><div class="pages" id="pages"></div></section>
+    <section class="part" id="look"><h2 id="lookH"></h2><p id="lookP"></p>
+      <div class="looks" id="looks" role="group"></div>
+      <div class="seven" id="seven"></div>
+      <div class="prompt"><span id="prompt"></span><button class="btn" type="button" id="copy"></button></div>
+    </section>
+    <section class="part"><h2 id="srcH"></h2><ul class="sources" id="src"></ul></section>
+    <footer><a href="https://github.com/addsumtech/slides_maker">slide-maker</a></footer>
+  </div>
+</main>
+<div class="lost" id="lost" hidden></div>
+<script>
+(async function () {
+  'use strict';
+  const $ = id => document.getElementById(id), url = new URLSearchParams(location.search), id = url.get('deck') || '';
+  let saved = null; try { saved = localStorage.getItem('addsum-lang'); } catch (e) {}
+  const zh = (url.get('lang') || saved || navigator.language || '').startsWith('zh');
+  const L = o => o[zh ? 'zh' : 'en'];
+  const T = zh ? {
+    back:'全部模板', other:'English', next:'下一步', page:'下一页', again:'从头再放', prev:'上一步', notes:'讲稿', script:'这一页怎么讲', full:'全屏', tag:{ ask:'问听众', do:'动手', play:'播放', fact:'备查', source:'出处', note:'备注', before:'上台前', bring:'要带的' },
+    where:(p, n, k, m) => `<b>第 ${p} 页</b> / ${n}${m ? `，点击 ${k} / ${m}` : ''}`, goto:p => `到第 ${p} 页`, stage:p => `第 ${p} 页`,
+    file:mb => `下载 PPT（${mb} MB）`, mine:'用这套模板做我的', made:n => `用「${n}」模板做的 PPT`, pages:n => `全部 ${n} 页`, look:n => `用「${n}」模板做你的`,
+    lookP:'每套模板有两种配色、七类页面。选一种配色，把提示词粘贴到装好 slide-maker 的 AI 助手里，再给它你的材料。', copy:'复制提示词', copied:'已复制', fail:'没有复制成功，请手动选中文字',
+    src:'主要来源', deckLang:{ en:'英文 PPT', zh:'中文 PPT' }, stop:'。',
+    count:o => { const a = [[o.text, '个文本框'], [o.shape, '个形状'], [o.picture, '张图片'], [o.chart, '个原生图表'], [o.table, '个表格']].filter(x => x[0]).map(x => `<b>${x[0]}</b> ${x[1]}`); return `现在这一页由 ${a.join('、')}组成。下载后，每一个都能在 PowerPoint 里点选。`; },
+    lost:'没有找到这份 PPT。', home:'看全部模板', broken:'这份 PPT 没有加载出来，请刷新页面再试。'
+  } : {
+    back:'All templates', other:'中文', next:'Next step', page:'Next page', again:'Start again', prev:'Back', notes:'Script', script:'What the speaker says', full:'Full screen', tag:{ ask:'Ask', do:'Do', play:'Play', fact:'For questions', source:'Source', note:'Note', before:'Before the talk', bring:'Bring' },
+    where:(p, n, k, m) => `<b>Page ${p}</b> of ${n}${m ? `, click ${k} of ${m}` : ''}`, goto:p => `Go to page ${p}`, stage:p => `Page ${p}`,
+    file:mb => `Download the PowerPoint (${mb} MB)`, mine:'Use this template', made:n => `A deck made with the ${n} template`, pages:n => `All ${n} pages`, look:n => `Make yours with the ${n} template`,
+    lookP:'Every template has two palettes and seven page types. Choose a palette, paste the prompt into your AI assistant with slide-maker installed, and give it your material.', copy:'Copy prompt', copied:'Copied', fail:'Not copied. Select the text by hand.',
+    src:'Main sources', deckLang:{ en:'in English', zh:'in Chinese' }, stop:'.',
+    count:o => { const a = [[o.text, 'text box', 'text boxes'], [o.shape, 'shape', 'shapes'], [o.picture, 'picture', 'pictures'], [o.chart, 'native chart', 'native charts'], [o.table, 'table', 'tables']].filter(x => x[0]).map(x => `<b>${x[0]}</b> ${x[x[0] === 1 ? 1 : 2]}`); return `This page is made of ${a.join(', ')}. In PowerPoint you can click every one of them.`; },
+    lost:'There is no deck with this name.', home:'See all templates', broken:'This deck did not load. Reload the page to try again.'
+  };
+  document.documentElement.lang = zh ? 'zh-CN' : 'en';
+  const home = zh ? '/cn/#languages' : '/#languages';
+  const get = u => fetch(u, { cache:'no-cache' }).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
+  const say = html => { $('lost').innerHTML = `${html}<br><a href="${home}">${T.home}</a>`; $('lost').hidden = false; };
+
+  let deck, play, look;
+  try {
+    const [cat, lib] = await Promise.all([get('/showcase/catalog.json'), get('/languages/library.json')]);
+    deck = cat.decks.find(d => d.id === id && d.play);
+    if (!deck) return say(T.lost);
+    look = lib.languages.find(x => x.id === id);
+    play = await get(`/showcase/${id}/play.json`);
+  } catch (e) { return say(T.broken); }
+
+  const dir = `/showcase/${id}/`, pages = play.pages, n = pages.length, still = matchMedia('(prefers-reduced-motion: reduce)');
+  const at = { p:0, k:0 };
+  const stage = $('stage'), root = document.documentElement.style;
+  root.setProperty('--r', play.w / play.h); root.setProperty('--room', '#' + deck.room); root.setProperty('--mark', '#' + deck.mark);
+
+  /* ---------- the screen ---------- */
+  const store = new Map();                              // every picture that was asked for, kept so that it is ready to draw
+  const fetchImg = f => { if (!store.has(f)) { const i = new Image(); i.src = dir + f; store.set(f, i); } return store.get(f); };
+  const load = async f => {                             // asks a second time when the connection broke
+    for (let n = 0; n < 2; n++) { const i = fetchImg(f); try { await i.decode(); return i; } catch (e) { store.delete(f); } }
+    return null;
+  };
+  const ready = p => { if (pages[p]) [pages[p].img, ...pages[p].clicks.flat().map(s => s.img)].forEach(fetchImg); };
+  // A page and its pieces are put together at their own size and then scaled as one picture, so no edge of a piece shows.
+  const whole = document.createElement('canvas'), pen = whole.getContext('2d'), view = stage.firstElementChild, out = view.getContext('2d');
+  whole.width = play.w; whole.height = play.h;
+  const project = () => { if (!view.width) return; out.imageSmoothingQuality = 'high'; out.drawImage(whole, 0, 0, view.width, view.height); };
+  new ResizeObserver(() => { const d = devicePixelRatio || 1; view.width = Math.round(stage.clientWidth * d); view.height = Math.round(stage.clientHeight * d); project(); }).observe(stage);
+  function put(img, [x, y, w, h], step, done) {         // done: 0 to 1
+    if (!done) return;
+    if (done === 1 || step.fx === 'fade') { pen.globalAlpha = done; pen.drawImage(img, x, y); pen.globalAlpha = 1; return; }
+    done = done * done * (3 - 2 * done);
+    const across = step.side === 'left' || step.side === 'right', cw = across ? Math.max(1, w * done) : w, ch = across ? h : Math.max(1, h * done);
+    const cx = step.side === 'right' ? w - cw : 0, cy = step.side === 'bottom' ? h - ch : 0;
+    pen.drawImage(img, cx, cy, cw, ch, x + cx, y + cy, cw, ch);
+  }
+  let turn = 0;
+  async function draw(moving) {
+    const mine = ++turn, page = pages[at.p], steps = page.clicks.slice(0, at.k).flat();
+    const first = moving === 'click' && !still.matches ? steps.length - page.clicks[at.k - 1].length : steps.length;
+    ready(at.p); ready(at.p + 1);
+    const imgs = await Promise.all([page, ...steps].map(s => load(s.img)));
+    if (mine !== turn) return;
+    const start = performance.now(), end = Math.max(0, ...steps.slice(first).map(s => s.at + s.dur));
+    (function frame(now) {
+      if (mine !== turn) return;
+      const t = now - start;
+      pen.clearRect(0, 0, play.w, play.h);
+      if (imgs[0]) pen.drawImage(imgs[0], 0, 0);
+      steps.forEach((s, i) => { if (imgs[i + 1]) put(imgs[i + 1], s.box, s, i < first ? 1 : Math.max(0, Math.min(1, (t - s.at) / s.dur))); });
+      project();
+      if (t < end) requestAnimationFrame(frame);
+    })(start);
+  }
+
+  /* ---------- what is said ---------- */
+  function speak() {
+    const page = pages[at.p], lines = $('script').querySelector('.lines');
+    const follows = page.script.filter(l => l[0] === 'click').length === page.clicks.length;
+    const time = page.script.find(l => l[0] === 'time');
+    $('script').querySelector('h2 span:last-child').textContent = time ? time[1] : '';
+    let c = 0, now = null;
+    lines.replaceChildren(...page.script.filter(l => l[0] !== 'time').map(([kind, text]) => {
+      if (kind === 'click') c++;
+      const p = document.createElement('p');
+      const aside = ['fact', 'source', 'note', 'before', 'bring'].includes(kind);
+      if (aside) p.className = 'fact';
+      else if (follows && page.clicks.length) { p.className = c > at.k ? 'wait' : c === at.k ? 'now' : ''; if (c === at.k && !now) now = p; }
+      if (T.tag[kind]) { const b = document.createElement('b'); b.textContent = T.tag[kind] + (zh ? '：' : ': '); p.append(b); }
+      p.append(text); p.lang = deck.lang; return p;
+    }));
+    lines.scrollTop = now ? Math.max(0, now.offsetTop - 70) : 0;
+  }
+
+  function show(moving) {
+    const page = pages[at.p], m = page.clicks.length, end = at.k === m, last = at.p === n - 1;
+    draw(moving); speak();
+    stage.setAttribute('aria-label', T.stage(at.p + 1));
+    $('where').innerHTML = T.where(at.p + 1, n, at.k, m);
+    $('next').textContent = !end ? T.next : last ? T.again : T.page;
+    $('prev').disabled = !at.p && !at.k;
+    [...$('ruler').children].forEach((b, i) => { b.firstChild.style.setProperty('--p', i < at.p ? '100%' : i > at.p ? '0%' : 100 * (at.k + 1) / (m + 1) + '%'); b.toggleAttribute('aria-current', i === at.p); });
+    [...$('pages').children].forEach((b, i) => b.toggleAttribute('aria-current', i === at.p));
+    $('count').innerHTML = T.count(page.objects);
+    history.replaceState(null, '', location.pathname + location.search + (at.p ? '#p' + (at.p + 1) : ''));
+  }
+  const next = () => { const m = pages[at.p].clicks.length;
+    if (at.k < m) { at.k++; show('click'); } else { at.p = (at.p + 1) % n; at.k = 0; show(); } };
+  const prev = () => { if (at.k) at.k--; else if (at.p) { at.p--; at.k = pages[at.p].clicks.length; } else return; show(); };
+  const goto = (p, k = 0) => { at.p = Math.max(0, Math.min(n - 1, p)); at.k = k; show(); };
+
+  /* ---------- words, buttons ---------- */
+  document.title = L(look.name) + (zh ? '模板：' : ' template: ') + L(deck.title) + ' | slide-maker';
+  $('back').href = home; $('back').lastElementChild.textContent = T.back;
+  const other = new URLSearchParams(url); other.set('lang', zh ? 'en' : 'zh');
+  $('lang').textContent = T.other; $('lang').href = '?' + other; $('lang').onclick = () => { try { localStorage.setItem('addsum-lang', zh ? 'en' : 'zh'); } catch (e) {} };
+  $('title').textContent = L(deck.title);
+  $('for').textContent = [T.made(L(look.name)), L(deck['for']), ...(deck.lang === (zh ? 'zh' : 'en') ? [] : [T.deckLang[deck.lang]])].join(zh ? '。' : '. ') + T.stop;
+  $('story').textContent = L(deck.about);
+  $('file').textContent = T.file((play.bytes / 1e6).toFixed(play.bytes < 1e7 ? 1 : 0)); $('file').href = dir + id + '.pptx';
+  $('mine').textContent = T.mine;
+  $('prev').textContent = T.prev; $('notes').textContent = T.notes; $('full').append(T.full);
+  $('script').querySelector('h2 span').textContent = T.script; $('script').querySelector('.lines').setAttribute('aria-label', T.script);
+  $('pagesH').textContent = T.pages(n); $('srcH').textContent = T.src;
+  $('lookH').textContent = T.look(L(look.name)); $('lookP').textContent = T.lookP; $('copy').textContent = T.copy;
+  pages.forEach((_, i) => {
+    const seg = document.createElement('button'); seg.type = 'button'; seg.setAttribute('aria-label', T.goto(i + 1)); seg.append(document.createElement('i')); seg.onclick = () => goto(i); $('ruler').append(seg);
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', T.goto(i + 1));
+    b.innerHTML = `<img loading="lazy" alt="" width="400" height="${Math.round(400 * play.h / play.w)}" src="${dir}t${String(i + 1).padStart(2, '0')}.webp">`;
+    b.onclick = () => { goto(i); scrollTo({ top:0, behavior:still.matches ? 'auto' : 'smooth' }); }; $('pages').append(b);
+  });
+  deck.sources.forEach(([name, link]) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = link; a.textContent = name; a.rel = 'noopener'; li.append(a); $('src').append(li); });
+
+  const words = g => L(g.prompt).replace(/visual language/g, 'template').replace(/视觉语言/g, '模板');
+  function paintLook(g) {
+    $('looks').replaceChildren(...look.grounds.map(x => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', x === g);
+      const i = document.createElement('i'); i.style.background = '#' + x.swatches.ground; b.append(i, L(x.label)); b.onclick = () => { paintLook(x); $('looks').children[look.grounds.indexOf(x)].focus(); }; return b; }));
+    $('seven').innerHTML = Object.values(g.pages).map(f => `<img loading="lazy" alt="" width="960" height="540" src="/languages/${f}">`).join('');
+    $('prompt').textContent = words(g);
+  }
+  paintLook(look.grounds[0]);
+  $('copy').onclick = async () => {
+    let ok = true; try { await navigator.clipboard.writeText($('prompt').textContent); document.dispatchEvent(new Event('template-copied')); } catch (e) { ok = false; }
+    $('copy').textContent = ok ? T.copied : T.fail; setTimeout(() => { $('copy').textContent = T.copy; }, ok ? 1500 : 3000);
+  };
+
+  $('next').onclick = next; $('prev').onclick = prev;
+  $('notes').onclick = () => { const off = $('room').classList.toggle('solo'); $('notes').setAttribute('aria-pressed', String(!off)); };
+  $('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('screen').requestFullscreen();
+  if (!document.fullscreenEnabled) $('full').hidden = true;
+  let from = null;
+  stage.addEventListener('pointerdown', e => { from = [e.clientX, e.clientY]; });
+  stage.addEventListener('pointerup', e => { if (!from) return; const dx = e.clientX - from[0], dy = e.clientY - from[1]; from = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) return dx < 0 ? next() : prev();
+    if (Math.hypot(dx, dy) < 10 && e.button === 0) next(); });
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const press = e.target.closest && e.target.closest('button, a, .lines');
+    if (e.key === ' ' && press) return;                 // the space bar works the button that has the focus
+    const act = { ArrowRight:next, ' ':next, PageDown:next, ArrowLeft:prev, PageUp:prev, Home:() => goto(0), End:() => goto(n - 1), f:() => $('full').click(), n:() => $('notes').click() }[e.key];
+    if (act && !(press && press.matches('.lines') && /^Page|Home|End/.test(e.key))) { e.preventDefault(); act(); }
+  });
+  $('main').hidden = false;
+  document.head.append(Object.assign(document.createElement('script'), { src:'/analytics.js' }));   // only for a deck that exists
+  const m = location.hash.match(/^#p(\d+)(?:-(\d+))?$/);
+  const p = m ? Math.min(n, Math.max(1, +m[1])) - 1 : 0;
+  goto(p, m && m[2] ? Math.min(+m[2], pages[p].clicks.length) : 0);
+})();
+</script>
+</body>
+</html>

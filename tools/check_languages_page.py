@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Check the visual-language library — the #languages section of the home page (/ and /cn/) — in headless Chrome
-before it is committed.
+"""Check the template view of the library — the #languages section of the home page (/ and /cn/, ?view=templates) — in
+headless Chrome before it is committed.
 
     python3 tools/check_languages_page.py                 # assert, at 1400px and at a true 390px
     python3 tools/check_languages_page.py --shots DIR     # also write screenshots there (look at them)
@@ -267,7 +267,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if m:
             w, h, mode, hsh = int(m.group(1)), int(m.group(2)), m.group(3), m.group(4)
             body = (HARNESS % {"w": w, "h": h, "mode": json.dumps(mode), "hash": ("#" + hsh) if hsh else "",
-                               "page": "/cn/" if m.group(5) == "cn" else "/",
+                               "page": ("/cn/" if m.group(5) == "cn" else "/") + "?view=templates",
                                "new": m.group(6) or "none", "same": m.group(7) or "none"}).encode()
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
