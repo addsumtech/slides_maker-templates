@@ -10,6 +10,10 @@ window.DECKS = [
       "zh": "Netflix 季度经营复盘",
       "en": "Netflix quarterly review"
     },
+    "for": {
+      "zh": "给管理层的季度业绩汇报",
+      "en": "A quarterly briefing for the leadership team"
+    },
     "name": {
       "zh": "瑞士网格",
       "en": "Swiss grid"
@@ -36,6 +40,10 @@ window.DECKS = [
     "title": {
       "zh": "成都旅行指南",
       "en": "A guide to Chengdu"
+    },
+    "for": {
+      "zh": "旅行俱乐部的城市漫游分享会",
+      "en": "A travel club talk on exploring a city"
     },
     "name": {
       "zh": "城市导览",
@@ -66,6 +74,10 @@ window.DECKS = [
       "zh": "Transformer 架构精读",
       "en": "Inside the Transformer"
     },
+    "for": {
+      "zh": "实验室组会上的论文分享",
+      "en": "A paper walkthrough at a lab meeting"
+    },
     "name": {
       "zh": "学术排版",
       "en": "Academic"
@@ -93,6 +105,10 @@ window.DECKS = [
     "title": {
       "zh": "树莓派 5 发布会",
       "en": "Raspberry Pi 5 launch"
+    },
+    "for": {
+      "zh": "开发者见面会上的新硬件介绍",
+      "en": "A first look at new hardware for developers"
     },
     "name": {
       "zh": "暗场发布会",
@@ -122,6 +138,10 @@ window.DECKS = [
       "zh": "AirBed & Breakfast 种子轮路演",
       "en": "AirBed & Breakfast seed pitch"
     },
+    "for": {
+      "zh": "创始人给投资人的项目介绍",
+      "en": "A founder’s pitch to potential investors"
+    },
     "name": {
       "zh": "融资路演",
       "en": "Pitch deck"
@@ -148,6 +168,10 @@ window.DECKS = [
     "title": {
       "zh": "迈克尔·杰克逊的舞台生涯",
       "en": "Michael Jackson on stage"
+    },
+    "for": {
+      "zh": "歌迷会的致敬之夜",
+      "en": "A tribute night for fans"
     },
     "name": {
       "zh": "黑金舞台",
@@ -177,6 +201,10 @@ window.DECKS = [
       "zh": "结构化表达与汇报",
       "en": "Structured reporting"
     },
+    "for": {
+      "zh": "团队内部的汇报技巧工作坊",
+      "en": "A team workshop on giving clear updates"
+    },
     "name": {
       "zh": "培训讲义",
       "en": "Workshop"
@@ -204,6 +232,10 @@ window.DECKS = [
     "title": {
       "zh": "给孩子的第一堂 AI 课",
       "en": "What is AI?"
+    },
+    "for": {
+      "zh": "给小学生讲人工智能的科普课",
+      "en": "An introduction to AI for primary school children"
     },
     "name": {
       "zh": "蜡笔插画",

@@ -483,9 +483,7 @@
       // Only the finished-deck view includes reference works. Keep the catalog in its original order.
       var extra = (window.DECKS || []).filter(function (d) { return d.reference; }).map(function (d) {
         var tags = { zh: d.keywords.zh.split(', '), en: d.keywords.en.split(', ') };
-        var occasion = { zh: tags.zh.slice(0, 3).join('、') + ' · ' + d.pages + ' 页',
-                         en: tags.en.slice(0, 3).join(', ') + ' · ' + d.pages + ' slides' };
-        return { id:d.id, name:d.name, blurb:d.about, best_for:tags, deck:Object.assign({ 'for': occasion }, d) };
+        return { id:d.id, name:d.name, blurb:d.about, best_for:tags, deck:d };
       });
       state.works = lib.languages.concat(extra);
       state.uses = cat.uses;
