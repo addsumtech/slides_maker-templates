@@ -108,7 +108,7 @@ footer #stats { flex-basis:100%; line-height:1.6; }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none!important; } }
 </style>
 <script src="/decks.js?v=20261227c"></script>
-<link rel="stylesheet" href="/languages/library.css?v=20261227b">
+<link rel="stylesheet" href="/languages/library.css?v=20261227d">
 <script defer src="/analytics.js"></script>
 </head>
 <body>
@@ -160,7 +160,6 @@ footer #stats { flex-basis:100%; line-height:1.6; }
     <span class="vl-count" id="vlCount" aria-live="polite"></span>
   </div>
   <div class="vl-grid" id="vlGrid"></div>
-  <p class="vl-credits" id="vlCredits" hidden></p>
   <div class="vl-empty" id="vlEmpty" hidden>
     <p id="vlEmptyText"></p>
     <button class="btn ghost" id="vlClear" type="button" data-vl-i18n="clear">Clear filters</button>
@@ -196,6 +195,10 @@ footer #stats { flex-basis:100%; line-height:1.6; }
     <span class="sp"></span>
     <a id="footHome" href="https://addsumtech.com/">addsumtech.com</a>
     <a href="https://github.com/addsumtech/slides_maker">GitHub</a>
+    <details class="vl-credits" id="vlCredits" hidden>
+      <summary></summary>
+      <div></div>
+    </details>
     <span id="stats">We store the last visit date locally to count daily browsers. We count visits, views, template copies and download clicks without analytics cookies. Search terms and copied text stay private.</span>
   </div>
 </footer>
@@ -307,6 +310,6 @@ function setLang(lang) {
   setLang(lang);
 })();
 </script>
-<script src="/languages/library.js?v=20261227c"></script>
+<script src="/languages/library.js?v=20261227d"></script>
 </body>
 </html>

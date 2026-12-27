@@ -102,10 +102,16 @@
 #languages .vl-grounds button[aria-pressed="true"] { border-color:var(--ink); color:var(--ink); font-weight:700; }
 #languages .vl-grounds button:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
 #languages .vl-blurb { margin:0; color:var(--mute); font-size:14px; line-height:1.8; }
-#languages .vl-credits { margin:0; color:var(--mute); font-size:12.5px; line-height:1.8; }
-#languages .vl-credits a { color:inherit; text-underline-offset:3px; }
 #languages .vl-empty { text-align:center; color:var(--mute); padding:40px 0 60px; }
 #languages .vl-status { color:var(--mute); padding:30px 0; }
+
+footer .vl-credits { flex-basis:100%; min-width:0; line-height:1.8; scroll-margin-bottom:12px; }
+footer .vl-credits summary { width:fit-content; line-height:24px; cursor:pointer; }
+footer .vl-credits summary:hover { color:var(--accent); }
+footer .vl-credits summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+footer .vl-credits div { margin-top:4px; }
+footer .vl-credits p { margin:0; }
+footer .vl-credits a { text-decoration:underline; text-underline-offset:3px; }
 
 /* ---------- detail dialog ---------- */
 #languages dialog { width:min(1120px, calc(100vw - 32px)); max-height:calc(100vh - 40px); padding:0; border:1px solid var(--line);

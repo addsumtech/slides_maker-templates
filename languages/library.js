@@ -10,7 +10,8 @@
   var T = {
     en: {
       searchLabel: 'Search templates',
-      all: 'All', imageLed: 'With images', drawn: 'No images needed', view: 'Show', coverPhotos: 'Cover photos, cropped: ', viewDecks: 'Finished decks', viewTemplates: 'Template pages',
+      all: 'All', imageLed: 'With images', drawn: 'No images needed', view: 'Show', viewDecks: 'Finished decks', viewTemplates: 'Template pages',
+      imageCredits: 'Image credits', coverPhotos: 'Cover photos (cropped)',
       langLabel: 'Switch the page to Chinese',
       decks: {
         search: 'Search by design, topic or occasion',
@@ -37,7 +38,8 @@
     },
     zh: {
       searchLabel: '搜索模板',
-      all: '全部', imageLed: '搭配图片', drawn: '无需配图', view: '显示', coverPhotos: '封面照片（有裁切）：', viewDecks: '看作品', viewTemplates: '看模板',
+      imageCredits: '图片来源', coverPhotos: '封面照片（已裁切）',
+      all: '全部', imageLed: '搭配图片', drawn: '无需配图', view: '显示', viewDecks: '看作品', viewTemplates: '看模板',
       langLabel: '切换为英文页面',
       decks: {
         search: '搜索设计、主题或场合',
@@ -138,6 +140,20 @@
   }
 
   /* ---------- static text ---------- */
+  function paintCredits() {
+    var credits = $('vlCredits');
+    credits.hidden = !state.credits.length;
+    credits.querySelector('summary').textContent = t('imageCredits');
+    var sources = credits.querySelector('div');
+    sources.replaceChildren(t('coverPhotos'));
+    state.credits.forEach(function (c) {
+      var parts = c[0].split(': ');   // English title / Chinese title: attribution
+      var titles = parts.shift().split(' / ');
+      var link = el('a', { href: c[1], rel: 'noopener', text: state.lang === 'zh' ? titles[1] : titles[0] });
+      sources.appendChild(el('p', null, [link, state.lang === 'zh' ? '：' : ': ', parts.join(': ')]));
+    });
+  }
+
   function paintChrome() {
     var lib = state.lib;
     document.querySelectorAll('#languages [data-vl-i18n]').forEach(function (n) { n.textContent = t(n.getAttribute('data-vl-i18n')); });
@@ -246,11 +262,6 @@
     shown.forEach(function (x) { grid.appendChild(templates ? templateCard(x) : deckCard(x)); });
     $('vlCount').textContent = t('count')(shown.length, items.length);
     $('vlEmpty').hidden = shown.length > 0;
-    var credits = $('vlCredits');
-    credits.hidden = templates || !shown.some(function (x) { return !x.deck.reference; });
-    credits.replaceChildren(t('coverPhotos'));
-    state.credits.forEach(function (c, i) {                     // "name in English / name in Chinese: photographer"
-      credits.append(i ? '; ' : '', el('a', { href: c[1], rel: 'noopener', text: c[0].replace(/^(.+?) \/ (.+?): /, state.lang === 'zh' ? '$2：' : '$1: ') })); });
     $('vlEmptyText').textContent = t('empty')(state.q.trim());
     if ($('vlQ').value !== state.q) $('vlQ').value = state.q;
   }
@@ -402,6 +413,9 @@
 
   function wire() {
     window.addEventListener('hashchange', showMore);
+    $('vlCredits').addEventListener('toggle', function () {
+      if (this.open) this.scrollIntoView({ block: 'nearest' });
+    });
     $('exBtn').addEventListener('click', function () {
       clearTimeout(timer);
       if (location.hash === '#examples') showMore();
@@ -442,6 +456,7 @@
   window.slideMakerLibrary = {
     setLang: function (lang) {
       state.lang = lang === 'zh' ? 'zh' : 'en';
+      paintCredits();
       paintChrome();
       if (state.lib) { paintGrid(); if ($('vlDetail').open) showDetail(); }
       else paintLoadState();
@@ -487,7 +502,8 @@
       });
       state.works = lib.languages.concat(extra);
       state.uses = cat.uses;
-      state.credits = cat.credits;
+      state.credits = cat.credits || [];
+      paintCredits();
       if (!cat.uses.some(function (u) { return u.id === state.use; })) state.use = 'all';
       state.lib = lib;
       paintChrome();
