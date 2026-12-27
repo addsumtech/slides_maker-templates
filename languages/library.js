@@ -13,10 +13,10 @@
       all: 'All', imageLed: 'With images', drawn: 'No images needed', view: 'Show', coverPhotos: 'Cover photos, cropped: ', viewDecks: 'Finished decks', viewTemplates: 'Template pages',
       langLabel: 'Switch the page to Chinese',
       decks: {
-        search: 'Search by template, topic or occasion',
-        headline: function (n) { return n + ' templates, each shown in a finished deck'; },
-        lede: 'Every template has a complete deck on a real topic. Open one and click through it as you would on stage, read the script and download the file. ' +
-          'When one suits you, copy its prompt and bring your own material.'
+        search: 'Search by design, topic or occasion',
+        count: function (n, t) { return n === t ? t + ' designs' : n + ' of ' + t; },
+        headline: function (n) { return n + ' reusable PowerPoint designs'; },
+        lede: 'Open any deck to play it slide by slide or download the PPTX to edit in PowerPoint. When you find a design you like, click “Copy prompt” and send it to your AI assistant along with your material.'
       },
       templates: {
         search: 'Search by name or topic',
@@ -25,7 +25,7 @@
           'Preview the pages, choose a palette, then paste the prompt into your AI assistant with slide-maker installed and provide your material.'
       },
       count: function (n, t) { return n === t ? t + ' templates' : n + ' of ' + t; },
-      empty: function (q) { return q ? 'No template matches “' + q + '”.' : 'No template of this kind yet.'; },
+      empty: function (q) { return q ? 'No design matches “' + q + '”.' : 'No designs in this category yet.'; },
       clear: 'Clear filters', copyPrompt: 'Copy prompt', details: 'See all pages', copied: 'Copied',
       copyFailed: 'Copy failed — open the template and select the text',
       pagesH: 'Seven page types', pagesNote: 'Click a page for a full-size view. These previews use the same text across templates, so you can compare their layouts.',
@@ -40,9 +40,9 @@
       all: '全部', imageLed: '搭配图片', drawn: '无需配图', view: '显示', coverPhotos: '封面照片（有裁切）：', viewDecks: '看作品', viewTemplates: '看模板',
       langLabel: '切换为英文页面',
       decks: {
-        search: '搜索模板、主题或场合',
-        headline: function (n) { return n + ' 套模板，每套都做好了一份 PPT'; },
-        lede: '每套模板都用一个真实的题目做了一份完整的 PPT。点开任何一套，都能像在台上那样一步一步放，也能看讲稿、下载文件。看中哪套，就复制它的提示词，换成你自己的材料。'
+        search: '搜索设计、主题或场合',
+        headline: function (n) { return n + ' 套可复用的 PPT 设计'; },
+        lede: '点开任意一套，就能逐页播放，也可以下载 PPTX 在 PowerPoint 里编辑。看中哪套，就点「复制提示词」，把提示词和自己的材料一起发给 AI 助手。'
       },
       templates: {
         search: '搜索模板名称或主题',
@@ -50,7 +50,7 @@
         lede: '每套都有两种配色、七类页面，以及配套的字体和图表。点开样张看完整页面，选好配色后复制提示词，粘贴到已安装 slide-maker 的 AI 助手中，并提供你的材料。'
       },
       count: function (n, t) { return n === t ? '共 ' + t + ' 套' : n + ' / ' + t + ' 套'; },
-      empty: function (q) { return q ? '没有匹配“' + q + '”的模板。' : '这一类暂时还没有。'; },
+      empty: function (q) { return q ? '没有匹配“' + q + '”的设计。' : '这一类暂时还没有。'; },
       clear: '清除筛选', copyPrompt: '复制提示词', details: '看全部页面', copied: '已复制',
       copyFailed: '复制失败，请打开这套模板手动选中文字',
       pagesH: '七种页面', pagesNote: '点击单页可查看高清图。每套模板使用同一份演示文字，方便在相同内容上比较画风。',
@@ -62,7 +62,7 @@
     }
   };
 
-  var state = { lang: 'en', view: 'decks', q: '', use: 'all', kind: 'all', ground: {}, lib: null, uses: [], credits: [], opener: null, zoomOpener: null, pushed: false };
+  var state = { works: [], lang: 'en', view: 'decks', q: '', use: 'all', kind: 'all', ground: {}, lib: null, uses: [], credits: [], opener: null, zoomOpener: null, pushed: false };
   var $ = function (id) { return document.getElementById(id); };
 
   function el(tag, attrs, kids) {
@@ -133,7 +133,8 @@
     if (state.view === 'decks' && state.use !== 'all') p.set('for', state.use);
     if (state.view === 'templates' && state.kind !== 'all') p.set('kind', state.kind);
     var s = p.toString();
-    history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
+    var hash = location.hash === '#examples' && s ? '#languages' : location.hash;
+    history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + hash);
   }
 
   /* ---------- static text ---------- */
@@ -145,7 +146,7 @@
     $('vlZoomClose').setAttribute('aria-label', t('close'));
     $('vlOriginal').textContent = t('original');
     if (!lib) return;
-    $('vlHeadline').textContent = t('headline')(lib.stats.languages);
+    $('vlHeadline').textContent = t('headline')(state.view === 'templates' ? lib.languages.length : state.works.length);
     $('vlLede').textContent = t('lede');
     fill($('vlView'), [['decks', t('viewDecks')], ['templates', t('viewTemplates')]], 'view');
     if (state.view === 'templates') fill($('vlKinds'), [['all', t('all')], ['image-led', t('imageLed')], ['drawn', t('drawn')]], 'kind');
@@ -177,15 +178,21 @@
   }
 
   function deckCard(x) {
-    var d = x.deck, page = '/deck.html?deck=' + x.id + (state.lang === 'zh' ? '&lang=zh' : '');
+    var d = x.deck, page = '/deck.html?deck=' + x.id + (state.lang === 'zh' ? '&lang=zh' : d.reference ? '&lang=en' : '');
+    var cover = (d.reference ? 'examples/' + state.lang + '/' : '') + x.id;
+    var dots = d.reference ? d.colors.map(function (color) {
+      return el('i', { style: 'background:' + hex(color) });
+    }) : x.grounds.map(function (g) {
+      return el('i', { style: 'background:' + hex(g.swatches.ground), title: L(g.label) });
+    });
     return el('article', { 'class': 'vl-card', id: 'card-' + x.id, 'data-id': x.id }, [
       el('a', { href: page, 'class': 'vl-cover', tabindex: '-1', 'aria-hidden': 'true' }, [
-        el('img', { src: DECKS + 'covers/' + x.id + '.webp', alt: '', loading: 'lazy', decoding: 'async', width: '960', height: '540' })]),
+        el('img', { src: DECKS + 'covers/' + cover + '.webp', alt: '', loading: 'lazy', decoding: 'async', width: '960', height: '540' })]),
       el('div', { 'class': 'vl-crow' }, [
         el('h3', { 'class': 'vl-title' }, [el('a', { href: page, text: L(x.name) })]),
-        el('span', { 'class': 'vl-dots' }, x.grounds.map(function (g) { return el('i', { style: 'background:' + hex(g.swatches.ground), title: L(g.label) }); })),
+        el('span', { 'class': 'vl-dots' }, dots),
         el('button', { 'class': 'vl-copy', type: 'button', text: t('copyPrompt'),
-          on: { click: function (e) { copy(templatePrompt(groundOf(x)), e.currentTarget); } } })
+          on: { click: function (e) { copy(d.reference ? d.reference(state.lang).prompt : templatePrompt(groundOf(x)), e.currentTarget); } } })
       ]),
       el('p', { 'class': 'vl-for' }, [el('b', { text: L(d.title) }), el('span', { text: L(d['for']) })])
     ]);
@@ -229,17 +236,18 @@
   function paintGrid() {
     var lib = state.lib, grid = $('vlGrid');
     grid.innerHTML = '';
-    var shown = lib.languages.filter(matches), templates = state.view === 'templates';
+    var templates = state.view === 'templates', items = templates ? lib.languages : state.works;
+    var shown = items.filter(matches);
     if (templates) shown.sort(function (a, b) {
       var ai = FEATURED.indexOf(a.id), bi = FEATURED.indexOf(b.id);
       return (ai < 0 ? FEATURED.length : ai) - (bi < 0 ? FEATURED.length : bi) || a.place - b.place;
     });
     grid.classList.toggle('vl-templates', templates);
     shown.forEach(function (x) { grid.appendChild(templates ? templateCard(x) : deckCard(x)); });
-    $('vlCount').textContent = t('count')(shown.length, lib.languages.length);
+    $('vlCount').textContent = t('count')(shown.length, items.length);
     $('vlEmpty').hidden = shown.length > 0;
     var credits = $('vlCredits');
-    credits.hidden = templates || !shown.length;
+    credits.hidden = templates || !shown.some(function (x) { return !x.deck.reference; });
     credits.replaceChildren(t('coverPhotos'));
     state.credits.forEach(function (c, i) {                     // "name in English / name in Chinese: photographer"
       credits.append(i ? '; ' : '', el('a', { href: c[1], rel: 'noopener', text: c[0].replace(/^(.+?) \/ (.+?): /, state.lang === 'zh' ? '$2：' : '$1: ') })); });
@@ -378,7 +386,26 @@
   }
 
   /* ---------- wiring ---------- */
+  // Existing #examples links go to the first additional card in the same grid.
+  function showMore() {
+    if (location.hash !== '#examples' || !state.lib) return;
+    var first = state.works[state.lib.languages.length];
+    if (!first) return;
+    if (state.view !== 'decks' || state.q || $('vlQ').value || state.use !== 'all') {
+      state.view = 'decks'; state.q = ''; state.use = 'all'; state.kind = 'all';
+      writeUrl(); paintChrome(); paintGrid();
+    }
+    var top = $('card-' + first.id).getBoundingClientRect().top;
+    var bar = document.querySelector('#languages .vl-bar');
+    window.scrollBy({ top: top - bar.offsetHeight - 16, behavior: 'instant' });
+  }
+
   function wire() {
+    window.addEventListener('hashchange', showMore);
+    $('exBtn').addEventListener('click', function () {
+      clearTimeout(timer);
+      if (location.hash === '#examples') showMore();
+    });
     var timer = null;
     $('vlQ').addEventListener('input', function (e) {
       clearTimeout(timer);
@@ -453,6 +480,14 @@
       lib.languages.forEach(function (x, i) { x.place = i; x.deck = cat.decks.find(function (d) { return d.id === x.id; }); });
       lib.languages = lib.languages.filter(function (x) { return x.deck; });      // the decks follow the catalog's order
       lib.languages.sort(function (a, b) { return cat.decks.indexOf(a.deck) - cat.decks.indexOf(b.deck); });
+      // Only the finished-deck view includes reference works. Keep the catalog in its original order.
+      var extra = (window.DECKS || []).filter(function (d) { return d.reference; }).map(function (d) {
+        var tags = { zh: d.keywords.zh.split(', '), en: d.keywords.en.split(', ') };
+        var occasion = { zh: tags.zh.slice(0, 3).join('、') + ' · ' + d.pages + ' 页',
+                         en: tags.en.slice(0, 3).join(', ') + ' · ' + d.pages + ' slides' };
+        return { id:d.id, name:d.name, blurb:d.about, best_for:tags, deck:Object.assign({ 'for': occasion }, d) };
+      });
+      state.works = lib.languages.concat(extra);
       state.uses = cat.uses;
       state.credits = cat.credits;
       if (!cat.uses.some(function (u) { return u.id === state.use; })) state.use = 'all';
@@ -460,6 +495,7 @@
       paintChrome();
       paintGrid();
       showDetail();
+      showMore();
     }).catch(function () {
       loadFailed = true;
       paintLoadState();

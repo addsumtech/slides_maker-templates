@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the template view of the library — the #languages section of the home page (/ and /cn/, ?view=templates) — in
+"""Check the gallery and its template view — the #languages section of the home page (/ and /cn/, ?view=templates) — in
 headless Chrome before it is committed.
 
     python3 tools/check_languages_page.py                 # assert, at 1400px and at a true 390px
@@ -8,7 +8,8 @@ headless Chrome before it is committed.
 It serves the site from 127.0.0.1, loads a harness that frames / and /cn/ at the width under test (headless Chrome's
 window cannot be narrower than ~500px, so 390 is a 390px iframe, and the check asserts the frame really is 390 wide),
 then drives the page the way a visitor does and reads back what changed:
-  - one card per language in library.json, and every image path it names exists on disk;
+  - the original works keep their order, followed by bilingual works with localized prompts and player links;
+  - one card per language in the template view, and every image path in library.json exists on disk;
   - a ground switch swaps the card's sample sheet; search and the kind filter narrow the grid;
   - #vl-ink opens the dialog with one image per page type, and closing it leaves no #vl- hash;
   - the page's 中文/EN toggle swaps names; #vl-nosuch opens nothing;
@@ -231,6 +232,29 @@ HARNESS = r"""<!doctype html><html><head><meta charset="utf-8"><style>body{margi
     d.querySelector('.vl-card .vl-sheet').click(); await sleep(150);
     dlg.dispatchEvent(new Event('cancel', {cancelable: true})); await sleep(250);
     if (dlg.open) fail('Esc (the dialog cancel event) left the dialog open');
+    // Return from template samples to all works. One card represents both localized editions.
+    d.querySelector('#vlView [data-view="decks"]').click();
+    const catalog = await (await fetch('/showcase/catalog.json')).json();
+    const expected = catalog.decks.concat(w.DECKS).map(x => x.id);
+    if (!w.DECKS.length || new Set(expected).size !== expected.length ||
+        cards().map(c => c.dataset.id).join() !== expected.join()) fail('missing, duplicate or reordered works');
+    if (d.getElementById('exGrid')) fail('the separate example grid returned');
+    setClip(text => { copiedText = text; return Promise.resolve(); });
+    for (let i = 0; i < 2; i++) {
+      const lang = d.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
+      for (const deck of w.DECKS) {
+        const card = d.getElementById('card-' + deck.id);
+        const link = new URL(card.querySelector('.vl-cover').href);
+        if (link.pathname !== '/deck.html' || link.searchParams.get('deck') !== deck.id || link.searchParams.get('lang') !== lang)
+          fail('wrong player link: ' + lang + '/' + deck.id);
+        copiedText = '';
+        card.querySelector('.vl-copy').click();
+        if (!copiedText.includes('https://slides.addsumtech.com/templates/decks/' + lang + '/' + deck.id + '/template.pptx'))
+          fail('wrong prompt reference: ' + lang + '/' + deck.id);
+      }
+      if (d.documentElement.scrollWidth > w.innerWidth + 1) fail('gallery scrolls sideways in ' + lang);
+      d.getElementById('langBtn').click();
+    }
   } catch (e) { fail('the harness threw: ' + e + ' ' + (e.stack || '')); }
   document.getElementById('out').textContent = JSON.stringify(out);
 })();

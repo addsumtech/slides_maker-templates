@@ -70,40 +70,6 @@
     ]
   },
   {
-    "id": "biology-lesson",
-    "lang": "zh",
-    "name": "光合作用课件",
-    "path": "templates/decks/zh/biology-lesson/template.pptx",
-    "profile": "templates/decks/zh/biology-lesson/profile.md",
-    "kind": "deck",
-    "format": "16:9",
-    "slides": 15,
-    "best_for": [
-      "lesson",
-      "classroom teaching",
-      "courseware",
-      "explainer",
-      "training"
-    ]
-  },
-  {
-    "id": "pour-over-coffee",
-    "lang": "zh",
-    "name": "手冲咖啡入门",
-    "path": "templates/decks/zh/pour-over-coffee/template.pptx",
-    "profile": "templates/decks/zh/pour-over-coffee/profile.md",
-    "kind": "deck",
-    "format": "3:4",
-    "slides": 10,
-    "best_for": [
-      "xiaohongshu carousel",
-      "social post",
-      "how-to guide",
-      "lifestyle",
-      "3:4 portrait"
-    ]
-  },
-  {
     "id": "startup-pitch",
     "lang": "zh",
     "name": "融资路演 BP",
@@ -139,23 +105,6 @@
     ]
   },
   {
-    "id": "ev-market-report",
-    "lang": "zh",
-    "name": "全球电动车市场报告",
-    "path": "templates/decks/zh/ev-market-report/template.pptx",
-    "profile": "templates/decks/zh/ev-market-report/profile.md",
-    "kind": "deck",
-    "format": "16:9",
-    "slides": 14,
-    "best_for": [
-      "market report",
-      "periodic report",
-      "newsletter",
-      "data briefing",
-      "world map"
-    ]
-  },
-  {
     "id": "corporate-training",
     "lang": "zh",
     "name": "企业内训课件",
@@ -170,23 +119,6 @@
       "技能赋能",
       "引导式教学",
       "练习驱动教学"
-    ]
-  },
-  {
-    "id": "thesis-defense",
-    "lang": "zh",
-    "name": "毕业答辩示例",
-    "path": "templates/decks/zh/thesis-defense/template.pptx",
-    "profile": "templates/decks/zh/thesis-defense/profile.md",
-    "kind": "deck",
-    "format": "16:9",
-    "slides": 16,
-    "best_for": [
-      "thesis defense",
-      "research talk",
-      "academic presentation",
-      "engineering",
-      "viva"
     ]
   },
   {
@@ -277,40 +209,6 @@
     ]
   },
   {
-    "id": "biology-lesson",
-    "lang": "en",
-    "name": "Photosynthesis Lesson",
-    "path": "templates/decks/en/biology-lesson/template.pptx",
-    "profile": "templates/decks/en/biology-lesson/profile.md",
-    "kind": "deck",
-    "format": "16:9",
-    "slides": 15,
-    "best_for": [
-      "lesson",
-      "classroom teaching",
-      "courseware",
-      "explainer",
-      "training"
-    ]
-  },
-  {
-    "id": "pour-over-coffee",
-    "lang": "en",
-    "name": "Pour-Over Coffee Basics",
-    "path": "templates/decks/en/pour-over-coffee/template.pptx",
-    "profile": "templates/decks/en/pour-over-coffee/profile.md",
-    "kind": "deck",
-    "format": "3:4",
-    "slides": 10,
-    "best_for": [
-      "xiaohongshu carousel",
-      "social post",
-      "how-to guide",
-      "lifestyle",
-      "3:4 portrait"
-    ]
-  },
-  {
     "id": "startup-pitch",
     "lang": "en",
     "name": "Seed Pitch Deck",
@@ -346,23 +244,6 @@
     ]
   },
   {
-    "id": "ev-market-report",
-    "lang": "en",
-    "name": "Global EV Market Report",
-    "path": "templates/decks/en/ev-market-report/template.pptx",
-    "profile": "templates/decks/en/ev-market-report/profile.md",
-    "kind": "deck",
-    "format": "16:9",
-    "slides": 14,
-    "best_for": [
-      "market report",
-      "periodic report",
-      "newsletter",
-      "data briefing",
-      "world map"
-    ]
-  },
-  {
     "id": "corporate-training",
     "lang": "en",
     "name": "Corporate Training Workshop",
@@ -377,23 +258,6 @@
       "skills enablement",
       "facilitation",
       "exercise-driven teaching"
-    ]
-  },
-  {
-    "id": "thesis-defense",
-    "lang": "en",
-    "name": "Thesis Defense",
-    "path": "templates/decks/en/thesis-defense/template.pptx",
-    "profile": "templates/decks/en/thesis-defense/profile.md",
-    "kind": "deck",
-    "format": "16:9",
-    "slides": 16,
-    "best_for": [
-      "thesis defense",
-      "research talk",
-      "academic presentation",
-      "engineering",
-      "viva"
     ]
   },
   {

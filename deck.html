@@ -34,8 +34,13 @@ a { color:var(--accent); text-underline-offset:4px; }
 .stage canvas { display:block; width:100%; height:100%; }
 .stage .hear { position:absolute; padding:0; border:0; border-radius:50%; background:transparent; cursor:pointer; }
 .stage .hear:hover, .stage .hear[aria-pressed="true"] { box-shadow:0 0 0 4px var(--mark); }
-.screen:fullscreen { background:#000; }
-.screen:fullscreen .stage { width:min(100vw, 100vh * var(--r)); border-radius:0; box-shadow:none; }
+.screen:fullscreen, #expand .screen { padding:0; width:100%; height:100%; background:#000; }
+.screen:fullscreen .stage, #expand .stage { width:min(100vw, 100vh * var(--r)); width:min(100vw, 100dvh * var(--r)); border-radius:0; box-shadow:none; }
+#expand { padding:0; inset:0; margin:0; width:100vw; max-width:none; height:100vh; height:100dvh; max-height:none; border:none; background:#000; }
+#expand::backdrop { background:#000; }
+body:has(#expand[open]) { overflow:hidden; }
+#leave { display:none; position:absolute; z-index:1; right:max(10px, env(safe-area-inset-right)); top:max(10px, env(safe-area-inset-top)); width:36px; height:36px; background:rgba(17,20,25,.68); color:white; font-size:24px; line-height:1; border:none; border-radius:50%; cursor:pointer; }
+.screen:fullscreen #leave, #expand #leave { display:block; }
 
 .script { position:relative; min-height:0; }
 .script .lines { position:absolute; inset:34px 0 0; overflow:auto; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.25) transparent; padding:0 14px 20px 0; }
@@ -62,6 +67,7 @@ a { color:var(--accent); text-underline-offset:4px; }
 .ruler i { display:block; height:4px; border-radius:2px; background:linear-gradient(90deg, var(--mark) var(--p, 0%), rgba(255,255,255,.2) var(--p, 0%)); }
 .ruler button:hover i { height:8px; }
 .where { font-size:14px; color:var(--dim); font-variant-numeric:lining-nums tabular-nums; white-space:nowrap; min-width:128px; text-align:right; }
+.where .step { margin-left:12px; white-space:nowrap; }
 .where b { color:var(--on); font-weight:600; }
 
 /* ---------- under the room ---------- */
@@ -97,7 +103,7 @@ section.part > p { margin:-8px 0 18px; font-size:15px; line-height:1.75; color:v
 .seven { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; }
 .seven img { width:100%; height:auto; display:block; border-radius:4px; box-shadow:0 0 0 1px rgba(36,39,44,.12); }
 .prompt { display:flex; align-items:center; gap:18px; margin-top:18px; padding:14px 14px 14px 20px; background:var(--card); border:1px solid var(--line); border-radius:9px; }
-.prompt span { flex:1; min-width:0; font-size:15px; line-height:1.6; }
+.prompt span { overflow-wrap:anywhere; flex:1; min-width:0; font-size:15px; line-height:1.6; }
 .prompt .btn { flex:none; min-height:42px; }
 footer { margin-top:64px; border-top:1px solid var(--line); padding:22px 0 34px; color:var(--mute); font-size:13px; }
 footer a { color:inherit; }
@@ -123,12 +129,24 @@ footer a { color:inherit; }
   .ruler { order:-1; flex-basis:100%; }
   .ruler button { height:24px; }
   .bar .next { flex:1; }
-  .where { min-width:0; }
-  .bar .wide { display:none; }
+  .where { min-width:0; line-height:1.4; }
+  .where .step { display:block; margin-left:0; }
+  .bar #notes { display:none; }
+  .bar #full { font-size:0; gap:0; width:38px; padding:0; }
+  .bar .next { min-width:86px; padding:0 9px; }
+  .bar #prev { padding:0 10px; }
+  .where { font-size:13px; }
+  .bar { padding:0 12px; gap:8px; }
   .pages { grid-template-columns:repeat(2, minmax(0, 1fr)); }
   .seven { grid-template-columns:repeat(2, minmax(0, 1fr)); }
   .sources { columns:1; }
   .prompt { flex-direction:column; align-items:stretch; padding:16px; }
+}
+@media (max-width:390px) {
+  .bar { gap:6px; padding:0 8px; }
+  .bar .next { min-width:70px; }
+  .bar #full { width:32px; }
+  .where { font-size:12px; white-space:nowrap; line-height:1.4; }
 }
 @media (prefers-reduced-motion:reduce) { *, *::before, *::after { transition:none !important; } }
 </style>
@@ -141,7 +159,7 @@ footer a { color:inherit; }
       <a class="lang" id="lang"></a>
     </div>
     <div class="desk">
-      <div class="screen" id="screen"><div class="stage" id="stage" role="img" aria-live="polite"><canvas></canvas></div></div>
+      <div class="screen" id="screen"><div class="stage" id="stage" role="img" aria-live="polite"><canvas></canvas></div><button id="leave" type="button">×</button></div>
       <aside class="script" id="script"><h2><span></span><span></span></h2><div class="lines" tabindex="0"></div></aside>
     </div>
     <div class="bar">
@@ -173,49 +191,68 @@ footer a { color:inherit; }
     <footer><a href="https://github.com/addsumtech/slides_maker">slide-maker</a></footer>
   </div>
 </main>
+<dialog id="expand"></dialog>
 <div class="lost" id="lost" hidden></div>
+<script src="/decks.js?v=20261227b"></script>
 <script>
 (async function () {
   'use strict';
   const $ = id => document.getElementById(id), url = new URLSearchParams(location.search), id = url.get('deck') || '';
   let saved = null; try { saved = localStorage.getItem('addsum-lang'); } catch (e) {}
   const zh = (url.get('lang') || saved || navigator.language || '').startsWith('zh');
-  const L = o => o[zh ? 'zh' : 'en'];
+  const lang = zh ? 'zh' : 'en', L = o => o[lang];
   const T = zh ? {
-    back:'全部模板', other:'English', next:'下一步', page:'下一页', again:'从头再放', prev:'上一步', notes:'讲稿', script:'这一页怎么讲', full:'全屏', time:s => [s >= 60 && Math.floor(s / 60) + (s % 60 ? ' 分' : ' 分钟'), s % 60 && s % 60 + ' 秒'].filter(Boolean).join(' '), tag:{ click:'点击', ask:'问听众', do:'动手', play:'播放', fact:'备查', source:'出处', note:'备注', before:'上台前', bring:'要带的' },
-    where:(p, n, k, m) => `<b>第 ${p} 页</b> / ${n}${m ? `，点击 ${k} / ${m}` : ''}`, goto:p => `到第 ${p} 页`, stage:p => `第 ${p} 页`, hear:'播放这一页的声音',
-    file:mb => `下载 PPT（${mb} MB）`, mine:'用这套模板做我的', made:n => `用「${n}」模板做的 PPT`, pages:n => `全部 ${n} 页`, look:n => `用「${n}」模板做你的`,
-    lookP:'每套模板有两种配色、七类页面。选一种配色，把提示词粘贴到装好 slide-maker 的 AI 助手里，再给它你的材料。', copy:'复制提示词', copied:'已复制', fail:'没有复制成功，请手动选中文字',
+    back:'返回作品库', other:'English', next:'下一步', page:'下一页', again:'从头再放', prev:'上一步', notes:'讲稿', script:'这一页怎么讲', full:'全屏', time:s => [s >= 60 && Math.floor(s / 60) + (s % 60 ? ' 分' : ' 分钟'), s % 60 && s % 60 + ' 秒'].filter(Boolean).join(' '), tag:{ click:'点击', ask:'问听众', do:'动手', play:'播放', fact:'备查', source:'出处', note:'备注', before:'上台前', bring:'要带的' },
+    where:(p, n, k, m) => `<b>第 ${p} 页</b> / ${n}${m ? `<span class="step">动画 ${k} / ${m}</span>` : ''}`, goto:p => `到第 ${p} 页`, stage:p => `第 ${p} 页`, hear:'播放这一页的声音',
+    file:mb => `下载 PPT（${mb} MB）`, reuse:'沿用设计', reuseP:'复制提示词，连同你的材料一起发给已安装 slide-maker 的 AI 助手。提示词里已附上这份 PPTX 的下载地址。', made:n => `用「${n}」模板做的 PPT`, pages:n => `全部 ${n} 页`, look:n => `用「${n}」模板`,
+    lookP:'选好配色，复制提示词，连同你的材料一起发给已安装 slide-maker 的 AI 助手。', copy:'复制提示词', copied:'已复制', fail:'没有复制成功，请手动选中文字',
     src:'主要来源', deckLang:{ en:'英文 PPT', zh:'中文 PPT' }, stop:'。',
-    count:o => { const a = [[o.text, '个文本框'], [o.shape, '个形状'], [o.picture, '张图片'], [o.chart, '个原生图表'], [o.table, '个表格']].filter(x => x[0]).map(x => `<b>${x[0]}</b> ${x[1]}`); return `现在这一页由 ${a.join('、')}组成。下载后，每一个都能在 PowerPoint 里点选。`; },
-    lost:'没有找到这份 PPT。', home:'看全部模板', broken:'这份 PPT 没有加载出来，请刷新页面再试。'
+    count:o => { const a = [[o.text, '个文本框'], [o.shape, '个形状'], [o.picture, '张图片'], [o.chart, '个原生图表'], [o.table, '个表格']].filter(x => x[0]).map(x => `<b>${x[0]}</b> ${x[1]}`); return `这一页由 ${a.join('、')}组成。下载后，每一个都能在 PowerPoint 里点选。`; },
+    lost:'没有找到这份 PPT。', home:'返回作品库', broken:'这份 PPT 没有加载出来，请刷新页面再试。'
   } : {
-    back:'All templates', other:'中文', next:'Next step', page:'Next page', again:'Start again', prev:'Back', notes:'Script', script:'What the speaker says', full:'Full screen', time:s => [s >= 60 && Math.floor(s / 60) + ' min', s % 60 && s % 60 + ' s'].filter(Boolean).join(' '), tag:{ click:'Click', ask:'Ask', do:'Do', play:'Play', fact:'For questions', source:'Source', note:'Note', before:'Before the talk', bring:'Bring' },
-    where:(p, n, k, m) => `<b>Page ${p}</b> of ${n}${m ? `, click ${k} of ${m}` : ''}`, goto:p => `Go to page ${p}`, stage:p => `Page ${p}`, hear:'Play the sound on this page',
-    file:mb => `Download the PowerPoint (${mb} MB)`, mine:'Use this template', made:n => `A deck made with the ${n} template`, pages:n => `All ${n} pages`, look:n => `Make yours with the ${n} template`,
-    lookP:'Every template has two palettes and seven page types. Choose a palette, paste the prompt into your AI assistant with slide-maker installed, and give it your material.', copy:'Copy prompt', copied:'Copied', fail:'Not copied. Select the text by hand.',
+    back:'Deck gallery', other:'中文', next:'Next step', page:'Next page', again:'Start again', prev:'Back', notes:'Script', script:'What the speaker says', full:'Full screen', time:s => [s >= 60 && Math.floor(s / 60) + ' min', s % 60 && s % 60 + ' s'].filter(Boolean).join(' '), tag:{ click:'Click', ask:'Ask', do:'Do', play:'Play', fact:'For questions', source:'Source', note:'Note', before:'Before the talk', bring:'Bring' },
+    where:(p, n, k, m) => `<b>Slide ${p}</b> of ${n}${m ? `<span class="step">Step ${k} of ${m}</span>` : ''}`, goto:p => `Go to page ${p}`, stage:p => `Page ${p}`, hear:'Play the sound on this page',
+    file:mb => `Download the PowerPoint (${mb} MB)`, reuse:'Use this design', reuseP:'Copy the prompt and send it along with your material to your AI assistant with slide-maker installed. The prompt includes the link to the original PowerPoint file.', made:n => `A deck made with the ${n} template`, pages:n => `All ${n} pages`, look:n => `Make yours with the ${n} template`,
+    lookP:'Choose a palette and copy the prompt. Send it along with your material to your AI assistant with slide-maker installed.', copy:'Copy prompt', copied:'Copied', fail:'Not copied. Select the text by hand.',
     src:'Main sources', deckLang:{ en:'in English', zh:'in Chinese' }, stop:'.',
     count:o => { const a = [[o.text, 'text box', 'text boxes'], [o.shape, 'shape', 'shapes'], [o.picture, 'picture', 'pictures'], [o.chart, 'native chart', 'native charts'], [o.table, 'table', 'tables']].filter(x => x[0]).map(x => `<b>${x[0]}</b> ${x[x[0] === 1 ? 1 : 2]}`); return `This page is made of ${a.join(', ')}. In PowerPoint you can click every one of them.`; },
-    lost:'There is no deck with this name.', home:'See all templates', broken:'This deck did not load. Reload the page to try again.'
+    lost:'There is no deck with this name.', home:'Back to the gallery', broken:'This deck did not load. Reload the page to try again.'
   };
   document.documentElement.lang = zh ? 'zh-CN' : 'en';
-  const home = zh ? '/cn/#languages' : '/#languages';
+  const home = zh ? '/cn/#languages' : '/?lang=en#languages';
   const get = u => fetch(u, { cache:'no-cache' }).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
   const say = html => { $('lost').innerHTML = `${html}<br><a href="${home}">${T.home}</a>`; $('lost').hidden = false; };
 
   let deck, play, look;
+  const reference = (window.DECKS || []).find(d => d.id === id);
+  const paths = reference && reference.reference(lang);
+  const media = paths ? paths.media : '/showcase/' + id + '/';
+  const dir = paths ? paths.dir : media;
   try {
-    const [cat, lib] = await Promise.all([get('/showcase/catalog.json'), get('/languages/library.json')]);
-    deck = cat.decks.find(d => d.id === id);
-    if (!deck) return say(T.lost);
-    look = lib.languages.find(x => x.id === id);
-    play = await get(`/showcase/${id}/play.json`);
+    if (reference) {
+      deck = { ...reference, lang, sources:[] };
+    } else {
+      const [cat, lib] = await Promise.all([get('/showcase/catalog.json'), get('/languages/library.json')]);
+      deck = cat.decks.find(d => d.id === id);
+      look = lib.languages.find(x => x.id === id);
+      if (!deck || !look) return say(T.lost);
+    }
+    play = await get(media + 'play.json');
   } catch (e) { return say(T.broken); }
 
-  const dir = `/showcase/${id}/`, pages = play.pages, n = pages.length, still = matchMedia('(prefers-reduced-motion: reduce)');
+  const pages = play.pages, n = pages.length, still = matchMedia('(prefers-reduced-motion: reduce)');
+  const hasNotes = pages.some(page => page.script.length);
+  if (!hasNotes) {
+    $('room').classList.add('solo');
+    $('notes').hidden = true;
+    $('notes').disabled = true;
+    $('notes').setAttribute('aria-pressed', 'false');
+  }
   const at = { p:0, k:0 };
   const stage = $('stage'), root = document.documentElement.style;
-  root.setProperty('--r', play.w / play.h); root.setProperty('--room', '#' + deck.room); root.setProperty('--mark', '#' + deck.mark);
+  root.setProperty('--r', play.w / play.h);
+  if (deck.room) root.setProperty('--room', '#' + deck.room);
+  if (deck.mark) root.setProperty('--mark', '#' + deck.mark);
 
   /* ---------- the screen ---------- */
   const store = new Map();                              // every picture that was asked for, kept so that it is ready to draw
@@ -307,15 +344,18 @@ footer a { color:inherit; }
 
   function show(moving) {
     const page = pages[at.p], m = page.clicks.length, end = at.k === m, last = at.p === n - 1;
-    draw(moving); speak(); listen(page.sound, moving);
+    draw(moving); if (hasNotes) speak(); listen(page.sound, moving === 'click');
     stage.setAttribute('aria-label', T.stage(at.p + 1));
     $('where').innerHTML = T.where(at.p + 1, n, at.k, m);
     $('next').textContent = !end ? T.next : last ? T.again : T.page;
     $('prev').disabled = !at.p && !at.k;
+    $('prev').textContent = at.k ? T.prev : (zh ? '上一页' : 'Previous');
     [...$('ruler').children].forEach((b, i) => { b.firstChild.style.setProperty('--p', i < at.p ? '100%' : i > at.p ? '0%' : 100 * (at.k + 1) / (m + 1) + '%'); b.toggleAttribute('aria-current', i === at.p); });
     [...$('pages').children].forEach((b, i) => b.toggleAttribute('aria-current', i === at.p));
     $('count').innerHTML = T.count(page.objects);
-    history.replaceState(null, '', location.pathname + location.search + (at.p ? '#p' + (at.p + 1) : ''));
+    const hash = moving === 'look' ? '#look' : at.p || at.k ? '#p' + (at.p + 1) + (at.k ? '-' + at.k : '') : '';
+    history.replaceState(null, '', location.pathname + location.search + hash);
+    $('lang').href = '?' + other + hash;
   }
   const next = () => { const m = pages[at.p].clicks.length;
     if (at.k < m) { at.k++; show('click'); } else { at.p = (at.p + 1) % n; at.k = 0; show(); } };
@@ -323,26 +363,29 @@ footer a { color:inherit; }
   const goto = (p, k = 0) => { at.p = Math.max(0, Math.min(n - 1, p)); at.k = k; show(); };
 
   /* ---------- words, buttons ---------- */
-  document.title = L(look.name) + (zh ? '模板：' : ' template: ') + L(deck.title) + ' | slide-maker';
+  document.title = (look ? L(look.name) + (zh ? '模板：' : ' template: ') : '') + L(deck.title) + ' | slide-maker';
   $('back').href = home; $('back').lastElementChild.textContent = T.back;
   const other = new URLSearchParams(url); other.set('lang', zh ? 'en' : 'zh');
   $('lang').textContent = T.other; $('lang').href = '?' + other; $('lang').onclick = () => { try { localStorage.setItem('addsum-lang', zh ? 'en' : 'zh'); } catch (e) {} };
   $('title').textContent = L(deck.title);
-  $('for').textContent = [T.made(L(look.name)), L(deck['for']), ...(deck.lang === (zh ? 'zh' : 'en') ? [] : [T.deckLang[deck.lang]])].join(zh ? '。' : '. ') + T.stop;
+  $('for').textContent = reference ? L(deck.name) : [T.made(L(look.name)), L(deck['for']), ...(deck.lang === (zh ? 'zh' : 'en') ? [] : [T.deckLang[deck.lang]])].join(zh ? '。' : '. ') + T.stop;
   $('story').textContent = L(deck.about);
-  $('file').textContent = T.file((play.bytes / 1e6).toFixed(play.bytes < 1e7 ? 1 : 0)); $('file').href = dir + id + '.pptx';
-  $('mine').textContent = T.mine;
+  $('file').textContent = T.file((play.bytes / 1e6).toFixed(play.bytes < 1e7 ? 1 : 0)); $('file').href = paths ? paths.file : dir + id + '.pptx';
+  $('mine').textContent = T.reuse;
   for (const x of deck.extra || []) { const a = $('extra').cloneNode(); a.removeAttribute('id'); a.textContent = L(x.name); a.href = dir + x.file; a.hidden = false; $('extra').before(a); }
-  $('prev').textContent = T.prev; $('notes').textContent = T.notes; $('full').append(T.full);
+  $('prev').textContent = T.prev; $('notes').textContent = T.notes; $('full').append(T.full); $('full').setAttribute('aria-label', T.full);
   $('script').querySelector('h2 span').textContent = T.script; $('script').querySelector('.lines').setAttribute('aria-label', T.script);
   $('pagesH').textContent = T.pages(n); $('srcH').textContent = T.src;
-  $('lookH').textContent = T.look(L(look.name)); $('lookP').textContent = T.lookP; $('copy').textContent = T.copy;
+  $('lookH').textContent = reference ? T.reuse : T.look(L(look.name));
+  $('lookP').textContent = reference ? T.reuseP : T.lookP;
+  $('copy').textContent = T.copy;
   pages.forEach((_, i) => {
     const seg = document.createElement('button'); seg.type = 'button'; seg.setAttribute('aria-label', T.goto(i + 1)); seg.append(document.createElement('i')); seg.onclick = () => goto(i); $('ruler').append(seg);
     const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', T.goto(i + 1));
-    b.innerHTML = `<img loading="lazy" alt="" width="400" height="${Math.round(400 * play.h / play.w)}" src="${dir}t${String(i + 1).padStart(2, '0')}.webp">`;
+    b.innerHTML = `<img loading="lazy" alt="" width="400" height="${Math.round(400 * play.h / play.w)}" src="${media}t${String(i + 1).padStart(2, '0')}.webp">`;
     b.onclick = () => { goto(i); scrollTo({ top:0, behavior:still.matches ? 'auto' : 'smooth' }); }; $('pages').append(b);
   });
+  if (!deck.sources.length) $('srcH').parentElement.hidden = true;
   deck.sources.forEach(([name, link]) => { const li = document.createElement('li'); $('src').append(li);
     if (!link) return li.append(name);
     const a = document.createElement('a'); a.href = link; a.textContent = name; a.rel = 'noopener'; li.append(a); });
@@ -354,7 +397,12 @@ footer a { color:inherit; }
     $('seven').innerHTML = Object.values(g.pages).map(f => `<img loading="lazy" alt="" width="960" height="540" src="/languages/${f}">`).join('');
     $('prompt').textContent = words(g);
   }
-  paintLook(look.grounds[0]);
+  if (reference) {
+    $('looks').hidden = $('seven').hidden = true;
+    $('prompt').textContent = paths.prompt;
+  } else {
+    paintLook(look.grounds[0]);
+  }
   $('copy').onclick = async () => {
     let ok = true; try { await navigator.clipboard.writeText($('prompt').textContent); document.dispatchEvent(new Event('template-copied')); } catch (e) { ok = false; }
     $('copy').textContent = ok ? T.copied : T.fail; setTimeout(() => { $('copy').textContent = T.copy; }, ok ? 1500 : 3000);
@@ -362,10 +410,25 @@ footer a { color:inherit; }
 
   $('next').onclick = next; $('prev').onclick = prev;
   $('notes').onclick = () => { const off = $('room').classList.toggle('solo'); $('notes').setAttribute('aria-pressed', String(!off)); };
-  $('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('screen').requestFullscreen();
-  if (!document.fullscreenEnabled) $('full').hidden = true;
+  const screen = $('screen'), expanded = $('expand');
+  $('leave').setAttribute('aria-label', zh ? '退出全屏' : 'Exit full screen');
+  expanded.setAttribute('aria-label', L(deck.title));
+  expanded.addEventListener('close', () => {
+    $('script').before(screen);
+    $('full').focus({preventScroll:true});
+  });
+  $('leave').onclick = $('full').onclick = async () => {
+    if (expanded.open) return expanded.close();
+    if (document.fullscreenElement) return document.exitFullscreen();
+    if (document.fullscreenEnabled) {
+      try { await screen.requestFullscreen(); return; } catch (e) { /* Show the same screen in a page-sized dialog. */ }
+    }
+    expanded.append(screen);
+    expanded.showModal();
+  };
   let from = null;
   stage.addEventListener('pointerdown', e => { from = [e.clientX, e.clientY]; });
+  stage.addEventListener('pointercancel', () => { from = null; });
   stage.addEventListener('pointerup', e => { if (!from) return; const dx = e.clientX - from[0], dy = e.clientY - from[1]; from = null;
     if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) return dx < 0 ? next() : prev();
     if (Math.hypot(dx, dy) < 10 && e.button === 0) next(); });
@@ -379,6 +442,12 @@ footer a { color:inherit; }
   $('main').hidden = false;
   document.head.append(Object.assign(document.createElement('script'), { src:'/analytics.js' }));   // only for a deck that exists
   const open = () => {
+    if (location.hash === '#look') {
+      if (!turn) show('look');
+      $('lang').href = '?' + other + '#look';
+      requestAnimationFrame(() => $('look').scrollIntoView());
+      return;
+    }
     const m = location.hash.match(/^#p(\d+)(?:-(\d+))?$/), p = m ? Math.min(n, Math.max(1, +m[1])) - 1 : 0;
     goto(p, m && m[2] ? Math.min(+m[2], pages[p].clicks.length) : 0);
   };

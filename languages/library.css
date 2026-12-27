@@ -14,6 +14,9 @@
   #languages .vl-view { grid-column:1; grid-row:auto; order:-1; margin-bottom:22px; }
   #languages .vl-view button { flex:1; }
 }
+@media (max-width:360px) {
+  html[lang="en"] #languages .vl-view button { padding-inline:8px; }
+}
 #languages .vl-head h2 { font-size:clamp(25px, 3vw, 32px); line-height:1.3; margin:0 0 12px; font-weight:650;
   letter-spacing:-0.015em; max-width:860px; }
 #languages .vl-lede { color:var(--mute); font-size:15px; line-height:1.8; max-width:760px; margin:0; }
