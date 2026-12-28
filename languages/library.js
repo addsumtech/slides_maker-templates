@@ -11,7 +11,7 @@
     en: {
       searchLabel: 'Search templates',
       all: 'All', imageLed: 'With images', drawn: 'No images needed', view: 'Show', viewDecks: 'Finished decks', viewTemplates: 'Template pages',
-      imageCredits: 'Image credits', coverPhotos: 'Cover photos (cropped)',
+      imageCredits: 'Image credits',
       langLabel: 'Switch the page to Chinese',
       decks: {
         search: 'Search by design, topic or occasion',
@@ -38,7 +38,7 @@
     },
     zh: {
       searchLabel: '搜索模板',
-      imageCredits: '图片来源', coverPhotos: '封面照片（已裁切）',
+      imageCredits: '图片来源',
       all: '全部', imageLed: '搭配图片', drawn: '无需配图', view: '显示', viewDecks: '看作品', viewTemplates: '看模板',
       langLabel: '切换为英文页面',
       decks: {
@@ -145,12 +145,20 @@
     credits.hidden = !state.credits.length;
     credits.querySelector('summary').textContent = t('imageCredits');
     var sources = credits.querySelector('div');
-    sources.replaceChildren(t('coverPhotos'));
+    sources.replaceChildren();
     state.credits.forEach(function (c) {
       var parts = c[0].split(': ');   // English title / Chinese title: attribution
       var titles = parts.shift().split(' / ');
       var link = el('a', { href: c[1], rel: 'noopener', text: state.lang === 'zh' ? titles[1] : titles[0] });
-      sources.appendChild(el('p', null, [link, state.lang === 'zh' ? '：' : ': ', parts.join(': ')]));
+      var info = c[2] || {};
+      var byline = parts.join(': ');
+      var row = el('p', null, [link, state.lang === 'zh' ? '：' : ': ']);
+      if (info.licenseUrl) {
+        var split = byline.lastIndexOf(', ') + 2;
+        row.append(byline.slice(0, split), el('a', { href: info.licenseUrl, text: byline.slice(split) }));
+      } else row.append(byline);
+      if (info.note) row.append(L(info.note));
+      sources.appendChild(row);
     });
   }
 

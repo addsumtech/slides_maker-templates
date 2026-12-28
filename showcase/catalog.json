@@ -1502,8 +1502,15 @@
    "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Notre-Dame_de_Paris_-_Rose_Nord_(DBW24-0406).jpg"
   ],
   [
-   "Herbarium plate / 标本图鉴: Fábio Olmos, CC BY",
-   "https://www.inaturalist.org/observations/46544341"
+   "Herbarium plate / 标本图鉴: Fábio Olmos, CC BY 4.0",
+   "https://www.inaturalist.org/observations/46544341",
+   {
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": {
+     "zh": "（已叠加渐变和边框）",
+     "en": " (gradient and border added)"
+    }
+   }
   ]
  ]
 }
