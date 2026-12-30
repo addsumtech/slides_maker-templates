@@ -7,7 +7,7 @@ The gallery at `#languages` keeps the 30 finished decks in catalog order, follow
 - `showcase/catalog.json` lists decks built with registered templates. `tools/build_showcase.py` prepares their covers, pages and native animation steps.
 - `decks.js` lists the eight bilingual works. Their original slides and downloads live in `templates/decks/`. Run `python3 tools/build_examples.py` with the dependencies of `build_showcase.py` and `cwebp` to rebuild the covers, thumbnails and playback data for both editions. Full-size slides are read from the existing renders.
 - `deck.html` plays every deck. It shows the original notes and click steps when available. Old `viewer.html` links redirect to the corresponding player or the gallery.
-- `?view=templates#languages` shows the templates with two palettes and seven sample page types each. The media and registry in `languages/` are exported from the main repository.
+- `?view=templates#languages` shows the templates with two palettes and nine sample page types each. The media and registry in `languages/` are exported from the main repository.
 
 Run `python3 tools/check_languages_page.py` to check desktop and mobile layouts in Chrome.
 

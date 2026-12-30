@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-10-31",
+ "generated": "2026-12-30",
  "baseline": "2026-10-17",
  "baseline_ids": [
   "editorial",
@@ -19,11 +19,11 @@
   "interface",
   "wayfinding"
  ],
- "skill_version": "6.0.1",
+ "skill_version": "7.0.0",
  "stats": {
   "languages": 30,
   "grounds": 60,
-  "page_types": 7,
+  "page_types": 9,
   "components": 38
  },
  "page_types": [
@@ -53,6 +53,20 @@
    "name": {
     "en": "Points",
     "zh": "要点页"
+   }
+  },
+  {
+   "id": "process",
+   "name": {
+    "en": "Process",
+    "zh": "流程页"
+   }
+  },
+  {
+   "id": "chart",
+   "name": {
+    "en": "Chart",
+    "zh": "图表页"
    }
   },
   {
@@ -133,6 +147,8 @@
       "section": "media/editorial/light/section.jpg",
       "image_text": "media/editorial/light/image_text.jpg",
       "points": "media/editorial/light/points.jpg",
+      "process": "media/editorial/light/process.jpg",
+      "chart": "media/editorial/light/chart.jpg",
       "quote": "media/editorial/light/quote.jpg",
       "data": "media/editorial/light/data.jpg",
       "closing": "media/editorial/light/closing.jpg"
@@ -142,11 +158,13 @@
       "section": "media/editorial/light/section@2x.jpg",
       "image_text": "media/editorial/light/image_text@2x.jpg",
       "points": "media/editorial/light/points@2x.jpg",
+      "process": "media/editorial/light/process@2x.jpg",
+      "chart": "media/editorial/light/chart@2x.jpg",
       "quote": "media/editorial/light/quote@2x.jpg",
       "data": "media/editorial/light/data@2x.jpg",
       "closing": "media/editorial/light/closing@2x.jpg"
      },
-     "render_fp": "178c149712d3df06c40bee5cecc4337d2a692b51adad98ca7d9ad84da53bfbf7",
+     "render_fp": "ac11426f4da409bca6cf022c296d74ed13fc21769c9bdcb80c01d0eba2e20935",
      "python": "k = vl.use(\"editorial\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Editorial magazine (editorial) template and its paper palette to create a presentation from my material.",
@@ -186,6 +204,8 @@
       "section": "media/editorial/ink/section.jpg",
       "image_text": "media/editorial/ink/image_text.jpg",
       "points": "media/editorial/ink/points.jpg",
+      "process": "media/editorial/ink/process.jpg",
+      "chart": "media/editorial/ink/chart.jpg",
       "quote": "media/editorial/ink/quote.jpg",
       "data": "media/editorial/ink/data.jpg",
       "closing": "media/editorial/ink/closing.jpg"
@@ -195,11 +215,13 @@
       "section": "media/editorial/ink/section@2x.jpg",
       "image_text": "media/editorial/ink/image_text@2x.jpg",
       "points": "media/editorial/ink/points@2x.jpg",
+      "process": "media/editorial/ink/process@2x.jpg",
+      "chart": "media/editorial/ink/chart@2x.jpg",
       "quote": "media/editorial/ink/quote@2x.jpg",
       "data": "media/editorial/ink/data@2x.jpg",
       "closing": "media/editorial/ink/closing@2x.jpg"
      },
-     "render_fp": "9961986675a78aa0d7c073bc6145a809612330b7e0c88ced194af358a03e7d4b",
+     "render_fp": "9144ceb5d381dab74462f7f98a59f9b226897816fa995f97eeeb6a863f648118",
      "python": "k = vl.use(\"editorial\", prs, ground=\"ink\")",
      "prompt": {
       "en": "Use slide-maker with the Editorial magazine (editorial) template and its ink palette to create a presentation from my material.",
@@ -312,6 +334,8 @@
       "section": "media/soft/light/section.jpg",
       "image_text": "media/soft/light/image_text.jpg",
       "points": "media/soft/light/points.jpg",
+      "process": "media/soft/light/process.jpg",
+      "chart": "media/soft/light/chart.jpg",
       "quote": "media/soft/light/quote.jpg",
       "data": "media/soft/light/data.jpg",
       "closing": "media/soft/light/closing.jpg"
@@ -321,11 +345,13 @@
       "section": "media/soft/light/section@2x.jpg",
       "image_text": "media/soft/light/image_text@2x.jpg",
       "points": "media/soft/light/points@2x.jpg",
+      "process": "media/soft/light/process@2x.jpg",
+      "chart": "media/soft/light/chart@2x.jpg",
       "quote": "media/soft/light/quote@2x.jpg",
       "data": "media/soft/light/data@2x.jpg",
       "closing": "media/soft/light/closing@2x.jpg"
      },
-     "render_fp": "dbea3b66ebd948886fea48cb4b5ffd59dc0140c4fc81ad6a410f043752af1024",
+     "render_fp": "f350583e5dc8e1b5b9457fce3d21c1cebfa431b34d97683fbcb29044c2909538",
      "python": "k = vl.use(\"soft\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Soft organic (soft) template and its cream palette to create a presentation from my material.",
@@ -367,6 +393,8 @@
       "section": "media/soft/dusk/section.jpg",
       "image_text": "media/soft/dusk/image_text.jpg",
       "points": "media/soft/dusk/points.jpg",
+      "process": "media/soft/dusk/process.jpg",
+      "chart": "media/soft/dusk/chart.jpg",
       "quote": "media/soft/dusk/quote.jpg",
       "data": "media/soft/dusk/data.jpg",
       "closing": "media/soft/dusk/closing.jpg"
@@ -376,11 +404,13 @@
       "section": "media/soft/dusk/section@2x.jpg",
       "image_text": "media/soft/dusk/image_text@2x.jpg",
       "points": "media/soft/dusk/points@2x.jpg",
+      "process": "media/soft/dusk/process@2x.jpg",
+      "chart": "media/soft/dusk/chart@2x.jpg",
       "quote": "media/soft/dusk/quote@2x.jpg",
       "data": "media/soft/dusk/data@2x.jpg",
       "closing": "media/soft/dusk/closing@2x.jpg"
      },
-     "render_fp": "a21a516908ca2c6238121b759d045f1e31213e70ae6bc196203f3c1606d73697",
+     "render_fp": "267cff91b11bb0cfcd3931b74d5b74e99dcf599b2e0b079bf3be471dcf1139df",
      "python": "k = vl.use(\"soft\", prs, ground=\"dusk\")",
      "prompt": {
       "en": "Use slide-maker with the Soft organic (soft) template and its dusk palette to create a presentation from my material.",
@@ -493,6 +523,8 @@
       "section": "media/collage/light/section.jpg",
       "image_text": "media/collage/light/image_text.jpg",
       "points": "media/collage/light/points.jpg",
+      "process": "media/collage/light/process.jpg",
+      "chart": "media/collage/light/chart.jpg",
       "quote": "media/collage/light/quote.jpg",
       "data": "media/collage/light/data.jpg",
       "closing": "media/collage/light/closing.jpg"
@@ -502,11 +534,13 @@
       "section": "media/collage/light/section@2x.jpg",
       "image_text": "media/collage/light/image_text@2x.jpg",
       "points": "media/collage/light/points@2x.jpg",
+      "process": "media/collage/light/process@2x.jpg",
+      "chart": "media/collage/light/chart@2x.jpg",
       "quote": "media/collage/light/quote@2x.jpg",
       "data": "media/collage/light/data@2x.jpg",
       "closing": "media/collage/light/closing@2x.jpg"
      },
-     "render_fp": "019e5fbce6ffc9e1c61259bb72b8a81cc780be3e2989e18f5ea9f8c97f6a279f",
+     "render_fp": "46216f05faf30a4019d40b9f19709153b1a8168b9ff9c31d8e98f883eb45e386",
      "python": "k = vl.use(\"collage\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Collage scrapbook (collage) template and its kraft palette to create a presentation from my material.",
@@ -548,6 +582,8 @@
       "section": "media/collage/slate/section.jpg",
       "image_text": "media/collage/slate/image_text.jpg",
       "points": "media/collage/slate/points.jpg",
+      "process": "media/collage/slate/process.jpg",
+      "chart": "media/collage/slate/chart.jpg",
       "quote": "media/collage/slate/quote.jpg",
       "data": "media/collage/slate/data.jpg",
       "closing": "media/collage/slate/closing.jpg"
@@ -557,11 +593,13 @@
       "section": "media/collage/slate/section@2x.jpg",
       "image_text": "media/collage/slate/image_text@2x.jpg",
       "points": "media/collage/slate/points@2x.jpg",
+      "process": "media/collage/slate/process@2x.jpg",
+      "chart": "media/collage/slate/chart@2x.jpg",
       "quote": "media/collage/slate/quote@2x.jpg",
       "data": "media/collage/slate/data@2x.jpg",
       "closing": "media/collage/slate/closing@2x.jpg"
      },
-     "render_fp": "eb0159dfe326bfd4cf0dac49c4fc39e8a91d32fd255d4a889b7a25ac59812ff5",
+     "render_fp": "4067c4119cde9c029bbd3a3367b8a918bc791fd0c62b31f6aad6a9294b68b944",
      "python": "k = vl.use(\"collage\", prs, ground=\"slate\")",
      "prompt": {
       "en": "Use slide-maker with the Collage scrapbook (collage) template and its slate palette to create a presentation from my material.",
@@ -675,6 +713,8 @@
       "section": "media/storybook/light/section.jpg",
       "image_text": "media/storybook/light/image_text.jpg",
       "points": "media/storybook/light/points.jpg",
+      "process": "media/storybook/light/process.jpg",
+      "chart": "media/storybook/light/chart.jpg",
       "quote": "media/storybook/light/quote.jpg",
       "data": "media/storybook/light/data.jpg",
       "closing": "media/storybook/light/closing.jpg"
@@ -684,11 +724,13 @@
       "section": "media/storybook/light/section@2x.jpg",
       "image_text": "media/storybook/light/image_text@2x.jpg",
       "points": "media/storybook/light/points@2x.jpg",
+      "process": "media/storybook/light/process@2x.jpg",
+      "chart": "media/storybook/light/chart@2x.jpg",
       "quote": "media/storybook/light/quote@2x.jpg",
       "data": "media/storybook/light/data@2x.jpg",
       "closing": "media/storybook/light/closing@2x.jpg"
      },
-     "render_fp": "055ad9b1cb3748de1fd6f79bfd4da770cedbb5eb3534c9102e88b74119221e9c",
+     "render_fp": "f4b9610f1a06593ed01bf1320cff7736fb8b060527809e527b4a3fbae0c45120",
      "python": "k = vl.use(\"storybook\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Watercolour storybook (storybook) template and its paper palette to create a presentation from my material.",
@@ -730,6 +772,8 @@
       "section": "media/storybook/meadow/section.jpg",
       "image_text": "media/storybook/meadow/image_text.jpg",
       "points": "media/storybook/meadow/points.jpg",
+      "process": "media/storybook/meadow/process.jpg",
+      "chart": "media/storybook/meadow/chart.jpg",
       "quote": "media/storybook/meadow/quote.jpg",
       "data": "media/storybook/meadow/data.jpg",
       "closing": "media/storybook/meadow/closing.jpg"
@@ -739,11 +783,13 @@
       "section": "media/storybook/meadow/section@2x.jpg",
       "image_text": "media/storybook/meadow/image_text@2x.jpg",
       "points": "media/storybook/meadow/points@2x.jpg",
+      "process": "media/storybook/meadow/process@2x.jpg",
+      "chart": "media/storybook/meadow/chart@2x.jpg",
       "quote": "media/storybook/meadow/quote@2x.jpg",
       "data": "media/storybook/meadow/data@2x.jpg",
       "closing": "media/storybook/meadow/closing@2x.jpg"
      },
-     "render_fp": "ff02b084cc8b8107211d8245f69adf31073915361ed876abdbb960066faf2bca",
+     "render_fp": "6f5eb8af8acb7c5a7b289016b2c19b27b293d20d1a45a24134e6fc03380a662d",
      "python": "k = vl.use(\"storybook\", prs, ground=\"meadow\")",
      "prompt": {
       "en": "Use slide-maker with the Watercolour storybook (storybook) template and its meadow palette to create a presentation from my material.",
@@ -856,6 +902,8 @@
       "section": "media/ink/light/section.jpg",
       "image_text": "media/ink/light/image_text.jpg",
       "points": "media/ink/light/points.jpg",
+      "process": "media/ink/light/process.jpg",
+      "chart": "media/ink/light/chart.jpg",
       "quote": "media/ink/light/quote.jpg",
       "data": "media/ink/light/data.jpg",
       "closing": "media/ink/light/closing.jpg"
@@ -865,11 +913,13 @@
       "section": "media/ink/light/section@2x.jpg",
       "image_text": "media/ink/light/image_text@2x.jpg",
       "points": "media/ink/light/points@2x.jpg",
+      "process": "media/ink/light/process@2x.jpg",
+      "chart": "media/ink/light/chart@2x.jpg",
       "quote": "media/ink/light/quote@2x.jpg",
       "data": "media/ink/light/data@2x.jpg",
       "closing": "media/ink/light/closing@2x.jpg"
      },
-     "render_fp": "6884ac041f21d62c361e72b52fcf45ad97c3ef4d17e909aea6e16014354f05fd",
+     "render_fp": "b75169a686bdbc4ebba32e6be57527548e05d9806fe39df6d168c89a9cdc53f2",
      "python": "k = vl.use(\"ink\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Ink wash (ink) template and its xuan paper palette to create a presentation from my material.",
@@ -907,6 +957,8 @@
       "section": "media/ink/night/section.jpg",
       "image_text": "media/ink/night/image_text.jpg",
       "points": "media/ink/night/points.jpg",
+      "process": "media/ink/night/process.jpg",
+      "chart": "media/ink/night/chart.jpg",
       "quote": "media/ink/night/quote.jpg",
       "data": "media/ink/night/data.jpg",
       "closing": "media/ink/night/closing.jpg"
@@ -916,11 +968,13 @@
       "section": "media/ink/night/section@2x.jpg",
       "image_text": "media/ink/night/image_text@2x.jpg",
       "points": "media/ink/night/points@2x.jpg",
+      "process": "media/ink/night/process@2x.jpg",
+      "chart": "media/ink/night/chart@2x.jpg",
       "quote": "media/ink/night/quote@2x.jpg",
       "data": "media/ink/night/data@2x.jpg",
       "closing": "media/ink/night/closing@2x.jpg"
      },
-     "render_fp": "fe458ff8082a9cf8803cfe977d5d51dd2ee7872512bb82ebc150c65af062ce47",
+     "render_fp": "a9597d95532408a7b9399296a0370610adaaaf2f7850d31158c2a15f22a1d63f",
      "python": "k = vl.use(\"ink\", prs, ground=\"night\")",
      "prompt": {
       "en": "Use slide-maker with the Ink wash (ink) template and its ink night palette to create a presentation from my material.",
@@ -1036,6 +1090,8 @@
       "section": "media/poster/light/section.jpg",
       "image_text": "media/poster/light/image_text.jpg",
       "points": "media/poster/light/points.jpg",
+      "process": "media/poster/light/process.jpg",
+      "chart": "media/poster/light/chart.jpg",
       "quote": "media/poster/light/quote.jpg",
       "data": "media/poster/light/data.jpg",
       "closing": "media/poster/light/closing.jpg"
@@ -1045,11 +1101,13 @@
       "section": "media/poster/light/section@2x.jpg",
       "image_text": "media/poster/light/image_text@2x.jpg",
       "points": "media/poster/light/points@2x.jpg",
+      "process": "media/poster/light/process@2x.jpg",
+      "chart": "media/poster/light/chart@2x.jpg",
       "quote": "media/poster/light/quote@2x.jpg",
       "data": "media/poster/light/data@2x.jpg",
       "closing": "media/poster/light/closing@2x.jpg"
      },
-     "render_fp": "09ec38f0ae7c44da309ffcf939cd0dbd58e102acc06c7bc308f090cb2e0b546e",
+     "render_fp": "30524366c5af3b8225404b78924e8a2d8be978b7797bd0a1ec5e13a5876d44a8",
      "python": "k = vl.use(\"poster\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Type poster (poster) template and its colour fields palette to create a presentation from my material.",
@@ -1089,6 +1147,8 @@
       "section": "media/poster/paper/section.jpg",
       "image_text": "media/poster/paper/image_text.jpg",
       "points": "media/poster/paper/points.jpg",
+      "process": "media/poster/paper/process.jpg",
+      "chart": "media/poster/paper/chart.jpg",
       "quote": "media/poster/paper/quote.jpg",
       "data": "media/poster/paper/data.jpg",
       "closing": "media/poster/paper/closing.jpg"
@@ -1098,11 +1158,13 @@
       "section": "media/poster/paper/section@2x.jpg",
       "image_text": "media/poster/paper/image_text@2x.jpg",
       "points": "media/poster/paper/points@2x.jpg",
+      "process": "media/poster/paper/process@2x.jpg",
+      "chart": "media/poster/paper/chart@2x.jpg",
       "quote": "media/poster/paper/quote@2x.jpg",
       "data": "media/poster/paper/data@2x.jpg",
       "closing": "media/poster/paper/closing@2x.jpg"
      },
-     "render_fp": "91d2c1cd7f6c2ce27d48a436d30abc7f304ca0c6e69ae3d2129896bb121be771",
+     "render_fp": "7b690b9ec50082da8f1225f3ec832d901c166194d943659dee2c47d81b505943",
      "python": "k = vl.use(\"poster\", prs, ground=\"paper\")",
      "prompt": {
       "en": "Use slide-maker with the Type poster (poster) template and its paper palette to create a presentation from my material.",
@@ -1230,6 +1292,8 @@
       "section": "media/cutpaper/light/section.jpg",
       "image_text": "media/cutpaper/light/image_text.jpg",
       "points": "media/cutpaper/light/points.jpg",
+      "process": "media/cutpaper/light/process.jpg",
+      "chart": "media/cutpaper/light/chart.jpg",
       "quote": "media/cutpaper/light/quote.jpg",
       "data": "media/cutpaper/light/data.jpg",
       "closing": "media/cutpaper/light/closing.jpg"
@@ -1239,11 +1303,13 @@
       "section": "media/cutpaper/light/section@2x.jpg",
       "image_text": "media/cutpaper/light/image_text@2x.jpg",
       "points": "media/cutpaper/light/points@2x.jpg",
+      "process": "media/cutpaper/light/process@2x.jpg",
+      "chart": "media/cutpaper/light/chart@2x.jpg",
       "quote": "media/cutpaper/light/quote@2x.jpg",
       "data": "media/cutpaper/light/data@2x.jpg",
       "closing": "media/cutpaper/light/closing@2x.jpg"
      },
-     "render_fp": "e4bcddc68558d3ce0dd7a8cd370522060a7993e723d78565bb2a8c7174930cbd",
+     "render_fp": "2e1d118ce853898e31e45cf21bf3b89ca0da0e46067155957766d23c996d8fa2",
      "python": "k = vl.use(\"cutpaper\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Cut paper (cutpaper) template and its day palette to create a presentation from my material.",
@@ -1285,6 +1351,8 @@
       "section": "media/cutpaper/night/section.jpg",
       "image_text": "media/cutpaper/night/image_text.jpg",
       "points": "media/cutpaper/night/points.jpg",
+      "process": "media/cutpaper/night/process.jpg",
+      "chart": "media/cutpaper/night/chart.jpg",
       "quote": "media/cutpaper/night/quote.jpg",
       "data": "media/cutpaper/night/data.jpg",
       "closing": "media/cutpaper/night/closing.jpg"
@@ -1294,11 +1362,13 @@
       "section": "media/cutpaper/night/section@2x.jpg",
       "image_text": "media/cutpaper/night/image_text@2x.jpg",
       "points": "media/cutpaper/night/points@2x.jpg",
+      "process": "media/cutpaper/night/process@2x.jpg",
+      "chart": "media/cutpaper/night/chart@2x.jpg",
       "quote": "media/cutpaper/night/quote@2x.jpg",
       "data": "media/cutpaper/night/data@2x.jpg",
       "closing": "media/cutpaper/night/closing@2x.jpg"
      },
-     "render_fp": "41df8abb40eb272627f96cd57980409e2adcb4968605727b07672be56a1889db",
+     "render_fp": "d0b5c0f34333bbd9c25988794129784de7eb0f26065327227fba404278100e1b",
      "python": "k = vl.use(\"cutpaper\", prs, ground=\"night\")",
      "prompt": {
       "en": "Use slide-maker with the Cut paper (cutpaper) template and its paper night palette to create a presentation from my material.",
@@ -1413,6 +1483,8 @@
       "section": "media/drafting/light/section.jpg",
       "image_text": "media/drafting/light/image_text.jpg",
       "points": "media/drafting/light/points.jpg",
+      "process": "media/drafting/light/process.jpg",
+      "chart": "media/drafting/light/chart.jpg",
       "quote": "media/drafting/light/quote.jpg",
       "data": "media/drafting/light/data.jpg",
       "closing": "media/drafting/light/closing.jpg"
@@ -1422,11 +1494,13 @@
       "section": "media/drafting/light/section@2x.jpg",
       "image_text": "media/drafting/light/image_text@2x.jpg",
       "points": "media/drafting/light/points@2x.jpg",
+      "process": "media/drafting/light/process@2x.jpg",
+      "chart": "media/drafting/light/chart@2x.jpg",
       "quote": "media/drafting/light/quote@2x.jpg",
       "data": "media/drafting/light/data@2x.jpg",
       "closing": "media/drafting/light/closing@2x.jpg"
      },
-     "render_fp": "3075660d254bec4713aba12141c3d026bdd720279472bead693061a4eaa5b067",
+     "render_fp": "cbda881887a23e93b0e3e96f2dc1621b465b4c6f3e16a759026d3d149ef6634c",
      "python": "k = vl.use(\"drafting\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Drafting sheet (drafting) template and its vellum palette to create a presentation from my material.",
@@ -1464,6 +1538,8 @@
       "section": "media/drafting/cyanotype/section.jpg",
       "image_text": "media/drafting/cyanotype/image_text.jpg",
       "points": "media/drafting/cyanotype/points.jpg",
+      "process": "media/drafting/cyanotype/process.jpg",
+      "chart": "media/drafting/cyanotype/chart.jpg",
       "quote": "media/drafting/cyanotype/quote.jpg",
       "data": "media/drafting/cyanotype/data.jpg",
       "closing": "media/drafting/cyanotype/closing.jpg"
@@ -1473,11 +1549,13 @@
       "section": "media/drafting/cyanotype/section@2x.jpg",
       "image_text": "media/drafting/cyanotype/image_text@2x.jpg",
       "points": "media/drafting/cyanotype/points@2x.jpg",
+      "process": "media/drafting/cyanotype/process@2x.jpg",
+      "chart": "media/drafting/cyanotype/chart@2x.jpg",
       "quote": "media/drafting/cyanotype/quote@2x.jpg",
       "data": "media/drafting/cyanotype/data@2x.jpg",
       "closing": "media/drafting/cyanotype/closing@2x.jpg"
      },
-     "render_fp": "2b79d07feec53aa3676644f2347bf5c33b2477120f92ee797538d12db27eb99d",
+     "render_fp": "aac9000b6f4b36ccb99be0e86c3f7d79ea723660069a97270e97c4c9c15c5f6a",
      "python": "k = vl.use(\"drafting\", prs, ground=\"cyanotype\")",
      "prompt": {
       "en": "Use slide-maker with the Drafting sheet (drafting) template and its cyanotype palette to create a presentation from my material.",
@@ -1599,6 +1677,8 @@
       "section": "media/starlit/light/section.jpg",
       "image_text": "media/starlit/light/image_text.jpg",
       "points": "media/starlit/light/points.jpg",
+      "process": "media/starlit/light/process.jpg",
+      "chart": "media/starlit/light/chart.jpg",
       "quote": "media/starlit/light/quote.jpg",
       "data": "media/starlit/light/data.jpg",
       "closing": "media/starlit/light/closing.jpg"
@@ -1608,11 +1688,13 @@
       "section": "media/starlit/light/section@2x.jpg",
       "image_text": "media/starlit/light/image_text@2x.jpg",
       "points": "media/starlit/light/points@2x.jpg",
+      "process": "media/starlit/light/process@2x.jpg",
+      "chart": "media/starlit/light/chart@2x.jpg",
       "quote": "media/starlit/light/quote@2x.jpg",
       "data": "media/starlit/light/data@2x.jpg",
       "closing": "media/starlit/light/closing@2x.jpg"
      },
-     "render_fp": "5541114c952aefaa2101da33a484725fa35899ffad6e78fdb38a263d708b8ef7",
+     "render_fp": "3f41c392e3daae4611adf720f00ce928f20cab4dfcc683580b931d0135aa4278",
      "python": "k = vl.use(\"starlit\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Starlit night (starlit) template and its midnight palette to create a presentation from my material.",
@@ -1650,6 +1732,8 @@
       "section": "media/starlit/dawn/section.jpg",
       "image_text": "media/starlit/dawn/image_text.jpg",
       "points": "media/starlit/dawn/points.jpg",
+      "process": "media/starlit/dawn/process.jpg",
+      "chart": "media/starlit/dawn/chart.jpg",
       "quote": "media/starlit/dawn/quote.jpg",
       "data": "media/starlit/dawn/data.jpg",
       "closing": "media/starlit/dawn/closing.jpg"
@@ -1659,11 +1743,13 @@
       "section": "media/starlit/dawn/section@2x.jpg",
       "image_text": "media/starlit/dawn/image_text@2x.jpg",
       "points": "media/starlit/dawn/points@2x.jpg",
+      "process": "media/starlit/dawn/process@2x.jpg",
+      "chart": "media/starlit/dawn/chart@2x.jpg",
       "quote": "media/starlit/dawn/quote@2x.jpg",
       "data": "media/starlit/dawn/data@2x.jpg",
       "closing": "media/starlit/dawn/closing@2x.jpg"
      },
-     "render_fp": "3d2954a30cc0870a1dac0f8499c61e6b9fffce9ad9bff07fbe32de3fa8da9dec",
+     "render_fp": "3e213c3bc808e95c0070067e7800713ecbf17412372162e7a0171802fb3e2cdf",
      "python": "k = vl.use(\"starlit\", prs, ground=\"dawn\")",
      "prompt": {
       "en": "Use slide-maker with the Starlit night (starlit) template and its dawn palette to create a presentation from my material.",
@@ -1765,6 +1851,8 @@
       "section": "media/broadsheet/light/section.jpg",
       "image_text": "media/broadsheet/light/image_text.jpg",
       "points": "media/broadsheet/light/points.jpg",
+      "process": "media/broadsheet/light/process.jpg",
+      "chart": "media/broadsheet/light/chart.jpg",
       "quote": "media/broadsheet/light/quote.jpg",
       "data": "media/broadsheet/light/data.jpg",
       "closing": "media/broadsheet/light/closing.jpg"
@@ -1774,11 +1862,13 @@
       "section": "media/broadsheet/light/section@2x.jpg",
       "image_text": "media/broadsheet/light/image_text@2x.jpg",
       "points": "media/broadsheet/light/points@2x.jpg",
+      "process": "media/broadsheet/light/process@2x.jpg",
+      "chart": "media/broadsheet/light/chart@2x.jpg",
       "quote": "media/broadsheet/light/quote@2x.jpg",
       "data": "media/broadsheet/light/data@2x.jpg",
       "closing": "media/broadsheet/light/closing@2x.jpg"
      },
-     "render_fp": "a48b26a0232f2b42dcc983a367d88cfc5dc9641497d9e29ad8161af54581d21b",
+     "render_fp": "f7f3779da337b8a8497827ffba1f83b5b6f5a928fc73853be5aa531ea349b4a9",
      "python": "k = vl.use(\"broadsheet\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Broadsheet front page (broadsheet) template and its newsprint palette to create a presentation from my material.",
@@ -1816,6 +1906,8 @@
       "section": "media/broadsheet/salmon/section.jpg",
       "image_text": "media/broadsheet/salmon/image_text.jpg",
       "points": "media/broadsheet/salmon/points.jpg",
+      "process": "media/broadsheet/salmon/process.jpg",
+      "chart": "media/broadsheet/salmon/chart.jpg",
       "quote": "media/broadsheet/salmon/quote.jpg",
       "data": "media/broadsheet/salmon/data.jpg",
       "closing": "media/broadsheet/salmon/closing.jpg"
@@ -1825,11 +1917,13 @@
       "section": "media/broadsheet/salmon/section@2x.jpg",
       "image_text": "media/broadsheet/salmon/image_text@2x.jpg",
       "points": "media/broadsheet/salmon/points@2x.jpg",
+      "process": "media/broadsheet/salmon/process@2x.jpg",
+      "chart": "media/broadsheet/salmon/chart@2x.jpg",
       "quote": "media/broadsheet/salmon/quote@2x.jpg",
       "data": "media/broadsheet/salmon/data@2x.jpg",
       "closing": "media/broadsheet/salmon/closing@2x.jpg"
      },
-     "render_fp": "6bb168135d97f47fe0cce03455bdb29d0c014a32d25b1bb30be7ea4c1d996fe6",
+     "render_fp": "8f6b559c4f15b5056303a6e39c599004c92d6e9191f83403439bdeac0d1eece0",
      "python": "k = vl.use(\"broadsheet\", prs, ground=\"salmon\")",
      "prompt": {
       "en": "Use slide-maker with the Broadsheet front page (broadsheet) template and its pink paper palette to create a presentation from my material.",
@@ -1973,6 +2067,8 @@
       "section": "media/journal/light/section.jpg",
       "image_text": "media/journal/light/image_text.jpg",
       "points": "media/journal/light/points.jpg",
+      "process": "media/journal/light/process.jpg",
+      "chart": "media/journal/light/chart.jpg",
       "quote": "media/journal/light/quote.jpg",
       "data": "media/journal/light/data.jpg",
       "closing": "media/journal/light/closing.jpg"
@@ -1982,11 +2078,13 @@
       "section": "media/journal/light/section@2x.jpg",
       "image_text": "media/journal/light/image_text@2x.jpg",
       "points": "media/journal/light/points@2x.jpg",
+      "process": "media/journal/light/process@2x.jpg",
+      "chart": "media/journal/light/chart@2x.jpg",
       "quote": "media/journal/light/quote@2x.jpg",
       "data": "media/journal/light/data@2x.jpg",
       "closing": "media/journal/light/closing@2x.jpg"
      },
-     "render_fp": "4e2b89afb8b1ca89655cf473f59ef40c010e15b3bb1610f7901a2ca8d57f4ff3",
+     "render_fp": "c569b66577332250ec949f11f7c8e47c6a7e8515eedac56108dd979095df8d8b",
      "python": "k = vl.use(\"journal\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Journal article (journal) template and its paper palette to create a presentation from my material.",
@@ -2024,6 +2122,8 @@
       "section": "media/journal/green/section.jpg",
       "image_text": "media/journal/green/image_text.jpg",
       "points": "media/journal/green/points.jpg",
+      "process": "media/journal/green/process.jpg",
+      "chart": "media/journal/green/chart.jpg",
       "quote": "media/journal/green/quote.jpg",
       "data": "media/journal/green/data.jpg",
       "closing": "media/journal/green/closing.jpg"
@@ -2033,11 +2133,13 @@
       "section": "media/journal/green/section@2x.jpg",
       "image_text": "media/journal/green/image_text@2x.jpg",
       "points": "media/journal/green/points@2x.jpg",
+      "process": "media/journal/green/process@2x.jpg",
+      "chart": "media/journal/green/chart@2x.jpg",
       "quote": "media/journal/green/quote@2x.jpg",
       "data": "media/journal/green/data@2x.jpg",
       "closing": "media/journal/green/closing@2x.jpg"
      },
-     "render_fp": "8582733b188a17e01c987cf707a030c334b7828bb5a46f88dc8728d6c8a804bc",
+     "render_fp": "095c739e188f8e94088ec0c9f949abdd8102324959a5f0d9e7c4093c07c2e700",
      "python": "k = vl.use(\"journal\", prs, ground=\"green\")",
      "prompt": {
       "en": "Use slide-maker with the Journal article (journal) template and its title green palette to create a presentation from my material.",
@@ -2120,6 +2222,10 @@
      "what": "FIGURE n over image pages"
     },
     {
+     "id": "table_label",
+     "what": "TABLE n over a table page"
+    },
+    {
      "id": "abstract_label",
      "what": "the abstract's label"
     },
@@ -2200,6 +2306,8 @@
       "section": "media/tally/light/section.jpg",
       "image_text": "media/tally/light/image_text.jpg",
       "points": "media/tally/light/points.jpg",
+      "process": "media/tally/light/process.jpg",
+      "chart": "media/tally/light/chart.jpg",
       "quote": "media/tally/light/quote.jpg",
       "data": "media/tally/light/data.jpg",
       "closing": "media/tally/light/closing.jpg"
@@ -2209,11 +2317,13 @@
       "section": "media/tally/light/section@2x.jpg",
       "image_text": "media/tally/light/image_text@2x.jpg",
       "points": "media/tally/light/points@2x.jpg",
+      "process": "media/tally/light/process@2x.jpg",
+      "chart": "media/tally/light/chart@2x.jpg",
       "quote": "media/tally/light/quote@2x.jpg",
       "data": "media/tally/light/data@2x.jpg",
       "closing": "media/tally/light/closing@2x.jpg"
      },
-     "render_fp": "ca6e35e511cb817513126375e4234919067b61a15be583123875675a53945a2e",
+     "render_fp": "51eaa5fe8d8a2da349b74d8ed6ad2f5edf5cf1807716be126da91c44d735a72c",
      "python": "k = vl.use(\"tally\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Data tally (tally) template and its white grid palette to create a presentation from my material.",
@@ -2252,6 +2362,8 @@
       "section": "media/tally/night/section.jpg",
       "image_text": "media/tally/night/image_text.jpg",
       "points": "media/tally/night/points.jpg",
+      "process": "media/tally/night/process.jpg",
+      "chart": "media/tally/night/chart.jpg",
       "quote": "media/tally/night/quote.jpg",
       "data": "media/tally/night/data.jpg",
       "closing": "media/tally/night/closing.jpg"
@@ -2261,11 +2373,13 @@
       "section": "media/tally/night/section@2x.jpg",
       "image_text": "media/tally/night/image_text@2x.jpg",
       "points": "media/tally/night/points@2x.jpg",
+      "process": "media/tally/night/process@2x.jpg",
+      "chart": "media/tally/night/chart@2x.jpg",
       "quote": "media/tally/night/quote@2x.jpg",
       "data": "media/tally/night/data@2x.jpg",
       "closing": "media/tally/night/closing@2x.jpg"
      },
-     "render_fp": "bdcd4381ae5a9b455123b4eb540c3a922f11ac8fea7d4947cc4f97a239544a94",
+     "render_fp": "1c0d2ae014db8e5b2c4c71ecd3c1b16692652e14ac010113406fde3149d402b1",
      "python": "k = vl.use(\"tally\", prs, ground=\"night\")",
      "prompt": {
       "en": "Use slide-maker with the Data tally (tally) template and its night ledger palette to create a presentation from my material.",
@@ -2392,6 +2506,8 @@
       "section": "media/chalkboard/light/section.jpg",
       "image_text": "media/chalkboard/light/image_text.jpg",
       "points": "media/chalkboard/light/points.jpg",
+      "process": "media/chalkboard/light/process.jpg",
+      "chart": "media/chalkboard/light/chart.jpg",
       "quote": "media/chalkboard/light/quote.jpg",
       "data": "media/chalkboard/light/data.jpg",
       "closing": "media/chalkboard/light/closing.jpg"
@@ -2401,11 +2517,13 @@
       "section": "media/chalkboard/light/section@2x.jpg",
       "image_text": "media/chalkboard/light/image_text@2x.jpg",
       "points": "media/chalkboard/light/points@2x.jpg",
+      "process": "media/chalkboard/light/process@2x.jpg",
+      "chart": "media/chalkboard/light/chart@2x.jpg",
       "quote": "media/chalkboard/light/quote@2x.jpg",
       "data": "media/chalkboard/light/data@2x.jpg",
       "closing": "media/chalkboard/light/closing@2x.jpg"
      },
-     "render_fp": "083f3eb516fb10ee73b39aaf6f51f0ac9cc866e72370beb61d48fcd5182fb757",
+     "render_fp": "b1fcaf42291a5b228131c6e5e22a2f3258749b9eda0ad2cff3d1b1edb6e7e5ad",
      "python": "k = vl.use(\"chalkboard\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Chalkboard (chalkboard) template and its green board palette to create a presentation from my material.",
@@ -2446,6 +2564,8 @@
       "section": "media/chalkboard/slate/section.jpg",
       "image_text": "media/chalkboard/slate/image_text.jpg",
       "points": "media/chalkboard/slate/points.jpg",
+      "process": "media/chalkboard/slate/process.jpg",
+      "chart": "media/chalkboard/slate/chart.jpg",
       "quote": "media/chalkboard/slate/quote.jpg",
       "data": "media/chalkboard/slate/data.jpg",
       "closing": "media/chalkboard/slate/closing.jpg"
@@ -2455,11 +2575,13 @@
       "section": "media/chalkboard/slate/section@2x.jpg",
       "image_text": "media/chalkboard/slate/image_text@2x.jpg",
       "points": "media/chalkboard/slate/points@2x.jpg",
+      "process": "media/chalkboard/slate/process@2x.jpg",
+      "chart": "media/chalkboard/slate/chart@2x.jpg",
       "quote": "media/chalkboard/slate/quote@2x.jpg",
       "data": "media/chalkboard/slate/data@2x.jpg",
       "closing": "media/chalkboard/slate/closing@2x.jpg"
      },
-     "render_fp": "f4ee8e4471b8f3eef6272bbf682544d5fffc640a3858409bfa503508ac4dc350",
+     "render_fp": "7520f6aa80deb053d1ceab16df43b491b06158e50ae4b97ff4056d88b02a675f",
      "python": "k = vl.use(\"chalkboard\", prs, ground=\"slate\")",
      "prompt": {
       "en": "Use slide-maker with the Chalkboard (chalkboard) template and its slate palette to create a presentation from my material.",
@@ -2593,6 +2715,8 @@
       "section": "media/interface/light/section.jpg",
       "image_text": "media/interface/light/image_text.jpg",
       "points": "media/interface/light/points.jpg",
+      "process": "media/interface/light/process.jpg",
+      "chart": "media/interface/light/chart.jpg",
       "quote": "media/interface/light/quote.jpg",
       "data": "media/interface/light/data.jpg",
       "closing": "media/interface/light/closing.jpg"
@@ -2602,11 +2726,13 @@
       "section": "media/interface/light/section@2x.jpg",
       "image_text": "media/interface/light/image_text@2x.jpg",
       "points": "media/interface/light/points@2x.jpg",
+      "process": "media/interface/light/process@2x.jpg",
+      "chart": "media/interface/light/chart@2x.jpg",
       "quote": "media/interface/light/quote@2x.jpg",
       "data": "media/interface/light/data@2x.jpg",
       "closing": "media/interface/light/closing@2x.jpg"
      },
-     "render_fp": "e7162d6a5ba291bc8e848e6e717d3b81dab48f30c69c324509d6e43bed7bd93b",
+     "render_fp": "976968e1811ac48d1b56f05f867211678a7d0f04b1480ad585c90f177cb1694b",
      "python": "k = vl.use(\"interface\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Product interface (interface) template and its app light palette to create a presentation from my material.",
@@ -2648,6 +2774,8 @@
       "section": "media/interface/dark/section.jpg",
       "image_text": "media/interface/dark/image_text.jpg",
       "points": "media/interface/dark/points.jpg",
+      "process": "media/interface/dark/process.jpg",
+      "chart": "media/interface/dark/chart.jpg",
       "quote": "media/interface/dark/quote.jpg",
       "data": "media/interface/dark/data.jpg",
       "closing": "media/interface/dark/closing.jpg"
@@ -2657,11 +2785,13 @@
       "section": "media/interface/dark/section@2x.jpg",
       "image_text": "media/interface/dark/image_text@2x.jpg",
       "points": "media/interface/dark/points@2x.jpg",
+      "process": "media/interface/dark/process@2x.jpg",
+      "chart": "media/interface/dark/chart@2x.jpg",
       "quote": "media/interface/dark/quote@2x.jpg",
       "data": "media/interface/dark/data@2x.jpg",
       "closing": "media/interface/dark/closing@2x.jpg"
      },
-     "render_fp": "a86efd406eb8863d54094fec06e17a4ea202a6a57c47d787b3676c82f6f90aaa",
+     "render_fp": "e0123e879ff0be5663a5304930fe054118f5755197ebe608d5fdf8877ed61bda",
      "python": "k = vl.use(\"interface\", prs, ground=\"dark\")",
      "prompt": {
       "en": "Use slide-maker with the Product interface (interface) template and its dark mode palette to create a presentation from my material.",
@@ -2827,6 +2957,8 @@
       "section": "media/wayfinding/light/section.jpg",
       "image_text": "media/wayfinding/light/image_text.jpg",
       "points": "media/wayfinding/light/points.jpg",
+      "process": "media/wayfinding/light/process.jpg",
+      "chart": "media/wayfinding/light/chart.jpg",
       "quote": "media/wayfinding/light/quote.jpg",
       "data": "media/wayfinding/light/data.jpg",
       "closing": "media/wayfinding/light/closing.jpg"
@@ -2836,11 +2968,13 @@
       "section": "media/wayfinding/light/section@2x.jpg",
       "image_text": "media/wayfinding/light/image_text@2x.jpg",
       "points": "media/wayfinding/light/points@2x.jpg",
+      "process": "media/wayfinding/light/process@2x.jpg",
+      "chart": "media/wayfinding/light/chart@2x.jpg",
       "quote": "media/wayfinding/light/quote@2x.jpg",
       "data": "media/wayfinding/light/data@2x.jpg",
       "closing": "media/wayfinding/light/closing@2x.jpg"
      },
-     "render_fp": "f12985b488e0125d13172121a7fcee8dfe0b05e12e3436fc6fcd93b0127634fa",
+     "render_fp": "2d123e7e80791cdd80ffc4a17dab41eaed1074cd876a7da07016e5809ac498f5",
      "python": "k = vl.use(\"wayfinding\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Wayfinding (wayfinding) template and its enamel palette to create a presentation from my material.",
@@ -2883,6 +3017,8 @@
       "section": "media/wayfinding/night/section.jpg",
       "image_text": "media/wayfinding/night/image_text.jpg",
       "points": "media/wayfinding/night/points.jpg",
+      "process": "media/wayfinding/night/process.jpg",
+      "chart": "media/wayfinding/night/chart.jpg",
       "quote": "media/wayfinding/night/quote.jpg",
       "data": "media/wayfinding/night/data.jpg",
       "closing": "media/wayfinding/night/closing.jpg"
@@ -2892,11 +3028,13 @@
       "section": "media/wayfinding/night/section@2x.jpg",
       "image_text": "media/wayfinding/night/image_text@2x.jpg",
       "points": "media/wayfinding/night/points@2x.jpg",
+      "process": "media/wayfinding/night/process@2x.jpg",
+      "chart": "media/wayfinding/night/chart@2x.jpg",
       "quote": "media/wayfinding/night/quote@2x.jpg",
       "data": "media/wayfinding/night/data@2x.jpg",
       "closing": "media/wayfinding/night/closing@2x.jpg"
      },
-     "render_fp": "e29571615fb6ebb976603b8ceb087f3b610fca6ff450caa445902fcf9f17396c",
+     "render_fp": "3726d30c06fc44983b5eb41e94c1adf0d5d8d12cd1afe261c77a748526ba1966",
      "python": "k = vl.use(\"wayfinding\", prs, ground=\"night\")",
      "prompt": {
       "en": "Use slide-maker with the Wayfinding (wayfinding) template and its navy palette to create a presentation from my material.",
@@ -3045,6 +3183,8 @@
       "section": "media/herbarium/light/section.jpg",
       "image_text": "media/herbarium/light/image_text.jpg",
       "points": "media/herbarium/light/points.jpg",
+      "process": "media/herbarium/light/process.jpg",
+      "chart": "media/herbarium/light/chart.jpg",
       "quote": "media/herbarium/light/quote.jpg",
       "data": "media/herbarium/light/data.jpg",
       "closing": "media/herbarium/light/closing.jpg"
@@ -3054,11 +3194,13 @@
       "section": "media/herbarium/light/section@2x.jpg",
       "image_text": "media/herbarium/light/image_text@2x.jpg",
       "points": "media/herbarium/light/points@2x.jpg",
+      "process": "media/herbarium/light/process@2x.jpg",
+      "chart": "media/herbarium/light/chart@2x.jpg",
       "quote": "media/herbarium/light/quote@2x.jpg",
       "data": "media/herbarium/light/data@2x.jpg",
       "closing": "media/herbarium/light/closing@2x.jpg"
      },
-     "render_fp": "068ff72072b1bc583f15e6ca39df51a1ba54ccd4eea4e9628c4b0179195c7a6c",
+     "render_fp": "2a33ce737c00400cfdf99a6804aec298efaa21e7e2ab749d0b4b9f1ce29fd299",
      "python": "k = vl.use(\"herbarium\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Herbarium plate (herbarium) template and its archival paper palette to create a presentation from my material.",
@@ -3097,6 +3239,8 @@
       "section": "media/herbarium/cabinet/section.jpg",
       "image_text": "media/herbarium/cabinet/image_text.jpg",
       "points": "media/herbarium/cabinet/points.jpg",
+      "process": "media/herbarium/cabinet/process.jpg",
+      "chart": "media/herbarium/cabinet/chart.jpg",
       "quote": "media/herbarium/cabinet/quote.jpg",
       "data": "media/herbarium/cabinet/data.jpg",
       "closing": "media/herbarium/cabinet/closing.jpg"
@@ -3106,11 +3250,13 @@
       "section": "media/herbarium/cabinet/section@2x.jpg",
       "image_text": "media/herbarium/cabinet/image_text@2x.jpg",
       "points": "media/herbarium/cabinet/points@2x.jpg",
+      "process": "media/herbarium/cabinet/process@2x.jpg",
+      "chart": "media/herbarium/cabinet/chart@2x.jpg",
       "quote": "media/herbarium/cabinet/quote@2x.jpg",
       "data": "media/herbarium/cabinet/data@2x.jpg",
       "closing": "media/herbarium/cabinet/closing@2x.jpg"
      },
-     "render_fp": "3fcd65da2618b3a74d4a415b84c0fd83be3554544d61059cfdd195581711e28a",
+     "render_fp": "cec48109392f509f0ac9869eb94c7e913b51f09b52824f638ccc28cab74f75d6",
      "python": "k = vl.use(\"herbarium\", prs, ground=\"cabinet\")",
      "prompt": {
       "en": "Use slide-maker with the Herbarium plate (herbarium) template and its specimen cabinet palette to create a presentation from my material.",
@@ -3230,6 +3376,8 @@
       "section": "media/airmail/light/section.jpg",
       "image_text": "media/airmail/light/image_text.jpg",
       "points": "media/airmail/light/points.jpg",
+      "process": "media/airmail/light/process.jpg",
+      "chart": "media/airmail/light/chart.jpg",
       "quote": "media/airmail/light/quote.jpg",
       "data": "media/airmail/light/data.jpg",
       "closing": "media/airmail/light/closing.jpg"
@@ -3239,11 +3387,13 @@
       "section": "media/airmail/light/section@2x.jpg",
       "image_text": "media/airmail/light/image_text@2x.jpg",
       "points": "media/airmail/light/points@2x.jpg",
+      "process": "media/airmail/light/process@2x.jpg",
+      "chart": "media/airmail/light/chart@2x.jpg",
       "quote": "media/airmail/light/quote@2x.jpg",
       "data": "media/airmail/light/data@2x.jpg",
       "closing": "media/airmail/light/closing@2x.jpg"
      },
-     "render_fp": "dc89a335adb5682657f67f31d7d506c5be6ea105bbc0d473766b387f3011c757",
+     "render_fp": "3572ba899ffe01cfba045e59d0b9ac293e3d9d895545a10bbe320a45f0dfc159",
      "python": "k = vl.use(\"airmail\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Air mail (airmail) template and its envelope palette to create a presentation from my material.",
@@ -3282,6 +3432,8 @@
       "section": "media/airmail/night/section.jpg",
       "image_text": "media/airmail/night/image_text.jpg",
       "points": "media/airmail/night/points.jpg",
+      "process": "media/airmail/night/process.jpg",
+      "chart": "media/airmail/night/chart.jpg",
       "quote": "media/airmail/night/quote.jpg",
       "data": "media/airmail/night/data.jpg",
       "closing": "media/airmail/night/closing.jpg"
@@ -3291,11 +3443,13 @@
       "section": "media/airmail/night/section@2x.jpg",
       "image_text": "media/airmail/night/image_text@2x.jpg",
       "points": "media/airmail/night/points@2x.jpg",
+      "process": "media/airmail/night/process@2x.jpg",
+      "chart": "media/airmail/night/chart@2x.jpg",
       "quote": "media/airmail/night/quote@2x.jpg",
       "data": "media/airmail/night/data@2x.jpg",
       "closing": "media/airmail/night/closing@2x.jpg"
      },
-     "render_fp": "4a07e5d8b13e20818b343a489fbd8b72c1454e6973f4820951be59e12b0ce469",
+     "render_fp": "92cc08edb4f591466180addb0599e7d8e31c4dfed50cf9c385803fdfe901d441",
      "python": "k = vl.use(\"airmail\", prs, ground=\"night\")",
      "prompt": {
       "en": "Use slide-maker with the Air mail (airmail) template and its night mail palette to create a presentation from my material.",
@@ -3409,6 +3563,8 @@
       "section": "media/vinyl/light/section.jpg",
       "image_text": "media/vinyl/light/image_text.jpg",
       "points": "media/vinyl/light/points.jpg",
+      "process": "media/vinyl/light/process.jpg",
+      "chart": "media/vinyl/light/chart.jpg",
       "quote": "media/vinyl/light/quote.jpg",
       "data": "media/vinyl/light/data.jpg",
       "closing": "media/vinyl/light/closing.jpg"
@@ -3418,11 +3574,13 @@
       "section": "media/vinyl/light/section@2x.jpg",
       "image_text": "media/vinyl/light/image_text@2x.jpg",
       "points": "media/vinyl/light/points@2x.jpg",
+      "process": "media/vinyl/light/process@2x.jpg",
+      "chart": "media/vinyl/light/chart@2x.jpg",
       "quote": "media/vinyl/light/quote@2x.jpg",
       "data": "media/vinyl/light/data@2x.jpg",
       "closing": "media/vinyl/light/closing@2x.jpg"
      },
-     "render_fp": "59eec1538d982ca0fc58bf89e5a7f47377cfb4af8e48b62209c63b44505fda41",
+     "render_fp": "0af173a21fb8400e13665c81b2339e8b71fb94027487e7a75db48ee7c7f67800",
      "python": "k = vl.use(\"vinyl\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Vinyl record (vinyl) template and its black sleeve palette to create a presentation from my material.",
@@ -3461,6 +3619,8 @@
       "section": "media/vinyl/cream/section.jpg",
       "image_text": "media/vinyl/cream/image_text.jpg",
       "points": "media/vinyl/cream/points.jpg",
+      "process": "media/vinyl/cream/process.jpg",
+      "chart": "media/vinyl/cream/chart.jpg",
       "quote": "media/vinyl/cream/quote.jpg",
       "data": "media/vinyl/cream/data.jpg",
       "closing": "media/vinyl/cream/closing.jpg"
@@ -3470,11 +3630,13 @@
       "section": "media/vinyl/cream/section@2x.jpg",
       "image_text": "media/vinyl/cream/image_text@2x.jpg",
       "points": "media/vinyl/cream/points@2x.jpg",
+      "process": "media/vinyl/cream/process@2x.jpg",
+      "chart": "media/vinyl/cream/chart@2x.jpg",
       "quote": "media/vinyl/cream/quote@2x.jpg",
       "data": "media/vinyl/cream/data@2x.jpg",
       "closing": "media/vinyl/cream/closing@2x.jpg"
      },
-     "render_fp": "892b13eb130ad5d02fd85ed97c348f370cbc65870557b6ebbe688c61b5e91aaa",
+     "render_fp": "fd864f0f41ee42b7d15bc683e14f20725775dc43cfefa5fc3038d8a29613fa12",
      "python": "k = vl.use(\"vinyl\", prs, ground=\"cream\")",
      "prompt": {
       "en": "Use slide-maker with the Vinyl record (vinyl) template and its cream sleeve palette to create a presentation from my material.",
@@ -3590,6 +3752,8 @@
       "section": "media/receipt/light/section.jpg",
       "image_text": "media/receipt/light/image_text.jpg",
       "points": "media/receipt/light/points.jpg",
+      "process": "media/receipt/light/process.jpg",
+      "chart": "media/receipt/light/chart.jpg",
       "quote": "media/receipt/light/quote.jpg",
       "data": "media/receipt/light/data.jpg",
       "closing": "media/receipt/light/closing.jpg"
@@ -3599,11 +3763,13 @@
       "section": "media/receipt/light/section@2x.jpg",
       "image_text": "media/receipt/light/image_text@2x.jpg",
       "points": "media/receipt/light/points@2x.jpg",
+      "process": "media/receipt/light/process@2x.jpg",
+      "chart": "media/receipt/light/chart@2x.jpg",
       "quote": "media/receipt/light/quote@2x.jpg",
       "data": "media/receipt/light/data@2x.jpg",
       "closing": "media/receipt/light/closing@2x.jpg"
      },
-     "render_fp": "fdc7703e5b4e7b7af72364c7d479acd77232f19919427897802ee7c27d0b68e2",
+     "render_fp": "e7094d649dfbafd5947771c5ff43e5a8ab9d7a9c2c35355071d0327a2ff8da3b",
      "python": "k = vl.use(\"receipt\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Shop receipt (receipt) template and its till slip palette to create a presentation from my material.",
@@ -3642,6 +3808,8 @@
       "section": "media/receipt/carbon/section.jpg",
       "image_text": "media/receipt/carbon/image_text.jpg",
       "points": "media/receipt/carbon/points.jpg",
+      "process": "media/receipt/carbon/process.jpg",
+      "chart": "media/receipt/carbon/chart.jpg",
       "quote": "media/receipt/carbon/quote.jpg",
       "data": "media/receipt/carbon/data.jpg",
       "closing": "media/receipt/carbon/closing.jpg"
@@ -3651,11 +3819,13 @@
       "section": "media/receipt/carbon/section@2x.jpg",
       "image_text": "media/receipt/carbon/image_text@2x.jpg",
       "points": "media/receipt/carbon/points@2x.jpg",
+      "process": "media/receipt/carbon/process@2x.jpg",
+      "chart": "media/receipt/carbon/chart@2x.jpg",
       "quote": "media/receipt/carbon/quote@2x.jpg",
       "data": "media/receipt/carbon/data@2x.jpg",
       "closing": "media/receipt/carbon/closing@2x.jpg"
      },
-     "render_fp": "0221ca151b8e421d887bab0398aca8db5e8f0ba5cae472ee6c727b6e49dbb617",
+     "render_fp": "369bd9628d5cca5ce67ccb32c2f566b1241b3fedc20e53284d34883b0f748084",
      "python": "k = vl.use(\"receipt\", prs, ground=\"carbon\")",
      "prompt": {
       "en": "Use slide-maker with the Shop receipt (receipt) template and its carbon copy palette to create a presentation from my material.",
@@ -3767,6 +3937,8 @@
       "section": "media/comic/light/section.jpg",
       "image_text": "media/comic/light/image_text.jpg",
       "points": "media/comic/light/points.jpg",
+      "process": "media/comic/light/process.jpg",
+      "chart": "media/comic/light/chart.jpg",
       "quote": "media/comic/light/quote.jpg",
       "data": "media/comic/light/data.jpg",
       "closing": "media/comic/light/closing.jpg"
@@ -3776,11 +3948,13 @@
       "section": "media/comic/light/section@2x.jpg",
       "image_text": "media/comic/light/image_text@2x.jpg",
       "points": "media/comic/light/points@2x.jpg",
+      "process": "media/comic/light/process@2x.jpg",
+      "chart": "media/comic/light/chart@2x.jpg",
       "quote": "media/comic/light/quote@2x.jpg",
       "data": "media/comic/light/data@2x.jpg",
       "closing": "media/comic/light/closing@2x.jpg"
      },
-     "render_fp": "7070eedd5387180d22e7d394a1c251ac484569332b801098b33a0934dcc03c76",
+     "render_fp": "ff4d6500a0a385dd5e8f60dde11a3afe1b55c41452a638d22282a34259a5a659",
      "python": "k = vl.use(\"comic\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Comic panels (comic) template and its newsprint palette to create a presentation from my material.",
@@ -3819,6 +3993,8 @@
       "section": "media/comic/noir/section.jpg",
       "image_text": "media/comic/noir/image_text.jpg",
       "points": "media/comic/noir/points.jpg",
+      "process": "media/comic/noir/process.jpg",
+      "chart": "media/comic/noir/chart.jpg",
       "quote": "media/comic/noir/quote.jpg",
       "data": "media/comic/noir/data.jpg",
       "closing": "media/comic/noir/closing.jpg"
@@ -3828,11 +4004,13 @@
       "section": "media/comic/noir/section@2x.jpg",
       "image_text": "media/comic/noir/image_text@2x.jpg",
       "points": "media/comic/noir/points@2x.jpg",
+      "process": "media/comic/noir/process@2x.jpg",
+      "chart": "media/comic/noir/chart@2x.jpg",
       "quote": "media/comic/noir/quote@2x.jpg",
       "data": "media/comic/noir/data@2x.jpg",
       "closing": "media/comic/noir/closing@2x.jpg"
      },
-     "render_fp": "d742c144d381c46db57bfb6eec2182b1707e7b6a5b32471f8877f917cc197656",
+     "render_fp": "f5d35ba0b065542021be4204f8e2137d7b79c26df8045036dba2d92366a87e10",
      "python": "k = vl.use(\"comic\", prs, ground=\"noir\")",
      "prompt": {
       "en": "Use slide-maker with the Comic panels (comic) template and its noir palette to create a presentation from my material.",
@@ -3943,6 +4121,8 @@
       "section": "media/pixel/light/section.jpg",
       "image_text": "media/pixel/light/image_text.jpg",
       "points": "media/pixel/light/points.jpg",
+      "process": "media/pixel/light/process.jpg",
+      "chart": "media/pixel/light/chart.jpg",
       "quote": "media/pixel/light/quote.jpg",
       "data": "media/pixel/light/data.jpg",
       "closing": "media/pixel/light/closing.jpg"
@@ -3952,11 +4132,13 @@
       "section": "media/pixel/light/section@2x.jpg",
       "image_text": "media/pixel/light/image_text@2x.jpg",
       "points": "media/pixel/light/points@2x.jpg",
+      "process": "media/pixel/light/process@2x.jpg",
+      "chart": "media/pixel/light/chart@2x.jpg",
       "quote": "media/pixel/light/quote@2x.jpg",
       "data": "media/pixel/light/data@2x.jpg",
       "closing": "media/pixel/light/closing@2x.jpg"
      },
-     "render_fp": "d21169fbecba33917101827226a39786d046e54ec5ea9fa9c5a2f7e3ca24115b",
+     "render_fp": "08af62205062fc2890d72113230cec2ddfcbee2685c40e2cbf694d79e60816fc",
      "python": "k = vl.use(\"pixel\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Pixel game (pixel) template and its handheld green palette to create a presentation from my material.",
@@ -3995,6 +4177,8 @@
       "section": "media/pixel/arcade/section.jpg",
       "image_text": "media/pixel/arcade/image_text.jpg",
       "points": "media/pixel/arcade/points.jpg",
+      "process": "media/pixel/arcade/process.jpg",
+      "chart": "media/pixel/arcade/chart.jpg",
       "quote": "media/pixel/arcade/quote.jpg",
       "data": "media/pixel/arcade/data.jpg",
       "closing": "media/pixel/arcade/closing.jpg"
@@ -4004,11 +4188,13 @@
       "section": "media/pixel/arcade/section@2x.jpg",
       "image_text": "media/pixel/arcade/image_text@2x.jpg",
       "points": "media/pixel/arcade/points@2x.jpg",
+      "process": "media/pixel/arcade/process@2x.jpg",
+      "chart": "media/pixel/arcade/chart@2x.jpg",
       "quote": "media/pixel/arcade/quote@2x.jpg",
       "data": "media/pixel/arcade/data@2x.jpg",
       "closing": "media/pixel/arcade/closing@2x.jpg"
      },
-     "render_fp": "f5aaaf424731c03da076b2a2fa2f878b67fc9fb6fe4ee36033c5af9926acefb2",
+     "render_fp": "1df7b7561058ea949a21d3432b180ff72124e47c0ef1a23161c8e8a373801089",
      "python": "k = vl.use(\"pixel\", prs, ground=\"arcade\")",
      "prompt": {
       "en": "Use slide-maker with the Pixel game (pixel) template and its arcade night palette to create a presentation from my material.",
@@ -4141,6 +4327,8 @@
       "section": "media/bricks/light/section.jpg",
       "image_text": "media/bricks/light/image_text.jpg",
       "points": "media/bricks/light/points.jpg",
+      "process": "media/bricks/light/process.jpg",
+      "chart": "media/bricks/light/chart.jpg",
       "quote": "media/bricks/light/quote.jpg",
       "data": "media/bricks/light/data.jpg",
       "closing": "media/bricks/light/closing.jpg"
@@ -4150,11 +4338,13 @@
       "section": "media/bricks/light/section@2x.jpg",
       "image_text": "media/bricks/light/image_text@2x.jpg",
       "points": "media/bricks/light/points@2x.jpg",
+      "process": "media/bricks/light/process@2x.jpg",
+      "chart": "media/bricks/light/chart@2x.jpg",
       "quote": "media/bricks/light/quote@2x.jpg",
       "data": "media/bricks/light/data@2x.jpg",
       "closing": "media/bricks/light/closing@2x.jpg"
      },
-     "render_fp": "b8e98dd7c7d795b5a57cce08d9caf89b6999753532bb5cad302e9062b86ccf8f",
+     "render_fp": "659a2aa44532eee58e7389294eea2d332a68560d832878ab2e709556c105a08d",
      "python": "k = vl.use(\"bricks\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Toy bricks (bricks) template and its grey baseplate palette to create a presentation from my material.",
@@ -4193,6 +4383,8 @@
       "section": "media/bricks/blue/section.jpg",
       "image_text": "media/bricks/blue/image_text.jpg",
       "points": "media/bricks/blue/points.jpg",
+      "process": "media/bricks/blue/process.jpg",
+      "chart": "media/bricks/blue/chart.jpg",
       "quote": "media/bricks/blue/quote.jpg",
       "data": "media/bricks/blue/data.jpg",
       "closing": "media/bricks/blue/closing.jpg"
@@ -4202,11 +4394,13 @@
       "section": "media/bricks/blue/section@2x.jpg",
       "image_text": "media/bricks/blue/image_text@2x.jpg",
       "points": "media/bricks/blue/points@2x.jpg",
+      "process": "media/bricks/blue/process@2x.jpg",
+      "chart": "media/bricks/blue/chart@2x.jpg",
       "quote": "media/bricks/blue/quote@2x.jpg",
       "data": "media/bricks/blue/data@2x.jpg",
       "closing": "media/bricks/blue/closing@2x.jpg"
      },
-     "render_fp": "791b43ca4dfd81d42d84057af84b38639e92bd3cd5855b7af05b114c967955a1",
+     "render_fp": "b2f1edd5306ccfb0eabda983fbc9ad1d94d927aba353462311e3419611c3c8ca",
      "python": "k = vl.use(\"bricks\", prs, ground=\"blue\")",
      "prompt": {
       "en": "Use slide-maker with the Toy bricks (bricks) template and its blue baseplate palette to create a presentation from my material.",
@@ -4315,6 +4509,8 @@
       "section": "media/boardgame/light/section.jpg",
       "image_text": "media/boardgame/light/image_text.jpg",
       "points": "media/boardgame/light/points.jpg",
+      "process": "media/boardgame/light/process.jpg",
+      "chart": "media/boardgame/light/chart.jpg",
       "quote": "media/boardgame/light/quote.jpg",
       "data": "media/boardgame/light/data.jpg",
       "closing": "media/boardgame/light/closing.jpg"
@@ -4324,11 +4520,13 @@
       "section": "media/boardgame/light/section@2x.jpg",
       "image_text": "media/boardgame/light/image_text@2x.jpg",
       "points": "media/boardgame/light/points@2x.jpg",
+      "process": "media/boardgame/light/process@2x.jpg",
+      "chart": "media/boardgame/light/chart@2x.jpg",
       "quote": "media/boardgame/light/quote@2x.jpg",
       "data": "media/boardgame/light/data@2x.jpg",
       "closing": "media/boardgame/light/closing@2x.jpg"
      },
-     "render_fp": "b97a2ef33f83d2b563602d56a7e87342c6a1b416fb2c453bca5e13762ee0026b",
+     "render_fp": "4311a2a81b2cb32c9b793bad6def3125f580f3d21437f96c505cab4977836424",
      "python": "k = vl.use(\"boardgame\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Board game (boardgame) template and its classic board palette to create a presentation from my material.",
@@ -4367,6 +4565,8 @@
       "section": "media/boardgame/felt/section.jpg",
       "image_text": "media/boardgame/felt/image_text.jpg",
       "points": "media/boardgame/felt/points.jpg",
+      "process": "media/boardgame/felt/process.jpg",
+      "chart": "media/boardgame/felt/chart.jpg",
       "quote": "media/boardgame/felt/quote.jpg",
       "data": "media/boardgame/felt/data.jpg",
       "closing": "media/boardgame/felt/closing.jpg"
@@ -4376,11 +4576,13 @@
       "section": "media/boardgame/felt/section@2x.jpg",
       "image_text": "media/boardgame/felt/image_text@2x.jpg",
       "points": "media/boardgame/felt/points@2x.jpg",
+      "process": "media/boardgame/felt/process@2x.jpg",
+      "chart": "media/boardgame/felt/chart@2x.jpg",
       "quote": "media/boardgame/felt/quote@2x.jpg",
       "data": "media/boardgame/felt/data@2x.jpg",
       "closing": "media/boardgame/felt/closing@2x.jpg"
      },
-     "render_fp": "d5e88a9cef3402cf9b899728c4b84038930e03a8fd26c25fc67ba04c918261eb",
+     "render_fp": "53debf47cbfe7f2549f5308c8d0cc77878bdf2f7d7ac866c96701978809d79be",
      "python": "k = vl.use(\"boardgame\", prs, ground=\"felt\")",
      "prompt": {
       "en": "Use slide-maker with the Board game (boardgame) template and its deluxe felt table palette to create a presentation from my material.",
@@ -4504,6 +4706,8 @@
       "section": "media/circuit/light/section.jpg",
       "image_text": "media/circuit/light/image_text.jpg",
       "points": "media/circuit/light/points.jpg",
+      "process": "media/circuit/light/process.jpg",
+      "chart": "media/circuit/light/chart.jpg",
       "quote": "media/circuit/light/quote.jpg",
       "data": "media/circuit/light/data.jpg",
       "closing": "media/circuit/light/closing.jpg"
@@ -4513,11 +4717,13 @@
       "section": "media/circuit/light/section@2x.jpg",
       "image_text": "media/circuit/light/image_text@2x.jpg",
       "points": "media/circuit/light/points@2x.jpg",
+      "process": "media/circuit/light/process@2x.jpg",
+      "chart": "media/circuit/light/chart@2x.jpg",
       "quote": "media/circuit/light/quote@2x.jpg",
       "data": "media/circuit/light/data@2x.jpg",
       "closing": "media/circuit/light/closing@2x.jpg"
      },
-     "render_fp": "dee6a8614ad82516a0377bf13fa90b0d4b50e02fd72471cb301b233d555d933b",
+     "render_fp": "1f5b85cfe65d60f761e3a4408f15478f557e0a257a8ab61edb2ddbe2aa1c6c40",
      "python": "k = vl.use(\"circuit\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Circuit board (circuit) template and its green solder mask palette to create a presentation from my material.",
@@ -4556,6 +4762,8 @@
       "section": "media/circuit/matte/section.jpg",
       "image_text": "media/circuit/matte/image_text.jpg",
       "points": "media/circuit/matte/points.jpg",
+      "process": "media/circuit/matte/process.jpg",
+      "chart": "media/circuit/matte/chart.jpg",
       "quote": "media/circuit/matte/quote.jpg",
       "data": "media/circuit/matte/data.jpg",
       "closing": "media/circuit/matte/closing.jpg"
@@ -4565,11 +4773,13 @@
       "section": "media/circuit/matte/section@2x.jpg",
       "image_text": "media/circuit/matte/image_text@2x.jpg",
       "points": "media/circuit/matte/points@2x.jpg",
+      "process": "media/circuit/matte/process@2x.jpg",
+      "chart": "media/circuit/matte/chart@2x.jpg",
       "quote": "media/circuit/matte/quote@2x.jpg",
       "data": "media/circuit/matte/data@2x.jpg",
       "closing": "media/circuit/matte/closing@2x.jpg"
      },
-     "render_fp": "0de85abeee02b8bdb0ec925ede6427e6e3a6ea3c58a36048287091146ef02688",
+     "render_fp": "f8864143c50897959ad5e28995456b80be594f59b728ab59d1d18f967031a6ee",
      "python": "k = vl.use(\"circuit\", prs, ground=\"matte\")",
      "prompt": {
       "en": "Use slide-maker with the Circuit board (circuit) template and its matte black board palette to create a presentation from my material.",
@@ -4684,6 +4894,8 @@
       "section": "media/topo/light/section.jpg",
       "image_text": "media/topo/light/image_text.jpg",
       "points": "media/topo/light/points.jpg",
+      "process": "media/topo/light/process.jpg",
+      "chart": "media/topo/light/chart.jpg",
       "quote": "media/topo/light/quote.jpg",
       "data": "media/topo/light/data.jpg",
       "closing": "media/topo/light/closing.jpg"
@@ -4693,11 +4905,13 @@
       "section": "media/topo/light/section@2x.jpg",
       "image_text": "media/topo/light/image_text@2x.jpg",
       "points": "media/topo/light/points@2x.jpg",
+      "process": "media/topo/light/process@2x.jpg",
+      "chart": "media/topo/light/chart@2x.jpg",
       "quote": "media/topo/light/quote@2x.jpg",
       "data": "media/topo/light/data@2x.jpg",
       "closing": "media/topo/light/closing@2x.jpg"
      },
-     "render_fp": "7049fdfc27a23287f4252c545679f1376e0646af5e77454206a52097e57115bd",
+     "render_fp": "afee84b8998b043009428fb5ee81dccef7004318a33ffa62905d0c7432dbea29",
      "python": "k = vl.use(\"topo\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Topographic map (topo) template and its survey paper palette to create a presentation from my material.",
@@ -4737,6 +4951,8 @@
       "section": "media/topo/night/section.jpg",
       "image_text": "media/topo/night/image_text.jpg",
       "points": "media/topo/night/points.jpg",
+      "process": "media/topo/night/process.jpg",
+      "chart": "media/topo/night/chart.jpg",
       "quote": "media/topo/night/quote.jpg",
       "data": "media/topo/night/data.jpg",
       "closing": "media/topo/night/closing.jpg"
@@ -4746,11 +4962,13 @@
       "section": "media/topo/night/section@2x.jpg",
       "image_text": "media/topo/night/image_text@2x.jpg",
       "points": "media/topo/night/points@2x.jpg",
+      "process": "media/topo/night/process@2x.jpg",
+      "chart": "media/topo/night/chart@2x.jpg",
       "quote": "media/topo/night/quote@2x.jpg",
       "data": "media/topo/night/data@2x.jpg",
       "closing": "media/topo/night/closing@2x.jpg"
      },
-     "render_fp": "91f3d38fc5dac40c56d5ac30885e3b296b95c8ada74a24a4ec1da3e54bc0c520",
+     "render_fp": "7cc3b84de32d569683cb60f0a48f74a7402c139f84c0c28239aa711bb842045a",
      "python": "k = vl.use(\"topo\", prs, ground=\"night\")",
      "prompt": {
       "en": "Use slide-maker with the Topographic map (topo) template and its night relief palette to create a presentation from my material.",
@@ -4874,6 +5092,8 @@
       "section": "media/scoreboard/light/section.jpg",
       "image_text": "media/scoreboard/light/image_text.jpg",
       "points": "media/scoreboard/light/points.jpg",
+      "process": "media/scoreboard/light/process.jpg",
+      "chart": "media/scoreboard/light/chart.jpg",
       "quote": "media/scoreboard/light/quote.jpg",
       "data": "media/scoreboard/light/data.jpg",
       "closing": "media/scoreboard/light/closing.jpg"
@@ -4883,11 +5103,13 @@
       "section": "media/scoreboard/light/section@2x.jpg",
       "image_text": "media/scoreboard/light/image_text@2x.jpg",
       "points": "media/scoreboard/light/points@2x.jpg",
+      "process": "media/scoreboard/light/process@2x.jpg",
+      "chart": "media/scoreboard/light/chart@2x.jpg",
       "quote": "media/scoreboard/light/quote@2x.jpg",
       "data": "media/scoreboard/light/data@2x.jpg",
       "closing": "media/scoreboard/light/closing@2x.jpg"
      },
-     "render_fp": "60bbff7ca949b1d1b4c379f3bdfed30ecdfb6db3cde92e2bd62c2af3138029fe",
+     "render_fp": "6601606f78b6b2e5f0b862d2952c416561da1bb5e9fc62c1d822d0d1c3db9892",
      "python": "k = vl.use(\"scoreboard\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Scoreboard (scoreboard) template and its night match palette to create a presentation from my material.",
@@ -4926,6 +5148,8 @@
       "section": "media/scoreboard/turf/section.jpg",
       "image_text": "media/scoreboard/turf/image_text.jpg",
       "points": "media/scoreboard/turf/points.jpg",
+      "process": "media/scoreboard/turf/process.jpg",
+      "chart": "media/scoreboard/turf/chart.jpg",
       "quote": "media/scoreboard/turf/quote.jpg",
       "data": "media/scoreboard/turf/data.jpg",
       "closing": "media/scoreboard/turf/closing.jpg"
@@ -4935,11 +5159,13 @@
       "section": "media/scoreboard/turf/section@2x.jpg",
       "image_text": "media/scoreboard/turf/image_text@2x.jpg",
       "points": "media/scoreboard/turf/points@2x.jpg",
+      "process": "media/scoreboard/turf/process@2x.jpg",
+      "chart": "media/scoreboard/turf/chart@2x.jpg",
       "quote": "media/scoreboard/turf/quote@2x.jpg",
       "data": "media/scoreboard/turf/data@2x.jpg",
       "closing": "media/scoreboard/turf/closing@2x.jpg"
      },
-     "render_fp": "e47d839528c970c3d49299a2b6f6e67a63fc59fc70d339886ceffe84bf382074",
+     "render_fp": "ae4b98a7ecba534d1c127951feb88e7495ff2a8d3c16f0176b7a3e63cf4e6c31",
      "python": "k = vl.use(\"scoreboard\", prs, ground=\"turf\")",
      "prompt": {
       "en": "Use slide-maker with the Scoreboard (scoreboard) template and its turf palette to create a presentation from my material.",
@@ -5051,6 +5277,8 @@
       "section": "media/periodic/light/section.jpg",
       "image_text": "media/periodic/light/image_text.jpg",
       "points": "media/periodic/light/points.jpg",
+      "process": "media/periodic/light/process.jpg",
+      "chart": "media/periodic/light/chart.jpg",
       "quote": "media/periodic/light/quote.jpg",
       "data": "media/periodic/light/data.jpg",
       "closing": "media/periodic/light/closing.jpg"
@@ -5060,11 +5288,13 @@
       "section": "media/periodic/light/section@2x.jpg",
       "image_text": "media/periodic/light/image_text@2x.jpg",
       "points": "media/periodic/light/points@2x.jpg",
+      "process": "media/periodic/light/process@2x.jpg",
+      "chart": "media/periodic/light/chart@2x.jpg",
       "quote": "media/periodic/light/quote@2x.jpg",
       "data": "media/periodic/light/data@2x.jpg",
       "closing": "media/periodic/light/closing@2x.jpg"
      },
-     "render_fp": "a464b0a0bbcfd32efc130e0265bc2bd76b1ae22fd74f6ae411a72b50403cc7da",
+     "render_fp": "81dbad8bddf3bec4b23dcb58df0466519187f155a65a4ea4b04d39b9900120cb",
      "python": "k = vl.use(\"periodic\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Periodic table (periodic) template and its lab white palette to create a presentation from my material.",
@@ -5103,6 +5333,8 @@
       "section": "media/periodic/dark/section.jpg",
       "image_text": "media/periodic/dark/image_text.jpg",
       "points": "media/periodic/dark/points.jpg",
+      "process": "media/periodic/dark/process.jpg",
+      "chart": "media/periodic/dark/chart.jpg",
       "quote": "media/periodic/dark/quote.jpg",
       "data": "media/periodic/dark/data.jpg",
       "closing": "media/periodic/dark/closing.jpg"
@@ -5112,11 +5344,13 @@
       "section": "media/periodic/dark/section@2x.jpg",
       "image_text": "media/periodic/dark/image_text@2x.jpg",
       "points": "media/periodic/dark/points@2x.jpg",
+      "process": "media/periodic/dark/process@2x.jpg",
+      "chart": "media/periodic/dark/chart@2x.jpg",
       "quote": "media/periodic/dark/quote@2x.jpg",
       "data": "media/periodic/dark/data@2x.jpg",
       "closing": "media/periodic/dark/closing@2x.jpg"
      },
-     "render_fp": "38b237871e7810b4fec30cf60874a9d1751cb6c579ffbea35eee372e5106a90d",
+     "render_fp": "226f0bc3f4da9e4952bebc0aea0452c49c6e88f1d83b8472be998313afe825ff",
      "python": "k = vl.use(\"periodic\", prs, ground=\"dark\")",
      "prompt": {
       "en": "Use slide-maker with the Periodic table (periodic) template and its charcoal palette to create a presentation from my material.",
@@ -5236,6 +5470,8 @@
       "section": "media/recipe/light/section.jpg",
       "image_text": "media/recipe/light/image_text.jpg",
       "points": "media/recipe/light/points.jpg",
+      "process": "media/recipe/light/process.jpg",
+      "chart": "media/recipe/light/chart.jpg",
       "quote": "media/recipe/light/quote.jpg",
       "data": "media/recipe/light/data.jpg",
       "closing": "media/recipe/light/closing.jpg"
@@ -5245,11 +5481,13 @@
       "section": "media/recipe/light/section@2x.jpg",
       "image_text": "media/recipe/light/image_text@2x.jpg",
       "points": "media/recipe/light/points@2x.jpg",
+      "process": "media/recipe/light/process@2x.jpg",
+      "chart": "media/recipe/light/chart@2x.jpg",
       "quote": "media/recipe/light/quote@2x.jpg",
       "data": "media/recipe/light/data@2x.jpg",
       "closing": "media/recipe/light/closing@2x.jpg"
      },
-     "render_fp": "bc43103b12ceb93c743eefe0007a4633867e405edcf6577f03b27719c6680c72",
+     "render_fp": "17691401d0365c3db7ddd20b2a425df604788f839e5455fed55743145cf1a169",
      "python": "k = vl.use(\"recipe\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Recipe card (recipe) template and its gingham tablecloth palette to create a presentation from my material.",
@@ -5288,6 +5526,8 @@
       "section": "media/recipe/kraft/section.jpg",
       "image_text": "media/recipe/kraft/image_text.jpg",
       "points": "media/recipe/kraft/points.jpg",
+      "process": "media/recipe/kraft/process.jpg",
+      "chart": "media/recipe/kraft/chart.jpg",
       "quote": "media/recipe/kraft/quote.jpg",
       "data": "media/recipe/kraft/data.jpg",
       "closing": "media/recipe/kraft/closing.jpg"
@@ -5297,11 +5537,13 @@
       "section": "media/recipe/kraft/section@2x.jpg",
       "image_text": "media/recipe/kraft/image_text@2x.jpg",
       "points": "media/recipe/kraft/points@2x.jpg",
+      "process": "media/recipe/kraft/process@2x.jpg",
+      "chart": "media/recipe/kraft/chart@2x.jpg",
       "quote": "media/recipe/kraft/quote@2x.jpg",
       "data": "media/recipe/kraft/data@2x.jpg",
       "closing": "media/recipe/kraft/closing@2x.jpg"
      },
-     "render_fp": "0ab211eee1d5fbc4d3c4896a17e659879a3bcdeb70dc7d1920d539366f68a633",
+     "render_fp": "ec2f6ed162066fcd35a385d6f1d505ab6d6f50fa5ae07b939560fc658961cad2",
      "python": "k = vl.use(\"recipe\", prs, ground=\"kraft\")",
      "prompt": {
       "en": "Use slide-maker with the Recipe card (recipe) template and its butcher paper palette to create a presentation from my material.",
@@ -5423,6 +5665,8 @@
       "section": "media/stainedglass/light/section.jpg",
       "image_text": "media/stainedglass/light/image_text.jpg",
       "points": "media/stainedglass/light/points.jpg",
+      "process": "media/stainedglass/light/process.jpg",
+      "chart": "media/stainedglass/light/chart.jpg",
       "quote": "media/stainedglass/light/quote.jpg",
       "data": "media/stainedglass/light/data.jpg",
       "closing": "media/stainedglass/light/closing.jpg"
@@ -5432,11 +5676,13 @@
       "section": "media/stainedglass/light/section@2x.jpg",
       "image_text": "media/stainedglass/light/image_text@2x.jpg",
       "points": "media/stainedglass/light/points@2x.jpg",
+      "process": "media/stainedglass/light/process@2x.jpg",
+      "chart": "media/stainedglass/light/chart@2x.jpg",
       "quote": "media/stainedglass/light/quote@2x.jpg",
       "data": "media/stainedglass/light/data@2x.jpg",
       "closing": "media/stainedglass/light/closing@2x.jpg"
      },
-     "render_fp": "da8043d2fce6e5a6f43e0d34f89f043b9935aa12275b046490732438d99432b6",
+     "render_fp": "a2ac4bd1a7ccbd00ff4240493e28ffed7ec41d37aad677f81507f08024faf3ce",
      "python": "k = vl.use(\"stainedglass\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Stained glass (stainedglass) template and its limestone palette to create a presentation from my material.",
@@ -5475,6 +5721,8 @@
       "section": "media/stainedglass/nave/section.jpg",
       "image_text": "media/stainedglass/nave/image_text.jpg",
       "points": "media/stainedglass/nave/points.jpg",
+      "process": "media/stainedglass/nave/process.jpg",
+      "chart": "media/stainedglass/nave/chart.jpg",
       "quote": "media/stainedglass/nave/quote.jpg",
       "data": "media/stainedglass/nave/data.jpg",
       "closing": "media/stainedglass/nave/closing.jpg"
@@ -5484,11 +5732,13 @@
       "section": "media/stainedglass/nave/section@2x.jpg",
       "image_text": "media/stainedglass/nave/image_text@2x.jpg",
       "points": "media/stainedglass/nave/points@2x.jpg",
+      "process": "media/stainedglass/nave/process@2x.jpg",
+      "chart": "media/stainedglass/nave/chart@2x.jpg",
       "quote": "media/stainedglass/nave/quote@2x.jpg",
       "data": "media/stainedglass/nave/data@2x.jpg",
       "closing": "media/stainedglass/nave/closing@2x.jpg"
      },
-     "render_fp": "9503d5b76c7bb23937daeaa073f998e8ef97626261af3a7175654b505bc515fa",
+     "render_fp": "56e867f59e5d560796871c0bef13c7af8a2091a876681538ec4f0d019a791602",
      "python": "k = vl.use(\"stainedglass\", prs, ground=\"nave\")",
      "prompt": {
       "en": "Use slide-maker with the Stained glass (stainedglass) template and its night nave palette to create a presentation from my material.",
@@ -5604,6 +5854,8 @@
       "section": "media/calendar/light/section.jpg",
       "image_text": "media/calendar/light/image_text.jpg",
       "points": "media/calendar/light/points.jpg",
+      "process": "media/calendar/light/process.jpg",
+      "chart": "media/calendar/light/chart.jpg",
       "quote": "media/calendar/light/quote.jpg",
       "data": "media/calendar/light/data.jpg",
       "closing": "media/calendar/light/closing.jpg"
@@ -5613,11 +5865,13 @@
       "section": "media/calendar/light/section@2x.jpg",
       "image_text": "media/calendar/light/image_text@2x.jpg",
       "points": "media/calendar/light/points@2x.jpg",
+      "process": "media/calendar/light/process@2x.jpg",
+      "chart": "media/calendar/light/chart@2x.jpg",
       "quote": "media/calendar/light/quote@2x.jpg",
       "data": "media/calendar/light/data@2x.jpg",
       "closing": "media/calendar/light/closing@2x.jpg"
      },
-     "render_fp": "b77f1c42b2c2e0104bb0da96c387629d85cef6c1a621afe4260257fc62916105",
+     "render_fp": "61b1d50469781acc509b748d04db2663ec5f5c922c85937103d31d2cd35f88c7",
      "python": "k = vl.use(\"calendar\", prs)",
      "prompt": {
       "en": "Use slide-maker with the Tear-off calendar (calendar) template and its paper on oak palette to create a presentation from my material.",
@@ -5656,6 +5910,8 @@
       "section": "media/calendar/night/section.jpg",
       "image_text": "media/calendar/night/image_text.jpg",
       "points": "media/calendar/night/points.jpg",
+      "process": "media/calendar/night/process.jpg",
+      "chart": "media/calendar/night/chart.jpg",
       "quote": "media/calendar/night/quote.jpg",
       "data": "media/calendar/night/data.jpg",
       "closing": "media/calendar/night/closing.jpg"
@@ -5665,11 +5921,13 @@
       "section": "media/calendar/night/section@2x.jpg",
       "image_text": "media/calendar/night/image_text@2x.jpg",
       "points": "media/calendar/night/points@2x.jpg",
+      "process": "media/calendar/night/process@2x.jpg",
+      "chart": "media/calendar/night/chart@2x.jpg",
       "quote": "media/calendar/night/quote@2x.jpg",
       "data": "media/calendar/night/data@2x.jpg",
       "closing": "media/calendar/night/closing@2x.jpg"
      },
-     "render_fp": "fd958185cb9dca24a55476182576a47f916eadd8b268b5e65128440719c0b53f",
+     "render_fp": "d32ad5f5d4f1424f7e95666d5e8a0f87892c16ab19b14d99e1477200c2afd75b",
      "python": "k = vl.use(\"calendar\", prs, ground=\"night\")",
      "prompt": {
       "en": "Use slide-maker with the Tear-off calendar (calendar) template and its black stock at night palette to create a presentation from my material.",
