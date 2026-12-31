@@ -135,7 +135,8 @@
     if (state.view === 'decks' && state.use !== 'all') p.set('for', state.use);
     if (state.view === 'templates' && state.kind !== 'all') p.set('kind', state.kind);
     var s = p.toString();
-    var hash = location.hash === '#examples' && s ? '#languages' : location.hash;
+    var hash = location.hash;
+    if ((hash === '#examples' && s) || hash.indexOf('#card-') === 0) hash = '#languages';
     history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + hash);
   }
 
@@ -202,7 +203,7 @@
   }
 
   function deckCard(x) {
-    var d = x.deck, page = '/deck.html?deck=' + x.id + (state.lang === 'zh' ? '&lang=zh' : d.reference ? '&lang=en' : '');
+    var d = x.deck, page = '/deck.html?deck=' + x.id + '&lang=' + state.lang;
     var cover = (d.reference ? 'examples/' + state.lang + '/' : '') + x.id;
     var dots = d.reference ? d.colors.map(function (color) {
       return el('i', { style: 'background:' + hex(color) });
@@ -210,10 +211,10 @@
       return el('i', { style: 'background:' + hex(g.swatches.ground), title: L(g.label) });
     });
     return el('article', { 'class': 'vl-card', id: 'card-' + x.id, 'data-id': x.id }, [
-      el('a', { href: page, 'class': 'vl-cover', tabindex: '-1', 'aria-hidden': 'true' }, [
+      el('a', { href: page, referrerpolicy: 'origin', 'class': 'vl-cover', tabindex: '-1', 'aria-hidden': 'true' }, [
         el('img', { src: DECKS + 'covers/' + cover + '.webp', alt: '', loading: 'lazy', decoding: 'async', width: '960', height: '540' })]),
       el('div', { 'class': 'vl-crow' }, [
-        el('h3', { 'class': 'vl-title' }, [el('a', { href: page, text: L(x.name) })]),
+        el('h3', { 'class': 'vl-title' }, [el('a', { href: page, referrerpolicy: 'origin', text: L(x.name) })]),
         el('span', { 'class': 'vl-dots' }, dots),
         el('button', { 'class': 'vl-copy', type: 'button', text: t('copyPrompt'),
           on: { click: function (e) { copy(d.reference ? d.reference(state.lang).prompt : templatePrompt(groundOf(x)), e.currentTarget); } } })
@@ -414,13 +415,35 @@
       state.view = 'decks'; state.q = ''; state.use = 'all'; state.kind = 'all';
       writeUrl(); paintChrome(); paintGrid();
     }
-    var top = $('card-' + first.id).getBoundingClientRect().top;
+    scrollToCard($('card-' + first.id));
+  }
+
+  function scrollToCard(card) {
+    var top = card.getBoundingClientRect().top;
     var bar = document.querySelector('#languages .vl-bar');
     window.scrollBy({ top: top - bar.offsetHeight - 16, behavior: 'instant' });
   }
 
+  function restoreDeck() {
+    var id = history.state && history.state.deckCard;
+    var card = $(id || location.hash.slice(1));
+    var link = card && card.matches('#vlGrid .vl-card') && card.querySelector('h3 a');
+    if (!link) return;
+    requestAnimationFrame(function () {
+      link.focus({ preventScroll: true });
+      scrollToCard(card);
+    });
+  }
+
   function wire() {
     window.addEventListener('hashchange', showMore);
+    window.addEventListener('pageshow', function (e) { if (e.persisted) restoreDeck(); });
+    $('vlGrid').addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      var link = e.target.closest('a[href^="/deck.html?"]');
+      // Keep only the public card ID here. The filters already belong to this history entry.
+      if (link) history.replaceState({ deckCard: link.closest('article').id }, '');
+    });
     $('vlCredits').addEventListener('toggle', function () {
       if (this.open) this.scrollIntoView({ block: 'nearest' });
     });
@@ -518,6 +541,7 @@
       paintGrid();
       showDetail();
       showMore();
+      restoreDeck();
     }).catch(function () {
       loadFailed = true;
       paintLoadState();

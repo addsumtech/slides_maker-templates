@@ -236,7 +236,7 @@ function setLang(lang) {
   if (history.replaceState) {   // the page's own language markers go; a library search or #vl-<language> stays
     var ps = new URLSearchParams(location.search); ps.delete('lang');
     var qs = ps.toString(), hs = (location.hash === '#zh' || location.hash === '#en') ? '' : location.hash;
-    history.replaceState(null, '', (lang === 'zh' ? '/cn/' : '/') + (qs ? '?' + qs : '') + hs);
+    history.replaceState(history.state, '', (lang === 'zh' ? '/cn/' : '/') + (qs ? '?' + qs : '') + hs);
   }
   var fh = document.getElementById('footHome');
   if (fh) fh.href = lang === 'zh' ? 'https://addsumtech.com/cn/' : 'https://addsumtech.com/?lang=en';
@@ -301,6 +301,7 @@ function setLang(lang) {
   if (xl) { try { document.cookie='xlang=; domain=.addsumtech.com; path=/; max-age=0'; } catch(e){} }
   if (q === 'zh' || q === 'en') lang=q; /* URL 参数最高优先 */
   else if (location.pathname.indexOf('/cn') === 0) lang='zh';
+  else if (history.state && history.state.deckCard) lang='en';
   else if (xl === 'zh' || xl === 'en') lang=xl; /* 站间跳转语言意图走 cookie */
   else if (location.hash === '#zh') lang='zh';
   else if (location.hash === '#en') lang='en';
@@ -309,6 +310,6 @@ function setLang(lang) {
   setLang(lang);
 })();
 </script>
-<script src="/languages/library.js?v=20261230a"></script>
+<script src="/languages/library.js?v=20261231a"></script>
 </body>
 </html>
