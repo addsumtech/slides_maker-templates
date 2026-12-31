@@ -23,6 +23,8 @@
 <meta name="twitter:image" content="https://slides.addsumtech.com/docs/assets/screenshots/preview_transformer-talk.png">
 <meta name="robots" content="max-image-preview:large">
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/languages/copy.css?v=20270101a">
+<script async src="/languages/copy.js?v=20270101a"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -121,7 +123,7 @@ footer #stats { flex-basis:100%; line-height:1.6; }
         <span class="by" id="byline"><a href="https://addsumtech.com/cn/">增和科技 Addsum</a> 出品</span>
       </div>
       <a class="langpill" id="langBtn" href="/" hreflang="en" aria-label="Switch to English">EN</a>
-      <a class="btn primary vlib" id="vlBtn" href="#languages"><span class="full">模板库</span><span class="short">模板库</span></a>
+      <a class="btn primary vlib" id="vlBtn" href="?view=templates#languages"><span class="full">模板库</span><span class="short">模板库</span></a>
       <a class="btn ghost exlink" id="exBtn" href="#examples">更多作品</a>
       <a class="btn ghost" href="https://github.com/addsumtech/slides_maker">GitHub</a>
     </nav>
@@ -270,7 +272,11 @@ function setLang(lang) {
   }
   document.getElementById('startLink').href = lang === 'zh' ? 'https://github.com/addsumtech/slides_maker/blob/main/README_CN.md#快速开始' : 'https://github.com/addsumtech/slides_maker#quick-start';
   const vb = document.getElementById('vlBtn');
-  if (vb) { vb.querySelector('.full').textContent = t.vlBtn; vb.querySelector('.short').textContent = t.vlShort; }
+  if (vb) {
+    vb.href = lang === 'en' ? '?lang=en&view=templates#languages' : '?view=templates#languages';
+    vb.querySelector('.full').textContent = t.vlBtn;
+    vb.querySelector('.short').textContent = t.vlShort;
+  }
   document.title = t.title;
   document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : 'en';
   const canonical = document.querySelector('link[hreflang="' + document.documentElement.lang + '"]').href;
@@ -310,6 +316,6 @@ function setLang(lang) {
   setLang(lang);
 })();
 </script>
-<script src="/languages/library.js?v=20261231b"></script>
+<script src="/languages/library.js?v=20270101a"></script>
 </body>
 </html>

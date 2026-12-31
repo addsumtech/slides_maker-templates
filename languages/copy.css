@@ -1,0 +1,8 @@
+.prompt-manual { display:block; width:100%; min-width:0; color:var(--ink); font-size:14px; line-height:1.5; scroll-margin-bottom:16px; }
+.prompt-manual textarea { display:block; margin-top:6px; width:100%; max-height:45vh; resize:vertical; padding:10px 12px;
+  background:var(--card); border:1px solid var(--line); border-radius:6px; color:inherit; font:inherit; font-size:16px; overflow-wrap:anywhere; }
+.prompt-manual textarea:focus { outline:2px solid var(--accent); outline-offset:1px; }
+#languages .vl-card > .prompt-manual { margin-top:10px; }
+@media (max-width:640px) {
+  #languages .vl-copyrow:has(.prompt-manual) { flex-direction:column; align-items:stretch; }
+}

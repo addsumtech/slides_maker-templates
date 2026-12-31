@@ -195,7 +195,7 @@ HARNESS = r"""<!doctype html><html><head><meta charset="utf-8"><style>body{margi
       d.getElementById('vlClear').click(); await sleep(50);
     } else { d.getElementById('langBtn').click(); await sleep(60); }
     // "Copied" is announced to a screen reader, not only drawn on the button
-    // the clipboard is stubbed: resolves / never settles / refused with execCommand failing too
+    // All clipboard paths are stubbed. A rejected or stalled write must not trigger a second write.
     const live = d.getElementById('vlLive'), copyBtn = d.querySelector('.vl-cfoot .btn.primary');
     const setClip = (fn) => Object.defineProperty(w.navigator, 'clipboard', {value: {writeText: fn}, configurable: true});
     const copiedWord = d.documentElement.lang.startsWith('zh') ? '已复制' : 'Copied';
@@ -206,13 +206,27 @@ HARNESS = r"""<!doctype html><html><head><meta charset="utf-8"><style>body{margi
     if (!copiedText.includes('slide-maker') || !copiedText.includes(first.id)) fail('clipboard lacks a self-contained template prompt');
     await sleep(1500);
     const exec0 = d.execCommand;
-    setClip(() => new Promise(() => {})); d.execCommand = () => true; live.textContent = ''; copyBtn.click();
-    if (!(await announced(2000)) || !live.textContent.includes(copiedWord)) fail('a clipboard write that never settles leaves the visitor with nothing ("' + live.textContent + '")');
-    await sleep(1500);
-    setClip(() => Promise.reject(new Error('denied'))); d.execCommand = () => false; live.textContent = ''; copyBtn.click();
-    if (!(await announced(800))) fail('a failed copy announces nothing');
-    else if (live.textContent.includes(copiedWord)) fail('a failed copy is announced as copied ("' + live.textContent + '")');
-    d.execCommand = exec0; await sleep(2700);
+    let writes = 0, done = 0, resolveLate;
+    d.execCommand = () => { writes++; return true; };
+    d.addEventListener('template-copied', () => { done++; });
+    const selected = () => {
+      const field = copyBtn.closest('article').querySelector('textarea');
+      return field && field.readOnly && field.offsetHeight && d.activeElement === field &&
+        field.value.slice(field.selectionStart, field.selectionEnd) === copiedText;
+    };
+    setClip(() => new Promise(resolve => { resolveLate = resolve; })); live.textContent = ''; copyBtn.click();
+    if (!(await announced(2000)) || live.textContent.includes(copiedWord) || !selected())
+      fail('a stalled write does not offer a selected manual copy');
+    resolveLate(); await sleep(80);
+    if (writes || done || !selected()) fail('a late write changed the result or started another copy');
+    setClip(() => Promise.reject(new Error('denied'))); live.textContent = ''; copyBtn.click();
+    if (!(await announced(800)) || live.textContent.includes(copiedWord) || !selected() || writes || done)
+      fail('a rejected write does not leave only the selected manual copy');
+    Object.defineProperty(w.navigator, 'clipboard', { value: undefined, configurable: true });
+    copyBtn.click(); copyBtn.click(); await sleep(1500);
+    if (writes !== 1 || done !== 1 || selected() || copyBtn.textContent.includes(copiedWord))
+      fail('the legacy copy or the button reset failed after a double click');
+    d.execCommand = exec0;
     // a focused tag shows a visible ring
     let ring = false;
     for (const sh of d.styleSheets) {

@@ -27,8 +27,7 @@
       },
       count: function (n, t) { return n === t ? t + ' templates' : n + ' of ' + t; },
       empty: function (q) { return q ? 'No design matches “' + q + '”.' : 'No designs in this category yet.'; },
-      clear: 'Clear filters', copyPrompt: 'Copy prompt', details: 'See all pages', copied: 'Copied',
-      copyFailed: 'Copy failed — open the template and select the text',
+      clear: 'Clear filters', copyPrompt: 'Copy prompt', details: 'See all pages',
       pagesH: 'Nine page types', pagesNote: 'Click a page for a full-size view. These previews use the same text across templates, so you can compare their layouts.',
       notRendered: 'The page renders for this ground are not exported yet; the sample sheets below show the look.',
       sheetsH: 'Sample pages in both palettes', sheetsNote: 'See how this template looks with content suited to its style.',
@@ -53,8 +52,7 @@
       },
       count: function (n, t) { return n === t ? '共 ' + t + ' 套' : n + ' / ' + t + ' 套'; },
       empty: function (q) { return q ? '没有匹配“' + q + '”的设计。' : '这一类暂时还没有。'; },
-      clear: '清除筛选', copyPrompt: '复制提示词', details: '看全部页面', copied: '已复制',
-      copyFailed: '复制失败，请打开这套模板手动选中文字',
+      clear: '清除筛选', copyPrompt: '复制提示词', details: '看全部页面',
       pagesH: '九种页面', pagesNote: '点击单页可查看高清图。每套模板使用同一份演示文字，方便在相同内容上比较画风。',
       notRendered: '这种底色的页面渲染还没有导出；下方的样张展示了它的外观。',
       sheetsH: '两种配色的样张', sheetsNote: '结合适合这套画风的题材，看看实际排版效果。',
@@ -94,29 +92,9 @@
     return x.grounds[0];
   }
 
-  function copy(text, btn) {
-    var old = btn.textContent, settled = false;
-    function report(ok) {               // drawn on the button AND announced; never "Copied" for a copy that failed
-      if (ok) document.dispatchEvent(new Event('template-copied'));
-      var live = $('vlLive'), msg = ok ? t('copied') : t('copyFailed');
-      btn.textContent = ok ? t('copied') : '✕';
-      if (live) live.textContent = ok ? msg + ': ' + text : msg;
-      setTimeout(function () { btn.textContent = old; }, ok ? 1400 : 2600);
-    }
-    function fallback() {
-      var ta = el('textarea', { style: 'position:fixed;opacity:0;top:0;left:0' }), ok = false;
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try { ok = document.execCommand('copy') === true; } catch (e) { ok = false; }
-      ta.remove();
-      report(ok);
-    }
-    function once(fn) { return function () { if (!settled) { settled = true; fn(); } }; }
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(once(function () { report(true); }), once(fallback));
-      setTimeout(once(fallback), 1000);   // a write that never settles (a permission prompt nobody answers) still ends
-    } else fallback();
+  function copy(text, btn, original) {
+    if (window.slideMakerCopy) window.slideMakerCopy.copy(text, btn, original);
+    else window.prompt(t('copyPrompt'), text);
   }
 
   /* ---------- url state ---------- */
@@ -259,6 +237,7 @@
   }
 
   function paintGrid() {
+    window.slideMakerCopy?.reset();
     var lib = state.lib, grid = $('vlGrid');
     grid.innerHTML = '';
     var templates = state.view === 'templates', items = templates ? lib.languages : state.works;
@@ -301,9 +280,10 @@
   }
 
   function copyRow(text) {
-    return el('div', { 'class': 'vl-copyrow' }, [el('span', { text: text }),
+    var original = el('span', { text: text });
+    return el('div', { 'class': 'vl-copyrow' }, [original, el('div', { 'class': 'sr', role: 'status' }),
       el('button', { 'class': 'btn ghost', type: 'button', text: t('copyPrompt').replace(/ prompt|提示词/, ''),
-        on: { click: function (e) { copy(text, e.currentTarget); } } })]);
+        on: { click: function (e) { copy(text, e.currentTarget, original); } } })]);
   }
 
   function preview(src, label, width, height, fullSrc) {
@@ -315,6 +295,7 @@
   }
 
   function openZoom(src, label, opener) {
+    window.slideMakerCopy?.reset();
     state.zoomOpener = opener;
     $('vlZoomTitle').textContent = label;
     $('vlZoomImage').src = src;
@@ -375,6 +356,7 @@
   }
 
   function showDetail() {
+    window.slideMakerCopy?.reset();
     closeZoom();
     var d = $('vlDetail');
     var raw = location.hash.replace(/^#/, ''), id = '';
@@ -393,6 +375,7 @@
   }
 
   function closeDetail() {
+    window.slideMakerCopy?.reset();
     closeZoom();
     var d = $('vlDetail');
     if (state.pushed && location.hash) {   // we added the #vl-id entry: step back over it (popstate closes the dialog)
@@ -508,7 +491,7 @@
     window.addEventListener('hashchange', showDetail);
     window.addEventListener('popstate', function () { readUrl(); paintChrome(); paintGrid(); showDetail(); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === '/' && document.activeElement !== $('vlQ') && !$('vlDetail').open) { e.preventDefault(); $('vlQ').focus(); }
+      if (e.key === '/' && e.target.tagName !== 'TEXTAREA' && document.activeElement !== $('vlQ') && !$('vlDetail').open) { e.preventDefault(); $('vlQ').focus(); }
     });
   }
 

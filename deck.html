@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>slide-maker</title>
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/languages/copy.css?v=20270101a">
+<script async src="/languages/copy.js?v=20270101a"></script>
 <style>
 :root { --ink:#24272c; --paper:#f7f8fa; --mute:#646b75; --accent:#b13a24; --line:#dde1e6; --card:#fff;
   --room:#1b1d22; --mark:#f0be5a; --on:#f3f1ec; --dim:#b3b2b8; }
@@ -185,7 +187,7 @@ footer a { color:inherit; }
     <section class="part" id="look"><h2 id="lookH"></h2><p id="lookP"></p>
       <div class="looks" id="looks" role="group"></div>
       <div class="seven" id="seven"></div>
-      <div class="prompt"><span id="prompt"></span><button class="btn" type="button" id="copy"></button></div>
+      <div class="prompt"><span id="prompt"></span><button class="btn" type="button" id="copy" aria-live="polite"></button></div>
     </section>
     <section class="part"><h2 id="srcH"></h2><ul class="sources" id="src"></ul></section>
     <footer><a href="https://github.com/addsumtech/slides_maker">slide-maker</a></footer>
@@ -205,7 +207,7 @@ footer a { color:inherit; }
     back:'返回作品库', other:'English', next:'下一步', page:'下一页', again:'从头再放', prev:'上一步', notes:'讲稿', script:'这一页怎么讲', full:'全屏', time:s => [s >= 60 && Math.floor(s / 60) + (s % 60 ? ' 分' : ' 分钟'), s % 60 && s % 60 + ' 秒'].filter(Boolean).join(' '), tag:{ click:'点击', ask:'问听众', do:'动手', play:'播放', fact:'备查', source:'出处', note:'备注', before:'上台前', bring:'要带的' },
     where:(p, n, k, m) => `<b>第 ${p} 页</b> / ${n}${m ? `<span class="step">动画 ${k} / ${m}</span>` : ''}`, goto:p => `到第 ${p} 页`, stage:p => `第 ${p} 页`, hear:'播放这一页的声音',
     file:mb => `下载 PPT（${mb} MB）`, reuse:'沿用设计', reuseP:'复制提示词，连同你的材料一起发给已安装 slide-maker 的 AI 助手。提示词里已附上这份 PPTX 的下载地址。', made:n => `用「${n}」模板做的 PPT`, pages:n => `全部 ${n} 页`, look:n => `用「${n}」模板`,
-    lookP:'选好配色，复制提示词，连同你的材料一起发给已安装 slide-maker 的 AI 助手。', copy:'复制提示词', copied:'已复制', fail:'没有复制成功，请手动选中文字',
+    lookP:'选好配色，复制提示词，连同你的材料一起发给已安装 slide-maker 的 AI 助手。', copy:'复制提示词',
     src:'主要来源', deckLang:{ en:'英文 PPT', zh:'中文 PPT' }, stop:'。',
     count:o => { const a = [[o.text, '个文本框'], [o.shape, '个形状'], [o.picture, '张图片'], [o.chart, '个原生图表'], [o.table, '个表格']].filter(x => x[0]).map(x => `<b>${x[0]}</b> ${x[1]}`); return `这一页由 ${a.join('、')}组成。下载后，每一个都能在 PowerPoint 里点选。`; },
     lost:'没有找到这份 PPT。', home:'返回作品库', broken:'这份 PPT 没有加载出来，请刷新页面再试。'
@@ -213,7 +215,7 @@ footer a { color:inherit; }
     back:'Deck gallery', other:'中文', next:'Next step', page:'Next page', again:'Start again', prev:'Back', notes:'Script', script:'What the speaker says', full:'Full screen', time:s => [s >= 60 && Math.floor(s / 60) + ' min', s % 60 && s % 60 + ' s'].filter(Boolean).join(' '), tag:{ click:'Click', ask:'Ask', do:'Do', play:'Play', fact:'For questions', source:'Source', note:'Note', before:'Before the talk', bring:'Bring' },
     where:(p, n, k, m) => `<b>Slide ${p}</b> of ${n}${m ? `<span class="step">Step ${k} of ${m}</span>` : ''}`, goto:p => `Go to page ${p}`, stage:p => `Page ${p}`, hear:'Play the sound on this page',
     file:mb => `Download the PowerPoint (${mb} MB)`, reuse:'Use this design', reuseP:'Copy the prompt and send it along with your material to your AI assistant with slide-maker installed. The prompt includes the link to the original PowerPoint file.', made:n => `A deck made with the ${n} template`, pages:n => `All ${n} pages`, look:n => `Make yours with the ${n} template`,
-    lookP:'Choose a palette and copy the prompt. Send it along with your material to your AI assistant with slide-maker installed.', copy:'Copy prompt', copied:'Copied', fail:'Not copied. Select the text by hand.',
+    lookP:'Choose a palette and copy the prompt. Send it along with your material to your AI assistant with slide-maker installed.', copy:'Copy prompt',
     src:'Main sources', deckLang:{ en:'in English', zh:'in Chinese' }, stop:'.',
     count:o => { const a = [[o.text, 'text box', 'text boxes'], [o.shape, 'shape', 'shapes'], [o.picture, 'picture', 'pictures'], [o.chart, 'native chart', 'native charts'], [o.table, 'table', 'tables']].filter(x => x[0]).map(x => `<b>${x[0]}</b> ${x[x[0] === 1 ? 1 : 2]}`); return `This page is made of ${a.join(', ')}. In PowerPoint you can click every one of them.`; },
     lost:'There is no deck with this name.', home:'Back to the gallery', broken:'This deck did not load. Reload the page to try again.'
@@ -410,6 +412,7 @@ footer a { color:inherit; }
 
   const words = g => L(g.prompt).replace(/visual language/g, 'template').replace(/视觉语言/g, '模板');
   function paintLook(g) {
+    window.slideMakerCopy?.reset();
     $('looks').replaceChildren(...look.grounds.map(x => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', x === g);
       const i = document.createElement('i'); i.style.background = '#' + x.swatches.ground; b.append(i, L(x.label)); b.onclick = () => { paintLook(x); $('looks').children[look.grounds.indexOf(x)].focus(); }; return b; }));
     $('seven').innerHTML = Object.values(g.pages).map(f => `<img loading="lazy" alt="" width="960" height="540" src="/languages/${f}">`).join('');
@@ -421,9 +424,10 @@ footer a { color:inherit; }
   } else {
     paintLook(look.grounds[0]);
   }
-  $('copy').onclick = async () => {
-    let ok = true; try { await navigator.clipboard.writeText($('prompt').textContent); document.dispatchEvent(new Event('template-copied')); } catch (e) { ok = false; }
-    $('copy').textContent = ok ? T.copied : T.fail; setTimeout(() => { $('copy').textContent = T.copy; }, ok ? 1500 : 3000);
+  $('copy').onclick = () => {
+    const text = $('prompt').textContent;
+    if (window.slideMakerCopy) window.slideMakerCopy.copy(text, $('copy'), $('prompt'));
+    else window.prompt(T.copy, text);
   };
 
   $('next').onclick = next; $('prev').onclick = prev;
@@ -451,7 +455,7 @@ footer a { color:inherit; }
     if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) return dx < 0 ? next() : prev();
     if (Math.hypot(dx, dy) < 10 && e.button === 0) next(); });
   addEventListener('keydown', e => {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || e.target.tagName === 'TEXTAREA') return;
     const press = e.target.closest && e.target.closest('button, a, .lines');
     if (e.key === ' ' && press) return;                 // the space bar works the button that has the focus
     const act = { ArrowRight:next, ' ':next, PageDown:next, ArrowLeft:prev, PageUp:prev, Home:() => goto(0), End:() => goto(n - 1), f:() => $('full').click(), n:() => $('notes').click() }[e.key];
