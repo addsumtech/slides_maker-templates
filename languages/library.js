@@ -424,25 +424,53 @@
     window.scrollBy({ top: top - bar.offsetHeight - 16, behavior: 'instant' });
   }
 
-  function restoreDeck() {
+  // Consume only this trip back from a player. A later reload belongs to the reader.
+  function takeDeck() {
     var id = history.state && history.state.deckCard;
-    var card = $(id || location.hash.slice(1));
+    if (id) history.replaceState(null, '');
+    return id;
+  }
+  var initialDeck = takeDeck();
+  var navigation = performance.getEntriesByType('navigation')[0];
+  if (!initialDeck && location.hash.indexOf('#card-') === 0 && (!navigation || navigation.type !== 'reload')) {
+    initialDeck = location.hash.slice(1);
+  }
+  var interrupted = false;
+
+  function restoreDeck(id) {
+    if (!id) return;
+    var card = $(id);
     var link = card && card.matches('#vlGrid .vl-card') && card.querySelector('h3 a');
     if (!link) return;
     requestAnimationFrame(function () {
+      if (interrupted || document.activeElement === $('vlQ') || !link.isConnected) return;
       link.focus({ preventScroll: true });
       scrollToCard(card);
     });
   }
 
   function wire() {
-    window.addEventListener('hashchange', showMore);
-    window.addEventListener('pageshow', function (e) { if (e.persisted) restoreDeck(); });
+    window.addEventListener('hashchange', function () {
+      if (location.hash.indexOf('#card-') !== 0) return showMore();
+      // A link to another card in the same document is a new navigation.
+      interrupted = false;
+      restoreDeck(location.hash.slice(1));
+    });
+    // Don't pull the reader back if they started interacting before the grid arrived.
+    ['pointerdown', 'wheel', 'keydown'].forEach(function (type) {
+      window.addEventListener(type, function () { interrupted = true; }, { passive: true });
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) { interrupted = false; restoreDeck(takeDeck()); }
+      if (history.scrollRestoration === 'manual') requestAnimationFrame(function () { history.scrollRestoration = 'auto'; });
+    });
     $('vlGrid').addEventListener('click', function (e) {
       if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       var link = e.target.closest('a[href^="/deck.html?"]');
       // Keep only the public card ID here. The filters already belong to this history entry.
-      if (link) history.replaceState({ deckCard: link.closest('article').id }, '');
+      if (!link) return;
+      history.replaceState({ deckCard: link.closest('article').id }, '');
+      history.scrollRestoration = 'manual';   // don't let WebKit overwrite the card position on load
     });
     $('vlCredits').addEventListener('toggle', function () {
       if (this.open) this.scrollIntoView({ block: 'nearest' });
@@ -540,8 +568,8 @@
       paintChrome();
       paintGrid();
       showDetail();
-      showMore();
-      restoreDeck();
+      if (initialDeck) restoreDeck(initialDeck);
+      else showMore();
     }).catch(function () {
       loadFailed = true;
       paintLoadState();
