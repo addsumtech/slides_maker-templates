@@ -1,5 +1,7 @@
 # slides.addsumtech.com — slide-maker template library
 
+**English** · [简体中文](README_CN.md)
+
 The bilingual website for [slide-maker](https://github.com/addsumtech/slides_maker), served by GitHub Pages at <https://slides.addsumtech.com>.
 
 The gallery at `#languages` keeps the 30 finished decks in catalog order, followed by eight more designs in the same grid. The `#examples` link jumps to the first of those eight. Their covers, player links and prompts follow the page language.
