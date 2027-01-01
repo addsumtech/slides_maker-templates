@@ -1,6 +1,10 @@
-# slides.addsumtech.com — slide-maker template library
+<p align="center">
+  <a href="https://slides.addsumtech.com/?lang=en#languages"><img src="docs/readme/banner-en.webp" alt="slide-maker template library. Browse all 38 PowerPoint templates." width="100%"></a>
+</p>
 
-**English** · [简体中文](README_CN.md)
+<p align="center">
+  <strong>English</strong> · <a href="README_CN.md"><strong>简体中文</strong></a>
+</p>
 
 The bilingual website for [slide-maker](https://github.com/addsumtech/slides_maker), served by GitHub Pages at <https://slides.addsumtech.com>.
 

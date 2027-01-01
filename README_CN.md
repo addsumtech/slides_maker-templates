@@ -1,6 +1,10 @@
-# slides.addsumtech.com — slide-maker 模板库
+<p align="center">
+  <a href="https://slides.addsumtech.com/cn/#languages"><img src="docs/readme/banner-zh.webp" alt="slide-maker 模板库，点击浏览全部 38 套 PPT 模板" width="100%"></a>
+</p>
 
-[English](README.md) · **简体中文**
+<p align="center">
+  <a href="README.md"><strong>English</strong></a> · <strong>简体中文</strong>
+</p>
 
 [slide-maker 模板库](https://slides.addsumtech.com/cn/#languages) 收录了 38 套 PPT 模板。每套都能在线逐页播放，也可以下载 `.pptx` 文件，在 PowerPoint 里编辑。
 
