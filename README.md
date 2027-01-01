@@ -6,18 +6,23 @@
   <strong>English</strong> · <a href="README_CN.md"><strong>简体中文</strong></a>
 </p>
 
-The bilingual website for [slide-maker](https://github.com/addsumtech/slides_maker), served by GitHub Pages at <https://slides.addsumtech.com>.
+The [slide-maker template library](https://slides.addsumtech.com/?lang=en#languages) has 38 PowerPoint templates. You can preview each deck slide by slide or download the `.pptx` file and edit it in PowerPoint.
 
-The gallery at `#languages` keeps the 30 finished decks in catalog order, followed by eight more designs in the same grid. The `#examples` link jumps to the first of those eight. Their covers, player links and prompts follow the page language.
+Once you’ve [installed slide-maker](https://github.com/addsumtech/slides_maker#quick-start), choose a design and click **Copy prompt**. Send the prompt and your own material to your AI assistant. You can also [browse sample slides](https://slides.addsumtech.com/?lang=en&view=templates#languages) to compare colors and layouts.
 
-- `showcase/catalog.json` lists decks built with registered templates. `tools/build_showcase.py` prepares their covers, pages and native animation steps.
-- `decks.js` lists the eight bilingual works. Their original slides and downloads live in `templates/decks/`. Run `python3 tools/build_examples.py` with the dependencies of `build_showcase.py` and `cwebp` to rebuild the covers, thumbnails and playback data for both editions. Full-size slides are read from the existing renders.
-- `deck.html` plays every deck. It shows the original notes and click steps when available. Old `viewer.html` links redirect to the corresponding player or the gallery.
-- `?view=templates#languages` shows the templates with two palettes and nine sample page types each. The media and registry in `languages/` are exported from the main repository.
+## Website maintenance
 
-Run `python3 tools/check_languages_page.py` to check desktop and mobile layouts in Chrome.
+GitHub Pages serves the [English and Chinese site](https://slides.addsumtech.com/) from this repository. The [main repository](https://github.com/addsumtech/slides_maker) contains the slide-maker skill, agent configurations and scripts for creating presentations.
 
-The skill, agents, scripts and installation instructions live in the [main repository](https://github.com/addsumtech/slides_maker).
+- [`tools/build_showcase.py`](tools/build_showcase.py) generates covers, slide images and animation data for the decks in [`showcase/catalog.json`](showcase/catalog.json).
+- [`templates/decks/`](templates/decks/) contains the original PowerPoint files and full-size slide images for the English and Chinese editions listed in [`decks.js`](decks.js).
+- [`deck.html`](deck.html) plays every deck. It shows speaker notes and lets you step through animations when available. Old `viewer.html` links redirect to the corresponding deck or the gallery.
+- [`languages/`](languages/) contains the template catalog and preview images exported from the main repository. The samples show two color palettes and nine slide types.
+
+Run these commands from the repository root.
+
+- `python3 tools/build_examples.py` rebuilds covers, thumbnails and playback data for the bilingual decks in `decks.js` using the existing full-size slide images. Install `PyMuPDF`, `numpy`, `Pillow`, `python-pptx` and the `cwebp` command-line tool first.
+- `python3 tools/check_languages_page.py` checks the desktop and mobile layouts in Chrome or Chromium.
 
 ## Usage analytics
 
